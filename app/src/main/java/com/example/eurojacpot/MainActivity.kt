@@ -4,44 +4,116 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.viewModels
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.DateRange
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Info
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.navigation.NavGraph.Companion.findStartDestination
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.rememberNavController
+import com.example.eurojacpot.ui.screens.*
 import com.example.eurojacpot.ui.theme.EurojacpotTheme
+import com.example.eurojacpot.ui.viewmodel.EurojackpotViewModel
+
+sealed class Screen(val route: String, val title: String, val icon: ImageVector) {
+    object Generator : Screen("generator", "Generador", Icons.Default.Home)
+    object History : Screen("history", "Histórico", Icons.Default.DateRange)
+    object Stats : Screen("stats", "Estadísticas", Icons.Default.Info)
+    object SavedBets : Screen("saved_bets", "Mis Apuestas", Icons.Default.Favorite)
+}
 
 class MainActivity : ComponentActivity() {
+    private val viewModel: EurojackpotViewModel by viewModels()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
             EurojacpotTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
+                val isUnlocked by viewModel.isUnlocked.collectAsState()
+                val pinError by viewModel.pinError.collectAsState()
+
+                if (!isUnlocked) {
+                    PinLockScreen(
+                        pinError = pinError,
+                        onPinEntered = { pin ->
+                            viewModel.verifyPin(pin)
+                        }
                     )
+                } else {
+                    MainAppScreen(viewModel = viewModel)
                 }
             }
         }
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
+fun MainAppScreen(viewModel: EurojackpotViewModel) {
+    val navController = rememberNavController()
+    val items = listOf(
+        Screen.Generator,
+        Screen.History,
+        Screen.Stats,
+        Screen.SavedBets
     )
-}
 
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    EurojacpotTheme {
-        Greeting("Android")
+    Scaffold(
+        modifier = Modifier.fillMaxSize(),
+        bottomBar = {
+            NavigationBar {
+                val navBackStackEntry by navController.currentBackStackEntryAsState()
+                val currentRoute = navBackStackEntry?.destination?.route
+
+                items.forEach { screen ->
+                    NavigationBarItem(
+                        icon = { Icon(screen.icon, contentDescription = screen.title) },
+                        label = { Text(screen.title) },
+                        selected = currentRoute == screen.route,
+                        onClick = {
+                            if (currentRoute != screen.route) {
+                                navController.navigate(screen.route) {
+                                    popUpTo(navController.graph.findStartDestination().id) {
+                                        saveState = true
+                                    }
+                                    launchSingleTop = true
+                                    restoreState = true
+                                }
+                            }
+                        }
+                    )
+                }
+            }
+        }
+    ) { innerPadding ->
+        NavHost(
+            navController = navController,
+            startDestination = Screen.Generator.route,
+            modifier = Modifier.padding(innerPadding)
+        ) {
+            composable(Screen.Generator.route) {
+                GeneratorScreen(viewModel = viewModel)
+            }
+            composable(Screen.History.route) {
+                HistoryScreen(viewModel = viewModel)
+            }
+            composable(Screen.Stats.route) {
+                StatsScreen(viewModel = viewModel)
+            }
+            composable(Screen.SavedBets.route) {
+                SavedBetsScreen(viewModel = viewModel)
+            }
+        }
     }
 }

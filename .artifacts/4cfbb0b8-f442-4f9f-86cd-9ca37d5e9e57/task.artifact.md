@@ -1,0 +1,9 @@
+- [ ] Crear modelo de datos `EurojackpotBet`
+- [ ] Crear `EurojackpotViewModel` para gestión de estado y generación aleatoria
+- [ ] Crear componentes UI reutilizables (`NumberBall`, etc.)
+- [ ] Implementar `GeneratorScreen` (Generador)
+- [ ] Implementar `SavedBetsScreen` (Mis Apuestas)
+- [ ] Implementar `SimulatorScreen` (Simulador)
+- [ ] Configurar `MainActivity` con navegación inferior y pantallas
+- [ ] Añadir pruebas unitarias para generación de números y aciertos
+- [ ] Verificar compilación y probar en dispositivo
