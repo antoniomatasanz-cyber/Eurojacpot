@@ -1,5 +1,6 @@
 package com.example.eurojacpot.ui.screens
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -9,8 +10,10 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.example.eurojacpot.R
 import com.example.eurojacpot.ui.components.NumberBall
 import com.example.eurojacpot.ui.viewmodel.EurojackpotViewModel
 import kotlinx.coroutines.launch
@@ -27,7 +30,16 @@ fun GeneratorScreen(viewModel: EurojackpotViewModel) {
         snackbarHost = { SnackbarHost(snackbarHostState) },
         topBar = {
             TopAppBar(
-                title = { Text("Generador de Combinaciones") },
+                title = {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Image(
+                            painter = painterResource(id = R.drawable.ic_eurojackpot_logo),
+                            contentDescription = "Logo",
+                            modifier = Modifier.size(36.dp).padding(end = 8.dp)
+                        )
+                        Text("Generador Eurojackpot")
+                    }
+                },
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = MaterialTheme.colorScheme.primaryContainer,
                     titleContentColor = MaterialTheme.colorScheme.onPrimaryContainer

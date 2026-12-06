@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+    <!-- Outer Golden Ring -->
+    <path
+        android:fillColor="#FFC107"
+        android:pathData="M60,10 A50,50 0 1,0 60,110 A50,50 0 1,0 60,10 Z" />
+    <path
+        android:fillColor="#0B132B"
+        android:pathData="M60,16 A44,44 0 1,0 60,104 A44,44 0 1,0 60,16 Z" />
+
+    <!-- Blue Ball -->
+    <path
+        android:fillColor="#1E88E5"
+        android:pathData="M44,46 A20,20 0 1,0 44,86 A20,20 0 1,0 44,46 Z" />
+    <!-- Gold Euro Ball -->
+    <path
+        android:fillColor="#FFC107"
+        android:pathData="M78,34 A18,18 0 1,0 78,70 A18,18 0 1,0 78,34 Z" />
+
+    <!-- White Star inside Gold Ball -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M78,42 L80,47 L85,47.5 L81,51 L82.5,56 L78,53 L73.5,56 L75,51 L71,47.5 L76,47 Z" />
+
+    <!-- Euro Symbol Text inside Blue Ball -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M42,58 C38,58 36,61 36,66 C36,71 38,74 42,74"
+        android:strokeWidth="3"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round" />
+</vector>
