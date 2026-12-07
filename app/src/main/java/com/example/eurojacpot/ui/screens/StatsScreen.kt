@@ -6,12 +6,10 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.eurojacpot.ui.components.NumberBall
@@ -41,12 +39,12 @@ fun StatsScreen(viewModel: EurojackpotViewModel) {
                 .fillMaxSize()
                 .padding(padding)
                 .padding(horizontal = 12.dp, vertical = 6.dp),
-            verticalArrangement = Arrangement.spacedBy(6.dp)
+            verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            // Main Category Tabs with bold selected indication
+            // Main Category Tabs with uniform height and aesthetics
             TabRow(
                 selectedTabIndex = selectedTab,
-                modifier = Modifier.height(40.dp)
+                modifier = Modifier.height(42.dp)
             ) {
                 Tab(
                     selected = selectedTab == 0,
@@ -74,65 +72,45 @@ fun StatsScreen(viewModel: EurojackpotViewModel) {
                 )
             }
 
-            // High-contrast Sub-Tabs (Calientes, Fríos, Todos)
-            ScrollableTabRow(
+            // Sub-Tabs (Calientes, Fríos, Todos) with exact same size and aesthetics as main tabs
+            TabRow(
                 selectedTabIndex = subTab,
-                edgePadding = 0.dp,
-                modifier = Modifier.height(38.dp),
-                divider = {}
+                modifier = Modifier.height(42.dp)
             ) {
                 Tab(
                     selected = subTab == 0,
                     onClick = { subTab = 0 },
                     text = {
-                        Surface(
-                            shape = RoundedCornerShape(8.dp),
-                            color = if (subTab == 0) MaterialTheme.colorScheme.errorContainer else MaterialTheme.colorScheme.surfaceVariant
-                        ) {
-                            Text(
-                                "🔥 Calientes",
-                                style = MaterialTheme.typography.labelSmall,
-                                fontWeight = FontWeight.ExtraBold,
-                                color = if (subTab == 0) MaterialTheme.colorScheme.onErrorContainer else MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
-                            )
-                        }
+                        Text(
+                            "🔥 Calientes",
+                            style = MaterialTheme.typography.labelMedium,
+                            fontWeight = if (subTab == 0) FontWeight.ExtraBold else FontWeight.Normal,
+                            color = if (subTab == 0) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant
+                        )
                     }
                 )
                 Tab(
                     selected = subTab == 1,
                     onClick = { subTab = 1 },
                     text = {
-                        Surface(
-                            shape = RoundedCornerShape(8.dp),
-                            color = if (subTab == 1) MaterialTheme.colorScheme.tertiaryContainer else MaterialTheme.colorScheme.surfaceVariant
-                        ) {
-                            Text(
-                                "❄️ Fríos",
-                                style = MaterialTheme.typography.labelSmall,
-                                fontWeight = FontWeight.ExtraBold,
-                                color = if (subTab == 1) MaterialTheme.colorScheme.onTertiaryContainer else MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
-                            )
-                        }
+                        Text(
+                            "❄️ Fríos",
+                            style = MaterialTheme.typography.labelMedium,
+                            fontWeight = if (subTab == 1) FontWeight.ExtraBold else FontWeight.Normal,
+                            color = if (subTab == 1) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.onSurfaceVariant
+                        )
                     }
                 )
                 Tab(
                     selected = subTab == 2,
                     onClick = { subTab = 2 },
                     text = {
-                        Surface(
-                            shape = RoundedCornerShape(8.dp),
-                            color = if (subTab == 2) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceVariant
-                        ) {
-                            Text(
-                                "📋 Todos",
-                                style = MaterialTheme.typography.labelSmall,
-                                fontWeight = FontWeight.ExtraBold,
-                                color = if (subTab == 2) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
-                            )
-                        }
+                        Text(
+                            "📋 Todos",
+                            style = MaterialTheme.typography.labelMedium,
+                            fontWeight = if (subTab == 2) FontWeight.ExtraBold else FontWeight.Normal,
+                            color = if (subTab == 2) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
+                        )
                     }
                 )
             }
