@@ -20,8 +20,8 @@ import com.example.eurojacpot.ui.viewmodel.EurojackpotViewModel
 fun StatsScreen(viewModel: EurojackpotViewModel) {
     val mainFrequencies by viewModel.mainFrequencies.collectAsState()
     val euroFrequencies by viewModel.euroFrequencies.collectAsState()
-    var selectedTab by remember { mutableIntStateOf(0) }
-    var viewMode by remember { mutableIntStateOf(0) } // 0: Top Calientes/Fríos, 1: Todos
+    var selectedTab by remember { mutableIntStateOf(0) } // 0: Principales, 1: Soles
+    var subTab by remember { mutableIntStateOf(0) }      // 0: Calientes, 1: Fríos, 2: Todos
 
     Scaffold(
         topBar = {
@@ -38,11 +38,13 @@ fun StatsScreen(viewModel: EurojackpotViewModel) {
             modifier = Modifier
                 .fillMaxSize()
                 .padding(padding)
-                .padding(horizontal = 12.dp, vertical = 8.dp)
+                .padding(horizontal = 12.dp, vertical = 6.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp)
         ) {
+            // Main Category Tabs (Principales vs Soles)
             TabRow(
                 selectedTabIndex = selectedTab,
-                modifier = Modifier.height(40.dp)
+                modifier = Modifier.height(38.dp)
             ) {
                 Tab(
                     selected = selectedTab == 0,
@@ -56,55 +58,53 @@ fun StatsScreen(viewModel: EurojackpotViewModel) {
                 )
             }
 
-            Spacer(modifier = Modifier.height(8.dp))
-
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            // Fluid Sub-Tabs (Calientes, Fríos, Todos) - No Scroll required for Top views
+            ScrollableTabRow(
+                selectedTabIndex = subTab,
+                edgePadding = 0.dp,
+                modifier = Modifier.height(36.dp),
+                divider = {}
             ) {
-                FilterChip(
-                    selected = viewMode == 0,
-                    onClick = { viewMode = 0 },
-                    label = { Text(if (selectedTab == 0) "Top 20 Calientes/Fríos" else "Top 5 Calientes/Fríos", style = MaterialTheme.typography.labelSmall) },
-                    modifier = Modifier.weight(1f).height(32.dp)
+                Tab(
+                    selected = subTab == 0,
+                    onClick = { subTab = 0 },
+                    text = { Text("🔥 Calientes", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold) }
                 )
-                FilterChip(
-                    selected = viewMode == 1,
-                    onClick = { viewMode = 1 },
-                    label = { Text("Todos", style = MaterialTheme.typography.labelSmall) },
-                    modifier = Modifier.weight(1f).height(32.dp)
+                Tab(
+                    selected = subTab == 1,
+                    onClick = { subTab = 1 },
+                    text = { Text("❄️ Fríos", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold) }
+                )
+                Tab(
+                    selected = subTab == 2,
+                    onClick = { subTab = 2 },
+                    text = { Text("📋 Todos", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold) }
                 )
             }
 
-            Spacer(modifier = Modifier.height(8.dp))
-
             val currentList = if (selectedTab == 0) mainFrequencies else euroFrequencies
+            val sortedByCount = remember(currentList) { currentList.sortedByDescending { it.count } }
+            val topLimit = if (selectedTab == 0) 20 else 5
 
-            if (viewMode == 0) {
-                // Top Ranking Mode: Top 20 for main, Top 5 for soles - compact grid to avoid scrolling
-                val sortedByCount = remember(currentList) { currentList.sortedByDescending { it.count } }
-                val topLimit = if (selectedTab == 0) 20 else 5
+            val hotTop = sortedByCount.take(topLimit)
+            val coldTop = sortedByCount.takeLast(topLimit).reversed()
 
-                val hotTop = sortedByCount.take(topLimit)
-                val coldTop = sortedByCount.takeLast(topLimit).reversed()
-
-                LazyColumn(
-                    modifier = Modifier.weight(1f).fillMaxWidth(),
-                    verticalArrangement = Arrangement.spacedBy(6.dp)
-                ) {
-                    item {
+            when (subTab) {
+                0 -> {
+                    // Hot Tab - Fits entirely on screen without scroll
+                    Column(
+                        modifier = Modifier.fillMaxSize(),
+                        verticalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
                         Text(
-                            text = "🔥 Top $topLimit Calientes:",
-                            style = MaterialTheme.typography.titleSmall,
+                            text = "🔥 Top $topLimit Números Calientes (Más frecuentes)",
+                            style = MaterialTheme.typography.labelMedium,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.primary
                         )
-                    }
-
-                    item {
                         LazyVerticalGrid(
                             columns = GridCells.Fixed(5),
-                            modifier = Modifier.fillMaxWidth().heightIn(max = 190.dp),
+                            modifier = Modifier.fillMaxWidth().weight(1f),
                             horizontalArrangement = Arrangement.spacedBy(4.dp),
                             verticalArrangement = Arrangement.spacedBy(4.dp)
                         ) {
@@ -119,7 +119,7 @@ fun StatsScreen(viewModel: EurojackpotViewModel) {
                                         NumberBall(
                                             number = freq.number,
                                             isEuro = selectedTab == 1,
-                                            size = 30.dp,
+                                            size = 32.dp,
                                             isHot = true,
                                             frequency = freq.count
                                         )
@@ -128,21 +128,22 @@ fun StatsScreen(viewModel: EurojackpotViewModel) {
                             }
                         }
                     }
-
-                    item {
-                        Spacer(modifier = Modifier.height(4.dp))
+                }
+                1 -> {
+                    // Cold Tab - Fits entirely on screen without scroll
+                    Column(
+                        modifier = Modifier.fillMaxSize(),
+                        verticalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
                         Text(
-                            text = "❄️ Top $topLimit Fríos (Mayor ausencia):",
-                            style = MaterialTheme.typography.titleSmall,
+                            text = "❄️ Top $topLimit Números Fríos (Mayor ausencia)",
+                            style = MaterialTheme.typography.labelMedium,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.secondary
                         )
-                    }
-
-                    item {
                         LazyVerticalGrid(
                             columns = GridCells.Fixed(5),
-                            modifier = Modifier.fillMaxWidth().heightIn(max = 190.dp),
+                            modifier = Modifier.fillMaxWidth().weight(1f),
                             horizontalArrangement = Arrangement.spacedBy(4.dp),
                             verticalArrangement = Arrangement.spacedBy(4.dp)
                         ) {
@@ -157,7 +158,7 @@ fun StatsScreen(viewModel: EurojackpotViewModel) {
                                         NumberBall(
                                             number = freq.number,
                                             isEuro = selectedTab == 1,
-                                            size = 30.dp,
+                                            size = 32.dp,
                                             isCold = true,
                                             frequency = freq.count
                                         )
@@ -167,62 +168,63 @@ fun StatsScreen(viewModel: EurojackpotViewModel) {
                         }
                     }
                 }
-            } else {
-                // All numbers mode - compact items
-                LazyColumn(
-                    modifier = Modifier.weight(1f).fillMaxWidth(),
-                    verticalArrangement = Arrangement.spacedBy(4.dp)
-                ) {
-                    items(currentList) { freq ->
-                        Card(
-                            modifier = Modifier.fillMaxWidth(),
-                            elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
-                        ) {
-                            Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(horizontal = 10.dp, vertical = 4.dp),
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                                verticalAlignment = Alignment.CenterVertically
+                2 -> {
+                    // All numbers scrollable list
+                    LazyColumn(
+                        modifier = Modifier.fillMaxSize().weight(1f),
+                        verticalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        items(currentList) { freq ->
+                            Card(
+                                modifier = Modifier.fillMaxWidth(),
+                                elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
                             ) {
                                 Row(
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .padding(horizontal = 10.dp, vertical = 4.dp),
+                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                    verticalAlignment = Alignment.CenterVertically
                                 ) {
-                                    NumberBall(
-                                        number = freq.number,
-                                        isEuro = selectedTab == 1,
-                                        size = 32.dp,
-                                        isHot = freq.isHot,
-                                        isCold = freq.isCold,
-                                        frequency = freq.count
-                                    )
-                                    Column {
-                                        Text(
-                                            text = if (selectedTab == 0) "Número ${freq.number}" else "Sol ${freq.number}",
-                                            fontWeight = FontWeight.Bold,
-                                            style = MaterialTheme.typography.bodySmall
+                                    Row(
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.spacedBy(10.dp)
+                                    ) {
+                                        NumberBall(
+                                            number = freq.number,
+                                            isEuro = selectedTab == 1,
+                                            size = 32.dp,
+                                            isHot = freq.isHot,
+                                            isCold = freq.isCold,
+                                            frequency = freq.count
                                         )
-                                        val statusText = if (freq.isHot) "🔥 Caliente" else if (freq.isCold) "❄️ Frío" else "Neutral"
+                                        Column {
+                                            Text(
+                                                text = if (selectedTab == 0) "Número ${freq.number}" else "Sol ${freq.number}",
+                                                fontWeight = FontWeight.Bold,
+                                                style = MaterialTheme.typography.bodySmall
+                                            )
+                                            val statusText = if (freq.isHot) "🔥 Caliente" else if (freq.isCold) "❄️ Frío" else "Neutral"
+                                            Text(
+                                                text = "$statusText • Sin salir: ${freq.timesNotDrawn}",
+                                                style = MaterialTheme.typography.labelSmall,
+                                                color = if (freq.isHot) MaterialTheme.colorScheme.error else if (freq.isCold) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.onSurfaceVariant
+                                            )
+                                        }
+                                    }
+
+                                    Column(horizontalAlignment = Alignment.End) {
                                         Text(
-                                            text = "$statusText • Sin salir: ${freq.timesNotDrawn}",
+                                            text = "${freq.count} salidas",
                                             style = MaterialTheme.typography.labelSmall,
-                                            color = if (freq.isHot) MaterialTheme.colorScheme.error else if (freq.isCold) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.onSurfaceVariant
+                                            fontWeight = FontWeight.SemiBold
+                                        )
+                                        Text(
+                                            text = "#${freq.rank}",
+                                            style = MaterialTheme.typography.labelSmall,
+                                            color = MaterialTheme.colorScheme.outline
                                         )
                                     }
-                                }
-
-                                Column(horizontalAlignment = Alignment.End) {
-                                    Text(
-                                        text = "${freq.count} salidas",
-                                        style = MaterialTheme.typography.labelSmall,
-                                        fontWeight = FontWeight.SemiBold
-                                    )
-                                    Text(
-                                        text = "#${freq.rank}",
-                                        style = MaterialTheme.typography.labelSmall,
-                                        color = MaterialTheme.colorScheme.outline
-                                    )
                                 }
                             }
                         }

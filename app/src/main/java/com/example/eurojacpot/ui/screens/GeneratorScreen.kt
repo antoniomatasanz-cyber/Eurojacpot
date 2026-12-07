@@ -24,7 +24,7 @@ import kotlinx.coroutines.launch
 @Composable
 fun GeneratorScreen(viewModel: EurojackpotViewModel) {
     val generatedBets by viewModel.generatedBets.collectAsState()
-    var betCount by remember { mutableStateOf(1) }
+    var betCount by remember { mutableIntStateOf(1) }
     var selectedMode by remember { mutableStateOf(GenerationMode.RANDOM) }
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
@@ -38,9 +38,9 @@ fun GeneratorScreen(viewModel: EurojackpotViewModel) {
                         Image(
                             painter = painterResource(id = R.drawable.ic_eurojackpot_logo),
                             contentDescription = "Logo",
-                            modifier = Modifier.size(36.dp).padding(end = 8.dp)
+                            modifier = Modifier.size(32.dp).padding(end = 8.dp)
                         )
-                        Text("Generador Eurojackpot")
+                        Text("Generador Inteligente", style = MaterialTheme.typography.titleMedium)
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
@@ -55,69 +55,78 @@ fun GeneratorScreen(viewModel: EurojackpotViewModel) {
                 .fillMaxSize()
                 .padding(padding)
                 .padding(16.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            Text(
-                text = "Estrategia de Generación:",
-                style = MaterialTheme.typography.bodyLarge,
-                fontWeight = FontWeight.Bold
-            )
-
-            Spacer(modifier = Modifier.height(8.dp))
-
-            // Generation Modes: Aleatorio, Calientes, Fríos, Mixto
-            Row(
+            // Strategy Selection Card
+            Card(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(4.dp)
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
+                elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
             ) {
-                listOf(
-                    GenerationMode.RANDOM to "🎲 Aleatorio",
-                    GenerationMode.HOT to "🔥 Calientes",
-                    GenerationMode.COLD to "❄️ Fríos",
-                    GenerationMode.MIXED to "🔀 Mixto"
-                ).forEach { (mode, title) ->
-                    FilterChip(
-                        selected = selectedMode == mode,
-                        onClick = { selectedMode = mode },
-                        label = { Text(title, style = MaterialTheme.typography.labelSmall) },
-                        modifier = Modifier.weight(1f)
+                Column(
+                    modifier = Modifier.padding(12.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Text(
+                        text = "Estrategia de Generación:",
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.primary
                     )
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        listOf(
+                            GenerationMode.RANDOM to "🎲 Aleatorio",
+                            GenerationMode.HOT to "🔥 Calientes",
+                            GenerationMode.COLD to "❄️ Fríos",
+                            GenerationMode.MIXED to "🔀 Mixto"
+                        ).forEach { (mode, title) ->
+                            FilterChip(
+                                selected = selectedMode == mode,
+                                onClick = { selectedMode = mode },
+                                label = { Text(title, style = MaterialTheme.typography.labelSmall) },
+                                modifier = Modifier.weight(1f)
+                            )
+                        }
+                    }
+
+                    Spacer(modifier = Modifier.height(2.dp))
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = "Apuestas:",
+                            style = MaterialTheme.typography.labelMedium,
+                            fontWeight = FontWeight.Medium
+                        )
+                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            (1..5).forEach { count ->
+                                FilterChip(
+                                    selected = betCount == count,
+                                    onClick = { betCount = count },
+                                    label = { Text("$count") },
+                                    modifier = Modifier.width(36.dp)
+                                )
+                            }
+                        }
+                    }
                 }
             }
-
-            Spacer(modifier = Modifier.height(12.dp))
-
-            Text(
-                text = "Número de apuestas a generar:",
-                style = MaterialTheme.typography.bodyMedium,
-                fontWeight = FontWeight.Medium
-            )
-
-            Spacer(modifier = Modifier.height(8.dp))
-
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                (1..5).forEach { count ->
-                    FilterChip(
-                        selected = betCount == count,
-                        onClick = { betCount = count },
-                        label = { Text("$count") }
-                    )
-                }
-            }
-
-            Spacer(modifier = Modifier.height(16.dp))
 
             Button(
                 onClick = { viewModel.generateBets(betCount, selectedMode) },
-                modifier = Modifier.fillMaxWidth().height(50.dp)
+                modifier = Modifier.fillMaxWidth().height(48.dp),
+                shape = RoundedCornerShape(12.dp)
             ) {
-                Text("Generar Combinación", style = MaterialTheme.typography.titleMedium)
+                Text("Generar Combinación", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
             }
-
-            Spacer(modifier = Modifier.height(20.dp))
 
             if (generatedBets.isEmpty()) {
                 Box(
@@ -127,34 +136,38 @@ fun GeneratorScreen(viewModel: EurojackpotViewModel) {
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
-                        text = "Selecciona tu estrategia y pulsa 'Generar Combinación'.",
+                        text = "Selecciona tu estrategia y pulsa 'Generar'.",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
             } else {
-                Text(
-                    text = "Combinaciones Generadas",
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold,
-                    modifier = Modifier.align(Alignment.Start)
-                )
-                Spacer(modifier = Modifier.height(8.dp))
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = "Combinaciones Generadas",
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
 
                 LazyColumn(
                     modifier = Modifier.weight(1f).fillMaxWidth(),
-                    verticalArrangement = Arrangement.spacedBy(16.dp)
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     items(generatedBets) { bet ->
                         Card(
                             modifier = Modifier.fillMaxWidth(),
-                            elevation = CardDefaults.cardElevation(defaultElevation = 3.dp)
+                            elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
                         ) {
                             Column(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .padding(16.dp),
-                                verticalArrangement = Arrangement.spacedBy(10.dp)
+                                    .padding(12.dp),
+                                verticalArrangement = Arrangement.spacedBy(8.dp)
                             ) {
                                 Row(
                                     modifier = Modifier.fillMaxWidth(),
@@ -162,13 +175,13 @@ fun GeneratorScreen(viewModel: EurojackpotViewModel) {
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
                                     Surface(
-                                        shape = RoundedCornerShape(8.dp),
+                                        shape = RoundedCornerShape(6.dp),
                                         color = MaterialTheme.colorScheme.secondaryContainer
                                     ) {
                                         Text(
                                             text = bet.mode.label,
-                                            style = MaterialTheme.typography.labelMedium,
-                                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+                                            style = MaterialTheme.typography.labelSmall,
+                                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
                                             color = MaterialTheme.colorScheme.onSecondaryContainer
                                         )
                                     }
@@ -179,7 +192,8 @@ fun GeneratorScreen(viewModel: EurojackpotViewModel) {
                                             scope.launch {
                                                 snackbarHostState.showSnackbar("¡Apuesta guardada con éxito!")
                                             }
-                                        }
+                                        },
+                                        modifier = Modifier.size(32.dp)
                                     ) {
                                         Icon(
                                             imageVector = Icons.Default.Favorite,
@@ -190,21 +204,21 @@ fun GeneratorScreen(viewModel: EurojackpotViewModel) {
                                 }
 
                                 Text(
-                                    text = "Números Principales (1-50):",
+                                    text = "Principales (1-50):",
                                     style = MaterialTheme.typography.labelSmall,
                                     color = MaterialTheme.colorScheme.outline
                                 )
 
                                 Row(
                                     modifier = Modifier.fillMaxWidth(),
-                                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                    horizontalArrangement = Arrangement.spacedBy(6.dp)
                                 ) {
                                     bet.mainNumbers.forEach { num ->
                                         val info = viewModel.getMainFrequencyInfo(num)
                                         NumberBall(
                                             number = num,
                                             isEuro = false,
-                                            size = 40.dp,
+                                            size = 36.dp,
                                             isHot = info?.isHot == true,
                                             isCold = info?.isCold == true,
                                             frequency = info?.count
@@ -213,21 +227,21 @@ fun GeneratorScreen(viewModel: EurojackpotViewModel) {
                                 }
 
                                 Text(
-                                    text = "Soles / Estrellas Euro (1-12):",
+                                    text = "Soles (1-12):",
                                     style = MaterialTheme.typography.labelSmall,
                                     color = MaterialTheme.colorScheme.outline
                                 )
 
                                 Row(
                                     modifier = Modifier.fillMaxWidth(),
-                                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                    horizontalArrangement = Arrangement.spacedBy(6.dp)
                                 ) {
                                     bet.euroNumbers.forEach { num ->
                                         val info = viewModel.getEuroFrequencyInfo(num)
                                         NumberBall(
                                             number = num,
                                             isEuro = true,
-                                            size = 40.dp,
+                                            size = 36.dp,
                                             isHot = info?.isHot == true,
                                             isCold = info?.isCold == true,
                                             frequency = info?.count
