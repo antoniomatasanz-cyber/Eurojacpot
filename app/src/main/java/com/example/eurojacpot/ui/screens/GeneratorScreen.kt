@@ -58,7 +58,7 @@ fun GeneratorScreen(viewModel: EurojackpotViewModel) {
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            // Strategy Selection Card with bold selected states
+            // Strategy Selection Card with uniform selectors
             Card(
                 modifier = Modifier.fillMaxWidth(),
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
@@ -66,7 +66,7 @@ fun GeneratorScreen(viewModel: EurojackpotViewModel) {
             ) {
                 Column(
                     modifier = Modifier.padding(12.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     Text(
                         text = "Estrategia de Generación:",
@@ -75,6 +75,7 @@ fun GeneratorScreen(viewModel: EurojackpotViewModel) {
                         color = MaterialTheme.colorScheme.primary
                     )
 
+                    // Uniform Strategy Chips
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(4.dp)
@@ -90,11 +91,16 @@ fun GeneratorScreen(viewModel: EurojackpotViewModel) {
                                 selected = isSelected,
                                 onClick = { selectedMode = mode },
                                 label = {
-                                    Text(
-                                        title,
-                                        style = MaterialTheme.typography.labelSmall,
-                                        fontWeight = if (isSelected) FontWeight.ExtraBold else FontWeight.Normal
-                                    )
+                                    Box(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        contentAlignment = Alignment.Center
+                                    ) {
+                                        Text(
+                                            title,
+                                            style = MaterialTheme.typography.labelSmall,
+                                            fontWeight = if (isSelected) FontWeight.ExtraBold else FontWeight.Normal
+                                        )
+                                    }
                                 },
                                 colors = FilterChipDefaults.filterChipColors(
                                     selectedContainerColor = MaterialTheme.colorScheme.primary,
@@ -107,13 +113,14 @@ fun GeneratorScreen(viewModel: EurojackpotViewModel) {
                                     selectedBorderColor = MaterialTheme.colorScheme.primary,
                                     borderColor = MaterialTheme.colorScheme.outline.copy(alpha = 0.5f)
                                 ),
-                                modifier = Modifier.weight(1f)
+                                modifier = Modifier.weight(1f).height(40.dp)
                             )
                         }
                     }
 
                     Spacer(modifier = Modifier.height(2.dp))
 
+                    // Uniform Bet Count Chips (1 to 5)
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween,
@@ -131,10 +138,15 @@ fun GeneratorScreen(viewModel: EurojackpotViewModel) {
                                     selected = isSelected,
                                     onClick = { betCount = count },
                                     label = {
-                                        Text(
-                                            "$count",
-                                            fontWeight = if (isSelected) FontWeight.ExtraBold else FontWeight.Normal
-                                        )
+                                        Box(
+                                            modifier = Modifier.fillMaxSize(),
+                                            contentAlignment = Alignment.Center
+                                        ) {
+                                            Text(
+                                                "$count",
+                                                fontWeight = if (isSelected) FontWeight.ExtraBold else FontWeight.Normal
+                                            )
+                                        }
                                     },
                                     colors = FilterChipDefaults.filterChipColors(
                                         selectedContainerColor = MaterialTheme.colorScheme.secondary,
@@ -147,7 +159,7 @@ fun GeneratorScreen(viewModel: EurojackpotViewModel) {
                                         selectedBorderColor = MaterialTheme.colorScheme.secondary,
                                         borderColor = MaterialTheme.colorScheme.outline.copy(alpha = 0.5f)
                                     ),
-                                    modifier = Modifier.width(38.dp)
+                                    modifier = Modifier.size(width = 44.dp, height = 40.dp)
                                 )
                             }
                         }
