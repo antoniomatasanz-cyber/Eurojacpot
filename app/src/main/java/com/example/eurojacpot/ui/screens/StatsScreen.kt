@@ -6,10 +6,12 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.eurojacpot.ui.components.NumberBall
@@ -41,44 +43,97 @@ fun StatsScreen(viewModel: EurojackpotViewModel) {
                 .padding(horizontal = 12.dp, vertical = 6.dp),
             verticalArrangement = Arrangement.spacedBy(6.dp)
         ) {
-            // Main Category Tabs (Principales vs Soles)
+            // Main Category Tabs with bold selected indication
             TabRow(
                 selectedTabIndex = selectedTab,
-                modifier = Modifier.height(38.dp)
+                modifier = Modifier.height(40.dp)
             ) {
                 Tab(
                     selected = selectedTab == 0,
                     onClick = { selectedTab = 0 },
-                    text = { Text("Principales (1-50)", style = MaterialTheme.typography.labelMedium) }
+                    text = {
+                        Text(
+                            "Principales (1-50)",
+                            style = MaterialTheme.typography.labelMedium,
+                            fontWeight = if (selectedTab == 0) FontWeight.ExtraBold else FontWeight.Normal,
+                            color = if (selectedTab == 0) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
                 )
                 Tab(
                     selected = selectedTab == 1,
                     onClick = { selectedTab = 1 },
-                    text = { Text("Soles (1-12)", style = MaterialTheme.typography.labelMedium) }
+                    text = {
+                        Text(
+                            "Soles (1-12)",
+                            style = MaterialTheme.typography.labelMedium,
+                            fontWeight = if (selectedTab == 1) FontWeight.ExtraBold else FontWeight.Normal,
+                            color = if (selectedTab == 1) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
                 )
             }
 
-            // Fluid Sub-Tabs (Calientes, Fríos, Todos) - No Scroll required for Top views
+            // High-contrast Sub-Tabs (Calientes, Fríos, Todos)
             ScrollableTabRow(
                 selectedTabIndex = subTab,
                 edgePadding = 0.dp,
-                modifier = Modifier.height(36.dp),
+                modifier = Modifier.height(38.dp),
                 divider = {}
             ) {
                 Tab(
                     selected = subTab == 0,
                     onClick = { subTab = 0 },
-                    text = { Text("🔥 Calientes", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold) }
+                    text = {
+                        Surface(
+                            shape = RoundedCornerShape(8.dp),
+                            color = if (subTab == 0) MaterialTheme.colorScheme.errorContainer else MaterialTheme.colorScheme.surfaceVariant
+                        ) {
+                            Text(
+                                "🔥 Calientes",
+                                style = MaterialTheme.typography.labelSmall,
+                                fontWeight = FontWeight.ExtraBold,
+                                color = if (subTab == 0) MaterialTheme.colorScheme.onErrorContainer else MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
+                            )
+                        }
+                    }
                 )
                 Tab(
                     selected = subTab == 1,
                     onClick = { subTab = 1 },
-                    text = { Text("❄️ Fríos", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold) }
+                    text = {
+                        Surface(
+                            shape = RoundedCornerShape(8.dp),
+                            color = if (subTab == 1) MaterialTheme.colorScheme.tertiaryContainer else MaterialTheme.colorScheme.surfaceVariant
+                        ) {
+                            Text(
+                                "❄️ Fríos",
+                                style = MaterialTheme.typography.labelSmall,
+                                fontWeight = FontWeight.ExtraBold,
+                                color = if (subTab == 1) MaterialTheme.colorScheme.onTertiaryContainer else MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
+                            )
+                        }
+                    }
                 )
                 Tab(
                     selected = subTab == 2,
                     onClick = { subTab = 2 },
-                    text = { Text("📋 Todos", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold) }
+                    text = {
+                        Surface(
+                            shape = RoundedCornerShape(8.dp),
+                            color = if (subTab == 2) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceVariant
+                        ) {
+                            Text(
+                                "📋 Todos",
+                                style = MaterialTheme.typography.labelSmall,
+                                fontWeight = FontWeight.ExtraBold,
+                                color = if (subTab == 2) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
+                            )
+                        }
+                    }
                 )
             }
 
@@ -91,7 +146,6 @@ fun StatsScreen(viewModel: EurojackpotViewModel) {
 
             when (subTab) {
                 0 -> {
-                    // Hot Tab - Fits entirely on screen without scroll
                     Column(
                         modifier = Modifier.fillMaxSize(),
                         verticalArrangement = Arrangement.spacedBy(6.dp)
@@ -100,7 +154,7 @@ fun StatsScreen(viewModel: EurojackpotViewModel) {
                             text = "🔥 Top $topLimit Números Calientes (Más frecuentes)",
                             style = MaterialTheme.typography.labelMedium,
                             fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.primary
+                            color = MaterialTheme.colorScheme.error
                         )
                         LazyVerticalGrid(
                             columns = GridCells.Fixed(5),
@@ -130,7 +184,6 @@ fun StatsScreen(viewModel: EurojackpotViewModel) {
                     }
                 }
                 1 -> {
-                    // Cold Tab - Fits entirely on screen without scroll
                     Column(
                         modifier = Modifier.fillMaxSize(),
                         verticalArrangement = Arrangement.spacedBy(6.dp)
@@ -139,7 +192,7 @@ fun StatsScreen(viewModel: EurojackpotViewModel) {
                             text = "❄️ Top $topLimit Números Fríos (Mayor ausencia)",
                             style = MaterialTheme.typography.labelMedium,
                             fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.secondary
+                            color = MaterialTheme.colorScheme.tertiary
                         )
                         LazyVerticalGrid(
                             columns = GridCells.Fixed(5),
@@ -169,7 +222,6 @@ fun StatsScreen(viewModel: EurojackpotViewModel) {
                     }
                 }
                 2 -> {
-                    // All numbers scrollable list
                     LazyColumn(
                         modifier = Modifier.fillMaxSize().weight(1f),
                         verticalArrangement = Arrangement.spacedBy(4.dp)

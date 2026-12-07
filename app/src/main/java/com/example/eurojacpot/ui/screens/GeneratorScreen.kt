@@ -58,7 +58,7 @@ fun GeneratorScreen(viewModel: EurojackpotViewModel) {
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            // Strategy Selection Card
+            // Strategy Selection Card with bold selected states
             Card(
                 modifier = Modifier.fillMaxWidth(),
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
@@ -85,10 +85,28 @@ fun GeneratorScreen(viewModel: EurojackpotViewModel) {
                             GenerationMode.COLD to "❄️ Fríos",
                             GenerationMode.MIXED to "🔀 Mixto"
                         ).forEach { (mode, title) ->
+                            val isSelected = selectedMode == mode
                             FilterChip(
-                                selected = selectedMode == mode,
+                                selected = isSelected,
                                 onClick = { selectedMode = mode },
-                                label = { Text(title, style = MaterialTheme.typography.labelSmall) },
+                                label = {
+                                    Text(
+                                        title,
+                                        style = MaterialTheme.typography.labelSmall,
+                                        fontWeight = if (isSelected) FontWeight.ExtraBold else FontWeight.Normal
+                                    )
+                                },
+                                colors = FilterChipDefaults.filterChipColors(
+                                    selectedContainerColor = MaterialTheme.colorScheme.primary,
+                                    selectedLabelColor = MaterialTheme.colorScheme.onPrimary,
+                                    containerColor = MaterialTheme.colorScheme.surface
+                                ),
+                                border = FilterChipDefaults.filterChipBorder(
+                                    enabled = true,
+                                    selected = isSelected,
+                                    selectedBorderColor = MaterialTheme.colorScheme.primary,
+                                    borderColor = MaterialTheme.colorScheme.outline.copy(alpha = 0.5f)
+                                ),
                                 modifier = Modifier.weight(1f)
                             )
                         }
@@ -108,11 +126,28 @@ fun GeneratorScreen(viewModel: EurojackpotViewModel) {
                         )
                         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                             (1..5).forEach { count ->
+                                val isSelected = betCount == count
                                 FilterChip(
-                                    selected = betCount == count,
+                                    selected = isSelected,
                                     onClick = { betCount = count },
-                                    label = { Text("$count") },
-                                    modifier = Modifier.width(36.dp)
+                                    label = {
+                                        Text(
+                                            "$count",
+                                            fontWeight = if (isSelected) FontWeight.ExtraBold else FontWeight.Normal
+                                        )
+                                    },
+                                    colors = FilterChipDefaults.filterChipColors(
+                                        selectedContainerColor = MaterialTheme.colorScheme.secondary,
+                                        selectedLabelColor = MaterialTheme.colorScheme.onSecondary,
+                                        containerColor = MaterialTheme.colorScheme.surface
+                                    ),
+                                    border = FilterChipDefaults.filterChipBorder(
+                                        enabled = true,
+                                        selected = isSelected,
+                                        selectedBorderColor = MaterialTheme.colorScheme.secondary,
+                                        borderColor = MaterialTheme.colorScheme.outline.copy(alpha = 0.5f)
+                                    ),
+                                    modifier = Modifier.width(38.dp)
                                 )
                             }
                         }
@@ -181,6 +216,7 @@ fun GeneratorScreen(viewModel: EurojackpotViewModel) {
                                         Text(
                                             text = bet.mode.label,
                                             style = MaterialTheme.typography.labelSmall,
+                                            fontWeight = FontWeight.Bold,
                                             modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
                                             color = MaterialTheme.colorScheme.onSecondaryContainer
                                         )
