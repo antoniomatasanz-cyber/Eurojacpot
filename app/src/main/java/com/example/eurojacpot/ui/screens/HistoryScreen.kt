@@ -19,7 +19,8 @@ import java.util.Locale
 @Composable
 fun HistoryScreen(viewModel: EurojackpotViewModel) {
     val filterMonths by viewModel.historyFilterMonths.collectAsState()
-    val filteredDraws by viewModel.getFilteredDraws().collectAsState(initial = emptyList())
+    val filteredDraws by remember(filterMonths) { viewModel.getFilteredDraws() }
+        .collectAsState(initial = emptyList())
     val dateFormatter = remember { SimpleDateFormat("dd/MM/yyyy", Locale.getDefault()) }
 
     Scaffold(
@@ -84,32 +85,78 @@ fun HistoryScreen(viewModel: EurojackpotViewModel) {
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .padding(16.dp),
-                                verticalArrangement = Arrangement.spacedBy(8.dp)
+                                verticalArrangement = Arrangement.spacedBy(10.dp)
                             ) {
-                                Text(
-                                    text = "Sorteo: ${dateFormatter.format(Date(draw.drawDate))}",
-                                    style = MaterialTheme.typography.titleSmall,
-                                    fontWeight = FontWeight.Bold,
-                                    color = MaterialTheme.colorScheme.primary
-                                )
-
-                                val mains = draw.mainNumbers.split(",").mapNotNull { it.trim().toIntOrNull() }
-                                val euros = draw.euroNumbers.split(",").mapNotNull { it.trim().toIntOrNull() }
-
                                 Row(
                                     modifier = Modifier.fillMaxWidth(),
                                     horizontalArrangement = Arrangement.SpaceBetween,
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
-                                    Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                                        mains.forEach { num ->
-                                            NumberBall(number = num, isEuro = false, size = 32.dp)
-                                        }
+                                    Text(
+                                        text = "Sorteo: ${dateFormatter.format(Date(draw.drawDate))}",
+                                        style = MaterialTheme.typography.titleSmall,
+                                        fontWeight = FontWeight.Bold,
+                                        color = MaterialTheme.colorScheme.primary
+                                    )
+                                    Surface(
+                                        shape = MaterialTheme.shapes.small,
+                                        color = MaterialTheme.colorScheme.secondaryContainer
+                                    ) {
+                                        Text(
+                                            text = "Oficial",
+                                            style = MaterialTheme.typography.labelSmall,
+                                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
+                                            color = MaterialTheme.colorScheme.onSecondaryContainer
+                                        )
                                     }
-                                    Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                                        euros.forEach { num ->
-                                            NumberBall(number = num, isEuro = true, size = 32.dp)
-                                        }
+                                }
+
+                                val mains = draw.mainNumbers.split(",").mapNotNull { it.trim().toIntOrNull() }
+                                val euros = draw.euroNumbers.split(",").mapNotNull { it.trim().toIntOrNull() }
+
+                                Text(
+                                    text = "Números Principales (1-50):",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.outline
+                                )
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                ) {
+                                    mains.forEach { num ->
+                                        val info = viewModel.getMainFrequencyInfo(num)
+                                        // Display frequency count (veces que salieron) and not drawn (veces que no salieron)
+                                        val freqLabel = info?.let { "${it.count}x" }
+                                        NumberBall(
+                                            number = num,
+                                            isEuro = false,
+                                            size = 38.dp,
+                                            isHot = info?.isHot == true,
+                                            isCold = info?.isCold == true,
+                                            frequency = info?.count
+                                        )
+                                    }
+                                }
+
+                                Text(
+                                    text = "Soles / Estrellas (1-12):",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.outline
+                                )
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                ) {
+                                    euros.forEach { num ->
+                                        val info = viewModel.getEuroFrequencyInfo(num)
+                                        NumberBall(
+                                            number = num,
+                                            isEuro = true,
+                                            size = 38.dp,
+                                            isHot = info?.isHot == true,
+                                            isCold = info?.isCold == true,
+                                            frequency = info?.count
+                                        )
                                     }
                                 }
                             }

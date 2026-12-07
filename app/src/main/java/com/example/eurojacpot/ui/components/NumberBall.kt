@@ -2,9 +2,9 @@ package com.example.eurojacpot.ui.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -21,39 +21,102 @@ import androidx.compose.ui.unit.sp
 fun NumberBall(
     number: Int,
     isEuro: Boolean = false,
-    size: Dp = 40.dp,
+    size: Dp = 42.dp,
     isHot: Boolean = false,
-    isCold: Boolean = false
+    isCold: Boolean = false,
+    frequency: Int? = null
 ) {
     val backgroundBrush = if (isEuro) {
         Brush.radialGradient(
-            colors = listOf(Color(0xFFFFD700), Color(0xFFDAA520))
+            colors = listOf(Color(0xFFFFDF00), Color(0xFFD4AF37))
         )
     } else {
         Brush.radialGradient(
-            colors = listOf(Color(0xFF4A90E2), Color(0xFF1B365D))
+            colors = listOf(Color(0xFF2196F3), Color(0xFF0D47A1))
         )
     }
 
-    val textColor = if (isEuro) Color(0xFF333333) else Color.White
+    val borderColor = when {
+        isHot -> Color(0xFFFF3D00)
+        isCold -> Color(0xFF00E5FF)
+        else -> Color.White.copy(alpha = 0.3f)
+    }
 
-    Box(
-        modifier = Modifier
-            .size(size)
-            .clip(CircleShape)
-            .background(backgroundBrush)
-            .border(
-                width = if (isHot || isCold) 2.dp else 0.dp,
-                color = if (isHot) Color.Red else if (isCold) Color.Cyan else Color.Transparent,
-                shape = CircleShape
-            ),
-        contentAlignment = Alignment.Center
+    val textColor = if (isEuro) Color(0xFF111111) else Color.White
+
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center
     ) {
-        Text(
-            text = number.toString().padStart(2, '0'),
-            color = textColor,
-            fontWeight = FontWeight.Bold,
-            fontSize = (size.value * 0.4f).sp
-        )
+        Box(
+            modifier = Modifier.wrapContentSize(),
+            contentAlignment = Alignment.Center
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(size)
+                    .clip(CircleShape)
+                    .background(backgroundBrush)
+                    .border(
+                        width = if (isHot || isCold) 2.5.dp else 1.dp,
+                        color = borderColor,
+                        shape = CircleShape
+                    ),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(
+                    text = number.toString().padStart(2, '0'),
+                    color = textColor,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = (size.value * 0.38f).sp
+                )
+            }
+
+            if (isHot) {
+                Box(
+                    modifier = Modifier
+                        .align(Alignment.TopEnd)
+                        .offset(x = 4.dp, y = (-2).dp)
+                        .clip(CircleShape)
+                        .background(Color(0xFFFF3D00))
+                        .padding(horizontal = 3.dp, vertical = 1.dp)
+                ) {
+                    Text(
+                        text = "🔥",
+                        fontSize = 9.sp
+                    )
+                }
+            } else if (isCold) {
+                Box(
+                    modifier = Modifier
+                        .align(Alignment.TopEnd)
+                        .offset(x = 4.dp, y = (-2).dp)
+                        .clip(CircleShape)
+                        .background(Color(0xFF00B0FF))
+                        .padding(horizontal = 3.dp, vertical = 1.dp)
+                ) {
+                    Text(
+                        text = "❄️",
+                        fontSize = 9.sp
+                    )
+                }
+            }
+        }
+
+        if (frequency != null) {
+            Spacer(modifier = Modifier.height(2.dp))
+            Box(
+                modifier = Modifier
+                    .clip(RoundedCornerShape(4.dp))
+                    .background(Color.Black.copy(alpha = 0.08f))
+                    .padding(horizontal = 4.dp, vertical = 1.dp)
+            ) {
+                Text(
+                    text = "${frequency}x",
+                    fontSize = 10.sp,
+                    fontWeight = FontWeight.SemiBold
+                )
+            }
+        }
     }
 }

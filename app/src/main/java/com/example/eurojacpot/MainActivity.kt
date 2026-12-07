@@ -41,15 +41,9 @@ class MainActivity : ComponentActivity() {
         setContent {
             EurojacpotTheme {
                 val isUnlocked by viewModel.isUnlocked.collectAsState()
-                val pinError by viewModel.pinError.collectAsState()
 
                 if (!isUnlocked) {
-                    PinLockScreen(
-                        pinError = pinError,
-                        onPinEntered = { pin ->
-                            viewModel.verifyPin(pin)
-                        }
-                    )
+                    PinLockScreen(viewModel = viewModel)
                 } else {
                     MainAppScreen(viewModel = viewModel)
                 }

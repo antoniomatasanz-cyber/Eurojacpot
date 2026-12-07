@@ -69,27 +69,81 @@ fun SavedBetsScreen(viewModel: EurojackpotViewModel) {
                                 horizontalArrangement = Arrangement.SpaceBetween,
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
-                                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                                    Text(
-                                        text = "Guardada: ${dateFormatter.format(Date(bet.timestamp))}",
-                                        style = MaterialTheme.typography.bodySmall,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                                    )
+                                Column(
+                                    modifier = Modifier.weight(1f),
+                                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                                ) {
+                                    Row(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        horizontalArrangement = Arrangement.SpaceBetween,
+                                        verticalAlignment = Alignment.CenterVertically
+                                    ) {
+                                        Text(
+                                            text = "Guardada: ${dateFormatter.format(Date(bet.timestamp))}",
+                                            style = MaterialTheme.typography.bodySmall,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                                        )
+
+                                        val mains = bet.mainNumbers.split(",").mapNotNull { it.trim().toIntOrNull() }
+                                        val hotCount = mains.count { viewModel.getMainFrequencyInfo(it)?.isHot == true }
+                                        val coldCount = mains.count { viewModel.getMainFrequencyInfo(it)?.isCold == true }
+
+                                        Surface(
+                                            shape = MaterialTheme.shapes.small,
+                                            color = MaterialTheme.colorScheme.secondaryContainer
+                                        ) {
+                                            Text(
+                                                text = "🔥 $hotCount | ❄️ $coldCount",
+                                                style = MaterialTheme.typography.labelSmall,
+                                                modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
+                                                color = MaterialTheme.colorScheme.onSecondaryContainer
+                                            )
+                                        }
+                                    }
 
                                     val mains = bet.mainNumbers.split(",").mapNotNull { it.trim().toIntOrNull() }
                                     val euros = bet.euroNumbers.split(",").mapNotNull { it.trim().toIntOrNull() }
 
+                                    Text(
+                                        text = "Principales:",
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = MaterialTheme.colorScheme.outline
+                                    )
                                     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                                         mains.forEach { num ->
-                                            NumberBall(number = num, isEuro = false, size = 36.dp)
+                                            val info = viewModel.getMainFrequencyInfo(num)
+                                            NumberBall(
+                                                number = num,
+                                                isEuro = false,
+                                                size = 36.dp,
+                                                isHot = info?.isHot == true,
+                                                isCold = info?.isCold == true,
+                                                frequency = info?.count
+                                            )
                                         }
                                     }
+
+                                    Text(
+                                        text = "Soles / Estrellas:",
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = MaterialTheme.colorScheme.outline
+                                    )
                                     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                                         euros.forEach { num ->
-                                            NumberBall(number = num, isEuro = true, size = 36.dp)
+                                            val info = viewModel.getEuroFrequencyInfo(num)
+                                            NumberBall(
+                                                number = num,
+                                                isEuro = true,
+                                                size = 36.dp,
+                                                isHot = info?.isHot == true,
+                                                isCold = info?.isCold == true,
+                                                frequency = info?.count
+                                            )
                                         }
                                     }
                                 }
+
+                                Spacer(modifier = Modifier.width(8.dp))
 
                                 IconButton(
                                     onClick = { viewModel.deleteSavedBet(bet.id) }

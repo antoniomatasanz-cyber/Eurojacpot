@@ -8,6 +8,7 @@ import com.example.eurojacpot.data.EurojackpotDatabase
 import com.example.eurojacpot.data.EurojackpotRepository
 import com.example.eurojacpot.data.SavedBetEntity
 import com.example.eurojacpot.data.SecurityPrefs
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -17,16 +18,36 @@ import kotlinx.coroutines.launch
 import java.util.Calendar
 import java.util.Random
 
+enum class GenerationMode(val label: String) {
+    RANDOM("🎲 Aleatorio"),
+    HOT("🔥 Calientes"),
+    COLD("❄️ Fríos"),
+    MIXED("🔀 Mixto")
+}
+
+enum class PinState {
+    CREATE_INITIAL, // First time creating PIN
+    CONFIRM_INITIAL, // Confirming initial PIN
+    ENTER_UNLOCK,    // Entering PIN to unlock
+    CHANGE_OLD,      // Changing PIN: enter old
+    CHANGE_NEW,      // Changing PIN: enter new
+    CHANGE_CONFIRM   // Changing PIN: confirm new
+}
+
 data class GeneratedBet(
     val mainNumbers: List<Int>,
-    val euroNumbers: List<Int>
+    val euroNumbers: List<Int>,
+    val mode: GenerationMode = GenerationMode.RANDOM
 )
 
 data class NumberFrequency(
     val number: Int,
     val count: Int,
+    val timesNotDrawn: Int,
+    val totalDraws: Int,
     val isHot: Boolean = false,
-    val isCold: Boolean = false
+    val isCold: Boolean = false,
+    val rank: Int = 0
 )
 
 class EurojackpotViewModel(application: Application) : AndroidViewModel(application) {
@@ -37,8 +58,25 @@ class EurojackpotViewModel(application: Application) : AndroidViewModel(applicat
     private val _isUnlocked = MutableStateFlow(false)
     val isUnlocked: StateFlow<Boolean> = _isUnlocked.asStateFlow()
 
+    private val _isPinConfigured = MutableStateFlow(securityPrefs.isPinConfigured())
+    val isPinConfigured: StateFlow<Boolean> = _isPinConfigured.asStateFlow()
+
+    private val _pinState = MutableStateFlow(
+        if (securityPrefs.isPinConfigured()) PinState.ENTER_UNLOCK else PinState.CREATE_INITIAL
+    )
+    val pinState: StateFlow<PinState> = _pinState.asStateFlow()
+
+    private val _pinMessage = MutableStateFlow(
+        if (securityPrefs.isPinConfigured()) "Introduce tu PIN de seguridad" else "Crea tu PIN de seguridad (4 dígitos)"
+    )
+    val pinMessage: StateFlow<String> = _pinMessage.asStateFlow()
+
     private val _pinError = MutableStateFlow(false)
     val pinError: StateFlow<Boolean> = _pinError.asStateFlow()
+
+    // Temporary storage for PIN creation / change workflow
+    private var tempPinBuffer: String = ""
+    private var oldPinBuffer: String = ""
 
     private val _generatedBets = MutableStateFlow<List<GeneratedBet>>(emptyList())
     val generatedBets: StateFlow<List<GeneratedBet>> = _generatedBets.asStateFlow()
@@ -65,39 +103,203 @@ class EurojackpotViewModel(application: Application) : AndroidViewModel(applicat
         }
     }
 
-    fun verifyPin(inputPin: String): Boolean {
-        val correctPin = securityPrefs.getPin()
-        if (inputPin == correctPin) {
-            _isUnlocked.value = true
-            _pinError.value = false
-            return true
-        } else {
-            _pinError.value = true
-            return false
+    fun handlePinInput(digit: String): Boolean {
+        // Returns true if PIN action completed successfully
+        return false
+    }
+
+    fun processPin(enteredPin: PinInputResult) {
+        // Handled directly or via viewmodel actions
+    }
+
+    fun submitPin(pin: String) {
+        when (_pinState.value) {
+            PinState.CREATE_INITIAL -> {
+                if (pin.length == 4) {
+                    tempPinBuffer = pin
+                    _pinState.value = PinState.CONFIRM_INITIAL
+                    _pinMessage.value = "Confirma tu PIN de seguridad"
+                    _pinError.value = false
+                }
+            }
+            PinState.CONFIRM_INITIAL -> {
+                if (pin == tempPinBuffer) {
+                    securityPrefs.setPin(pin)
+                    _isPinConfigured.value = true
+                    _isUnlocked.value = true
+                    _pinError.value = false
+                    _pinState.value = PinState.ENTER_UNLOCK
+                    _pinMessage.value = "Introduce tu PIN"
+                } else {
+                    _pinError.value = true
+                    _pinMessage.value = "Los PINs no coinciden. Vuelve a crearlo."
+                    _pinState.value = PinState.CREATE_INITIAL
+                    tempPinBuffer = ""
+                }
+            }
+            PinState.ENTER_UNLOCK -> {
+                val correctPin = securityPrefs.getPin()
+                if (pin == correctPin) {
+                    _isUnlocked.value = true
+                    _pinError.value = false
+                } else {
+                    _pinError.value = true
+                    _pinMessage.value = "PIN incorrecto. Inténtalo de nuevo."
+                }
+            }
+            PinState.CHANGE_OLD -> {
+                val correctPin = securityPrefs.getPin()
+                if (pin == correctPin) {
+                    oldPinBuffer = pin
+                    _pinState.value = PinState.CHANGE_NEW
+                    _pinMessage.value = "Introduce el nuevo PIN (4 dígitos)"
+                    _pinError.value = false
+                } else {
+                    _pinError.value = true
+                    _pinMessage.value = "PIN actual incorrecto"
+                }
+            }
+            PinState.CHANGE_NEW -> {
+                if (pin.length == 4) {
+                    tempPinBuffer = pin
+                    _pinState.value = PinState.CHANGE_CONFIRM
+                    _pinMessage.value = "Confirma el nuevo PIN"
+                    _pinError.value = false
+                }
+            }
+            PinState.CHANGE_CONFIRM -> {
+                if (pin == tempPinBuffer) {
+                    securityPrefs.setPin(pin)
+                    _pinError.value = false
+                    _pinState.value = PinState.ENTER_UNLOCK
+                    _pinMessage.value = "¡PIN cambiado con éxito! Introduce tu PIN"
+                } else {
+                    _pinError.value = true
+                    _pinMessage.value = "No coinciden. Introduce nuevo PIN"
+                    _pinState.value = PinState.CHANGE_NEW
+                }
+            }
         }
     }
 
-    fun setCustomPin(newPin: String) {
-        securityPrefs.setPin(newPin)
-    }
-
-    fun lockApp() {
+    fun startChangePin() {
+        _pinState.value = PinState.CHANGE_OLD
+        _pinMessage.value = "Introduce tu PIN actual"
+        _pinError.value = false
         _isUnlocked.value = false
     }
 
-    fun generateBets(count: Int) {
+    fun cancelChangePin() {
+        if (_isPinConfigured.value) {
+            _pinState.value = PinState.ENTER_UNLOCK
+            _pinMessage.value = "Introduce tu PIN"
+            _isUnlocked.value = true
+        }
+    }
+
+    fun lockApp() {
+        if (_isPinConfigured.value) {
+            _pinState.value = PinState.ENTER_UNLOCK
+            _pinMessage.value = "Introduce tu PIN"
+        } else {
+            _pinState.value = PinState.CREATE_INITIAL
+            _pinMessage.value = "Crea tu PIN de seguridad (4 dígitos)"
+        }
+        _isUnlocked.value = false
+        _pinError.value = false
+    }
+
+    fun getMainFrequencyInfo(number: Int): NumberFrequency? {
+        return _mainFrequencies.value.find { it.number == number }
+    }
+
+    fun getEuroFrequencyInfo(number: Int): NumberFrequency? {
+        return _euroFrequencies.value.find { it.number == number }
+    }
+
+    fun generateBets(count: Int, mode: GenerationMode) {
         val bets = mutableListOf<GeneratedBet>()
         val random = Random()
+
+        val mainList = _mainFrequencies.value
+        val euroList = _euroFrequencies.value
+
+        // Top 20 hot main, bottom 20 cold main
+        val hotMains = mainList.filter { it.isHot }.map { it.number }.ifEmpty { (1..20).toList() }
+        val coldMains = mainList.filter { it.isCold }.map { it.number }.ifEmpty { (31..50).toList() }
+
+        // Top 5 hot euro, bottom 5 cold euro
+        val hotEuros = euroList.filter { it.isHot }.map { it.number }.ifEmpty { (1..5).toList() }
+        val coldEuros = euroList.filter { it.isCold }.map { it.number }.ifEmpty { (8..12).toList() }
+
         for (i in 0 until count) {
             val mainSet = mutableSetOf<Int>()
-            while (mainSet.size < 5) {
-                mainSet.add(random.nextInt(50) + 1)
-            }
             val euroSet = mutableSetOf<Int>()
-            while (euroSet.size < 2) {
-                euroSet.add(random.nextInt(12) + 1)
+
+            when (mode) {
+                GenerationMode.HOT -> {
+                    val mainPool = hotMains.shuffled(random)
+                    mainSet.addAll(mainPool.take(5.coerceAtMost(mainPool.size)))
+                    while (mainSet.size < 5) {
+                        mainSet.add(random.nextInt(50) + 1)
+                    }
+
+                    val euroPool = hotEuros.shuffled(random)
+                    euroSet.addAll(euroPool.take(2.coerceAtMost(euroPool.size)))
+                    while (euroSet.size < 2) {
+                        euroSet.add(random.nextInt(12) + 1)
+                    }
+                }
+                GenerationMode.COLD -> {
+                    val mainPool = coldMains.shuffled(random)
+                    mainSet.addAll(mainPool.take(5.coerceAtMost(mainPool.size)))
+                    while (mainSet.size < 5) {
+                        mainSet.add(random.nextInt(50) + 1)
+                    }
+
+                    val euroPool = coldEuros.shuffled(random)
+                    euroSet.addAll(euroPool.take(2.coerceAtMost(euroPool.size)))
+                    while (euroSet.size < 2) {
+                        euroSet.add(random.nextInt(12) + 1)
+                    }
+                }
+                GenerationMode.MIXED -> {
+                    // Pick 3 hot mains, 2 cold mains
+                    val hotMainPool = hotMains.shuffled(random)
+                    val coldMainPool = coldMains.shuffled(random)
+
+                    mainSet.addAll(hotMainPool.take(3.coerceAtMost(hotMainPool.size)))
+                    coldMainPool.forEach { num ->
+                        if (mainSet.size < 5) mainSet.add(num)
+                    }
+                    while (mainSet.size < 5) {
+                        mainSet.add(random.nextInt(50) + 1)
+                    }
+
+                    // Pick 1 hot euro, 1 cold euro
+                    if (hotEuros.isNotEmpty()) euroSet.add(hotEuros.shuffled(random).first())
+                    if (coldEuros.isNotEmpty()) euroSet.add(coldEuros.shuffled(random).first())
+                    while (euroSet.size < 2) {
+                        euroSet.add(random.nextInt(12) + 1)
+                    }
+                }
+                GenerationMode.RANDOM -> {
+                    while (mainSet.size < 5) {
+                        mainSet.add(random.nextInt(50) + 1)
+                    }
+                    while (euroSet.size < 2) {
+                        euroSet.add(random.nextInt(12) + 1)
+                    }
+                }
             }
-            bets.add(GeneratedBet(mainSet.sorted(), euroSet.sorted()))
+
+            bets.add(
+                GeneratedBet(
+                    mainNumbers = mainSet.sorted(),
+                    euroNumbers = euroSet.sorted(),
+                    mode = mode
+                )
+            )
         }
         _generatedBets.value = bets
     }
@@ -124,8 +326,9 @@ class EurojackpotViewModel(application: Application) : AndroidViewModel(applicat
     }
 
     private fun calculateFrequencies(draws: List<DrawEntity>) {
-        val mainCounts = MutableMap(50) { it + 1 to 0 }
-        val euroCounts = MutableMap(12) { it + 1 to 0 }
+        val totalDraws = draws.size.coerceAtLeast(1)
+        val mainCounts = (1..50).associateWith { 0 }.toMutableMap()
+        val euroCounts = (1..12).associateWith { 0 }.toMutableMap()
 
         for (draw in draws) {
             val mains = draw.mainNumbers.split(",").mapNotNull { it.trim().toIntOrNull() }
@@ -139,23 +342,33 @@ class EurojackpotViewModel(application: Application) : AndroidViewModel(applicat
             }
         }
 
+        // Top 20 hot, bottom 20 cold for main (1..50)
         val sortedMain = mainCounts.entries.sortedByDescending { it.value }
         val mainFreqList = sortedMain.mapIndexed { index, entry ->
+            val count = entry.value
             NumberFrequency(
                 number = entry.key,
-                count = entry.value,
-                isHot = index < 10,
-                isCold = index >= sortedMain.size - 10
+                count = count,
+                timesNotDrawn = totalDraws - count,
+                totalDraws = totalDraws,
+                isHot = index < 20,
+                isCold = index >= sortedMain.size - 20,
+                rank = index + 1
             )
         }.sortedBy { it.number }
 
+        // Top 5 hot, bottom 5 cold for euro / soles (1..12) -> As requested: top 5 soles calientes y fríos
         val sortedEuro = euroCounts.entries.sortedByDescending { it.value }
         val euroFreqList = sortedEuro.mapIndexed { index, entry ->
+            val count = entry.value
             NumberFrequency(
                 number = entry.key,
-                count = entry.value,
-                isHot = index < 3,
-                isCold = index >= sortedEuro.size - 3
+                count = count,
+                timesNotDrawn = totalDraws - count,
+                totalDraws = totalDraws,
+                isHot = index < 5,
+                isCold = index >= sortedEuro.size - 5,
+                rank = index + 1
             )
         }.sortedBy { it.number }
 
@@ -169,3 +382,5 @@ class EurojackpotViewModel(application: Application) : AndroidViewModel(applicat
         return repository.getDrawsSince(calendar.timeInMillis)
     }
 }
+
+class PinInputResult

@@ -1,9 +1,11 @@
 package com.example.eurojacpot.ui.screens
 
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -15,13 +17,15 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.eurojacpot.R
+import com.example.eurojacpot.ui.viewmodel.EurojackpotViewModel
+import com.example.eurojacpot.ui.viewmodel.PinState
 
 @Composable
-fun PinLockScreen(
-    pinError: Boolean,
-    onPinEntered: (String) -> Unit
-) {
+fun PinLockScreen(viewModel: EurojackpotViewModel) {
     var enteredPin by remember { mutableStateOf("") }
+    val pinError by viewModel.pinError.collectAsState()
+    val pinState by viewModel.pinState.collectAsState()
+    val pinMessage by viewModel.pinMessage.collectAsState()
 
     Surface(
         modifier = Modifier.fillMaxSize(),
@@ -37,26 +41,33 @@ fun PinLockScreen(
             Image(
                 painter = painterResource(id = R.drawable.ic_eurojackpot_logo),
                 contentDescription = "Logo Eurojackpot",
-                modifier = Modifier.size(96.dp)
+                modifier = Modifier.size(100.dp)
             )
 
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(20.dp))
 
             Text(
-                text = "Eurojackpot Seguro",
+                text = "Eurojackpot Pro",
                 style = MaterialTheme.typography.headlineMedium,
                 fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onBackground
+                color = MaterialTheme.colorScheme.primary
             )
 
             Spacer(modifier = Modifier.height(8.dp))
 
-            Text(
-                text = "Introduce tu PIN (por defecto: 1234)",
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                textAlign = TextAlign.Center
-            )
+            Surface(
+                shape = RoundedCornerShape(12.dp),
+                color = MaterialTheme.colorScheme.surfaceVariant
+            ) {
+                Text(
+                    text = pinMessage,
+                    style = MaterialTheme.typography.bodyMedium,
+                    fontWeight = FontWeight.Medium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
+                )
+            }
 
             Spacer(modifier = Modifier.height(32.dp))
 
@@ -68,7 +79,7 @@ fun PinLockScreen(
                     val filled = i < enteredPin.length
                     Box(
                         modifier = Modifier
-                            .size(20.dp)
+                            .size(24.dp)
                             .clip(CircleShape)
                             .background(
                                 if (filled) MaterialTheme.colorScheme.primary
@@ -81,13 +92,14 @@ fun PinLockScreen(
             if (pinError) {
                 Spacer(modifier = Modifier.height(12.dp))
                 Text(
-                    text = "PIN incorrecto. Prueba con 1234",
+                    text = "⚠️ Comprueba el PIN e inténtalo de nuevo",
                     color = MaterialTheme.colorScheme.error,
-                    style = MaterialTheme.typography.bodySmall
+                    style = MaterialTheme.typography.bodySmall,
+                    fontWeight = FontWeight.Bold
                 )
             }
 
-            Spacer(modifier = Modifier.height(48.dp))
+            Spacer(modifier = Modifier.height(40.dp))
 
             val buttons = listOf(
                 listOf("1", "2", "3"),
@@ -111,10 +123,9 @@ fun PinLockScreen(
                                         if (enteredPin.length < 4) {
                                             enteredPin += digit
                                             if (enteredPin.length == 4) {
-                                                onPinEntered(enteredPin)
-                                                if (pinError) {
-                                                    enteredPin = ""
-                                                }
+                                                val pinToSubmit = enteredPin
+                                                enteredPin = ""
+                                                viewModel.submitPin(pinToSubmit)
                                             }
                                         }
                                     }
@@ -125,7 +136,8 @@ fun PinLockScreen(
                             colors = ButtonDefaults.buttonColors(
                                 containerColor = MaterialTheme.colorScheme.surfaceVariant,
                                 contentColor = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
+                            ),
+                            elevation = ButtonDefaults.buttonElevation(defaultElevation = 2.dp)
                         ) {
                             Text(
                                 text = digit,
@@ -134,6 +146,13 @@ fun PinLockScreen(
                             )
                         }
                     }
+                }
+            }
+
+            if (pinState == PinState.CHANGE_OLD || pinState == PinState.CHANGE_NEW || pinState == PinState.CHANGE_CONFIRM) {
+                Spacer(modifier = Modifier.height(16.dp))
+                TextButton(onClick = { viewModel.cancelChangePin() }) {
+                    Text("Cancelar cambio de PIN")
                 }
             }
         }

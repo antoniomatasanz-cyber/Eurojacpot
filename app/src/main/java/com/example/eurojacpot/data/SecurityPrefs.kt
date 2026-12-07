@@ -6,8 +6,8 @@ import android.content.SharedPreferences
 class SecurityPrefs(context: Context) {
     private val prefs: SharedPreferences = context.getSharedPreferences("eurojackpot_security", Context.MODE_PRIVATE)
 
-    fun getPin(): String {
-        return prefs.getString("user_pin", "1234") ?: "1234"
+    fun getPin(): String? {
+        return prefs.getString("user_pin", null)
     }
 
     fun setPin(newPin: String) {
@@ -16,5 +16,9 @@ class SecurityPrefs(context: Context) {
 
     fun isPinConfigured(): Boolean {
         return prefs.contains("user_pin")
+    }
+
+    fun clearPin() {
+        prefs.edit().remove("user_pin").apply()
     }
 }

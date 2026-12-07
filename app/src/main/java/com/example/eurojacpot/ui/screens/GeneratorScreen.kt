@@ -4,6 +4,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material3.*
@@ -16,6 +17,7 @@ import androidx.compose.ui.unit.dp
 import com.example.eurojacpot.R
 import com.example.eurojacpot.ui.components.NumberBall
 import com.example.eurojacpot.ui.viewmodel.EurojackpotViewModel
+import com.example.eurojacpot.ui.viewmodel.GenerationMode
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -23,6 +25,7 @@ import kotlinx.coroutines.launch
 fun GeneratorScreen(viewModel: EurojackpotViewModel) {
     val generatedBets by viewModel.generatedBets.collectAsState()
     var betCount by remember { mutableStateOf(1) }
+    var selectedMode by remember { mutableStateOf(GenerationMode.RANDOM) }
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
 
@@ -55,12 +58,42 @@ fun GeneratorScreen(viewModel: EurojackpotViewModel) {
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Text(
-                text = "Selecciona el número de apuestas a generar:",
+                text = "Estrategia de Generación:",
                 style = MaterialTheme.typography.bodyLarge,
+                fontWeight = FontWeight.Bold
+            )
+
+            Spacer(modifier = Modifier.height(8.dp))
+
+            // Generation Modes: Aleatorio, Calientes, Fríos, Mixto
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(4.dp)
+            ) {
+                listOf(
+                    GenerationMode.RANDOM to "🎲 Aleatorio",
+                    GenerationMode.HOT to "🔥 Calientes",
+                    GenerationMode.COLD to "❄️ Fríos",
+                    GenerationMode.MIXED to "🔀 Mixto"
+                ).forEach { (mode, title) ->
+                    FilterChip(
+                        selected = selectedMode == mode,
+                        onClick = { selectedMode = mode },
+                        label = { Text(title, style = MaterialTheme.typography.labelSmall) },
+                        modifier = Modifier.weight(1f)
+                    )
+                }
+            }
+
+            Spacer(modifier = Modifier.height(12.dp))
+
+            Text(
+                text = "Número de apuestas a generar:",
+                style = MaterialTheme.typography.bodyMedium,
                 fontWeight = FontWeight.Medium
             )
 
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(8.dp))
 
             Row(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -78,13 +111,13 @@ fun GeneratorScreen(viewModel: EurojackpotViewModel) {
             Spacer(modifier = Modifier.height(16.dp))
 
             Button(
-                onClick = { viewModel.generateBets(betCount) },
+                onClick = { viewModel.generateBets(betCount, selectedMode) },
                 modifier = Modifier.fillMaxWidth().height(50.dp)
             ) {
                 Text("Generar Combinación", style = MaterialTheme.typography.titleMedium)
             }
 
-            Spacer(modifier = Modifier.height(24.dp))
+            Spacer(modifier = Modifier.height(20.dp))
 
             if (generatedBets.isEmpty()) {
                 Box(
@@ -94,61 +127,112 @@ fun GeneratorScreen(viewModel: EurojackpotViewModel) {
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
-                        text = "Pulsa 'Generar Combinación' para crear tus apuestas de Eurojackpot.",
+                        text = "Selecciona tu estrategia y pulsa 'Generar Combinación'.",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
             } else {
                 Text(
-                    text = "Apuestas Generadas",
+                    text = "Combinaciones Generadas",
                     style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
                     modifier = Modifier.align(Alignment.Start)
                 )
                 Spacer(modifier = Modifier.height(8.dp))
 
                 LazyColumn(
                     modifier = Modifier.weight(1f).fillMaxWidth(),
-                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                    verticalArrangement = Arrangement.spacedBy(16.dp)
                 ) {
                     items(generatedBets) { bet ->
                         Card(
                             modifier = Modifier.fillMaxWidth(),
-                            elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+                            elevation = CardDefaults.cardElevation(defaultElevation = 3.dp)
                         ) {
-                            Row(
+                            Column(
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .padding(16.dp),
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                                verticalAlignment = Alignment.CenterVertically
+                                verticalArrangement = Arrangement.spacedBy(10.dp)
                             ) {
-                                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                                        bet.mainNumbers.forEach { num ->
-                                            NumberBall(number = num, isEuro = false, size = 36.dp)
-                                        }
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Surface(
+                                        shape = RoundedCornerShape(8.dp),
+                                        color = MaterialTheme.colorScheme.secondaryContainer
+                                    ) {
+                                        Text(
+                                            text = bet.mode.label,
+                                            style = MaterialTheme.typography.labelMedium,
+                                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+                                            color = MaterialTheme.colorScheme.onSecondaryContainer
+                                        )
                                     }
-                                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                                        bet.euroNumbers.forEach { num ->
-                                            NumberBall(number = num, isEuro = true, size = 36.dp)
+
+                                    IconButton(
+                                        onClick = {
+                                            viewModel.saveBet(bet)
+                                            scope.launch {
+                                                snackbarHostState.showSnackbar("¡Apuesta guardada con éxito!")
+                                            }
                                         }
+                                    ) {
+                                        Icon(
+                                            imageVector = Icons.Default.Favorite,
+                                            contentDescription = "Guardar Apuesta",
+                                            tint = MaterialTheme.colorScheme.primary
+                                        )
                                     }
                                 }
 
-                                IconButton(
-                                    onClick = {
-                                        viewModel.saveBet(bet)
-                                        scope.launch {
-                                            snackbarHostState.showSnackbar("¡Apuesta guardada con éxito!")
-                                        }
-                                    }
+                                Text(
+                                    text = "Números Principales (1-50):",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.outline
+                                )
+
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp)
                                 ) {
-                                    Icon(
-                                        imageVector = Icons.Default.Favorite,
-                                        contentDescription = "Guardar",
-                                        tint = MaterialTheme.colorScheme.primary
-                                    )
+                                    bet.mainNumbers.forEach { num ->
+                                        val info = viewModel.getMainFrequencyInfo(num)
+                                        NumberBall(
+                                            number = num,
+                                            isEuro = false,
+                                            size = 40.dp,
+                                            isHot = info?.isHot == true,
+                                            isCold = info?.isCold == true,
+                                            frequency = info?.count
+                                        )
+                                    }
+                                }
+
+                                Text(
+                                    text = "Soles / Estrellas Euro (1-12):",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.outline
+                                )
+
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                ) {
+                                    bet.euroNumbers.forEach { num ->
+                                        val info = viewModel.getEuroFrequencyInfo(num)
+                                        NumberBall(
+                                            number = num,
+                                            isEuro = true,
+                                            size = 40.dp,
+                                            isHot = info?.isHot == true,
+                                            isCold = info?.isCold == true,
+                                            frequency = info?.count
+                                        )
+                                    }
                                 }
                             }
                         }
