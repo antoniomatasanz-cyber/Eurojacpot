@@ -23,118 +23,90 @@ import androidx.compose.ui.unit.sp
 fun NumberBall(
     number: Int,
     isEuro: Boolean = false,
-    size: Dp = 42.dp,
+    size: Dp = 44.dp,
     isHot: Boolean = false,
     isCold: Boolean = false,
     frequency: Int? = null
 ) {
-    // Dynamic background brush with hot/cold accents
+    // Distinct background colors so the number is 100% clean and unobstructed
     val backgroundBrush = when {
         isHot -> Brush.radialGradient(
-            colors = listOf(Color(0xFFFF5722), Color(0xFFD32F2F))
+            colors = listOf(Color(0xFFFF5722), Color(0xFFC62828)) // Fiery Red/Orange for Hot
         )
         isCold -> Brush.radialGradient(
-            colors = listOf(Color(0xFF00E5FF), Color(0xFF0091EA))
+            colors = listOf(Color(0xFF00E5FF), Color(0xFF0277BD)) // Icy Blue/Cyan for Cold
         )
         isEuro -> Brush.radialGradient(
-            colors = listOf(Color(0xFFFFEA3B), Color(0xFFFFC107))
+            colors = listOf(Color(0xFFFFEE58), Color(0xFFFF8F00)) // Golden for Soles/Euros
         )
         else -> Brush.radialGradient(
-            colors = listOf(Color(0xFF2196F3), Color(0xFF0D47A1))
+            colors = listOf(Color(0xFF42A5F5), Color(0xFF1565C0)) // Blue for Main
         )
     }
 
     val borderColor = when {
-        isHot -> Color(0xFFFFD700) // Golden bright ring for hot
-        isCold -> Color(0xFFFFFFFF) // White crystal ring for cold
-        else -> Color.White.copy(alpha = 0.4f)
+        isHot -> Color(0xFFFFD700) // Golden border for hot
+        isCold -> Color(0xFFE0F7FA) // Light ice border for cold
+        else -> Color.White.copy(alpha = 0.5f)
     }
 
-    val textColor = if (isEuro && !isHot && !isCold) Color(0xFF111111) else Color.White
+    val textColor = if (isEuro && !isHot && !isCold) Color(0xFF1A237E) else Color.White
 
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
+        // Clean ball with zero overlapping elements on top of the number
         Box(
-            modifier = Modifier.wrapContentSize(),
+            modifier = Modifier
+                .size(size)
+                .clip(CircleShape)
+                .background(backgroundBrush)
+                .border(
+                    width = if (isHot || isCold) 2.5.dp else 1.5.dp,
+                    color = borderColor,
+                    shape = CircleShape
+                ),
             contentAlignment = Alignment.Center
         ) {
-            Box(
-                modifier = Modifier
-                    .size(size)
-                    .clip(CircleShape)
-                    .background(backgroundBrush)
-                    .border(
-                        width = if (isHot || isCold) 3.dp else 1.5.dp,
-                        color = borderColor,
-                        shape = CircleShape
-                    ),
-                contentAlignment = Alignment.Center
-            ) {
-                Text(
-                    text = number.toString().padStart(2, '0'),
-                    color = textColor,
-                    fontWeight = FontWeight.Bold,
-                    fontSize = (size.value * 0.38f).sp
-                )
-            }
-
-            // More visible and clear Hot / Cold Badge
-            if (isHot) {
-                Surface(
-                    modifier = Modifier
-                        .align(Alignment.TopEnd)
-                        .offset(x = 6.dp, y = (-4).dp),
-                    shape = CircleShape,
-                    color = Color(0xFFFF1744),
-                    shadowElevation = 4.dp
-                ) {
-                    Box(
-                        modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text(
-                            text = "🔥",
-                            fontSize = 11.sp
-                        )
-                    }
-                }
-            } else if (isCold) {
-                Surface(
-                    modifier = Modifier
-                        .align(Alignment.TopEnd)
-                        .offset(x = 6.dp, y = (-4).dp),
-                    shape = CircleShape,
-                    color = Color(0xFF00B0FF),
-                    shadowElevation = 4.dp
-                ) {
-                    Box(
-                        modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text(
-                            text = "❄️",
-                            fontSize = 11.sp
-                        )
-                    }
-                }
-            }
+            Text(
+                text = number.toString().padStart(2, '0'),
+                color = textColor,
+                fontWeight = FontWeight.Bold,
+                fontSize = (size.value * 0.38f).sp
+            )
         }
 
-        if (frequency != null) {
-            Spacer(modifier = Modifier.height(3.dp))
+        Spacer(modifier = Modifier.height(3.dp))
+
+        // Clear status and frequency badge underneath the ball
+        val badgeText = when {
+            isHot -> "🔥 ${frequency ?: 0}x"
+            isCold -> "❄️ ${frequency ?: 0}x"
+            frequency != null -> "${frequency}x"
+            else -> ""
+        }
+
+        if (badgeText.isNotEmpty()) {
             Surface(
-                shape = RoundedCornerShape(6.dp),
-                color = MaterialTheme.colorScheme.surfaceVariant,
-                tonalElevation = 2.dp
+                shape = RoundedCornerShape(4.dp),
+                color = when {
+                    isHot -> Color(0xFFFFEBEE)
+                    isCold -> Color(0xFFE0F7FA)
+                    else -> MaterialTheme.colorScheme.surfaceVariant
+                },
+                tonalElevation = 1.dp
             ) {
                 Text(
-                    text = "${frequency}x",
+                    text = badgeText,
                     fontSize = 10.sp,
                     fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(horizontal = 5.dp, vertical = 1.dp)
+                    color = when {
+                        isHot -> Color(0xFFC62828)
+                        isCold -> Color(0xFF01579B)
+                        else -> MaterialTheme.colorScheme.onSurfaceVariant
+                    },
+                    modifier = Modifier.padding(horizontal = 4.dp, vertical = 1.dp)
                 )
             }
         }
