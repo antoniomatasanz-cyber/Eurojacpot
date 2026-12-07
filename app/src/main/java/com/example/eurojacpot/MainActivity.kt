@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.DateRange
+import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Info
@@ -16,6 +17,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.font.FontWeight
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -26,6 +28,7 @@ import com.example.eurojacpot.ui.theme.EurojacpotTheme
 import com.example.eurojacpot.ui.viewmodel.EurojackpotViewModel
 
 sealed class Screen(val route: String, val title: String, val icon: ImageVector) {
+    object Manual : Screen("manual", "Boleto", Icons.Default.Edit)
     object Generator : Screen("generator", "Generador", Icons.Default.Home)
     object History : Screen("history", "Histórico", Icons.Default.DateRange)
     object Stats : Screen("stats", "Estadísticas", Icons.Default.Info)
@@ -57,6 +60,7 @@ class MainActivity : ComponentActivity() {
 fun MainAppScreen(viewModel: EurojackpotViewModel) {
     val navController = rememberNavController()
     val items = listOf(
+        Screen.Manual,
         Screen.Generator,
         Screen.History,
         Screen.Stats,
@@ -71,10 +75,16 @@ fun MainAppScreen(viewModel: EurojackpotViewModel) {
                 val currentRoute = navBackStackEntry?.destination?.route
 
                 items.forEach { screen ->
+                    val isSelected = currentRoute == screen.route
                     NavigationBarItem(
                         icon = { Icon(screen.icon, contentDescription = screen.title) },
-                        label = { Text(screen.title) },
-                        selected = currentRoute == screen.route,
+                        label = {
+                            Text(
+                                screen.title,
+                                fontWeight = if (isSelected) FontWeight.ExtraBold else FontWeight.Normal
+                            )
+                        },
+                        selected = isSelected,
                         onClick = {
                             if (currentRoute != screen.route) {
                                 navController.navigate(screen.route) {
@@ -93,9 +103,12 @@ fun MainAppScreen(viewModel: EurojackpotViewModel) {
     ) { innerPadding ->
         NavHost(
             navController = navController,
-            startDestination = Screen.Generator.route,
+            startDestination = Screen.Manual.route,
             modifier = Modifier.padding(innerPadding)
         ) {
+            composable(Screen.Manual.route) {
+                ManualBetScreen(viewModel = viewModel)
+            }
             composable(Screen.Generator.route) {
                 GeneratorScreen(viewModel = viewModel)
             }
