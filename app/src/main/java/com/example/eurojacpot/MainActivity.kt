@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.DateRange
-import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Info
@@ -28,7 +27,6 @@ import com.example.eurojacpot.ui.theme.EurojacpotTheme
 import com.example.eurojacpot.ui.viewmodel.EurojackpotViewModel
 
 sealed class Screen(val route: String, val title: String, val icon: ImageVector) {
-    object Manual : Screen("manual", "Boleto", Icons.Default.Edit)
     object Generator : Screen("generator", "Generador", Icons.Default.Home)
     object History : Screen("history", "Histórico", Icons.Default.DateRange)
     object Stats : Screen("stats", "Estadísticas", Icons.Default.Info)
@@ -60,7 +58,6 @@ class MainActivity : ComponentActivity() {
 fun MainAppScreen(viewModel: EurojackpotViewModel) {
     val navController = rememberNavController()
     val items = listOf(
-        Screen.Manual,
         Screen.Generator,
         Screen.History,
         Screen.Stats,
@@ -103,12 +100,9 @@ fun MainAppScreen(viewModel: EurojackpotViewModel) {
     ) { innerPadding ->
         NavHost(
             navController = navController,
-            startDestination = Screen.Manual.route,
+            startDestination = Screen.Generator.route,
             modifier = Modifier.padding(innerPadding)
         ) {
-            composable(Screen.Manual.route) {
-                ManualBetScreen(viewModel = viewModel)
-            }
             composable(Screen.Generator.route) {
                 GeneratorScreen(viewModel = viewModel)
             }
