@@ -5,6 +5,8 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -26,23 +28,29 @@ fun NumberBall(
     isCold: Boolean = false,
     frequency: Int? = null
 ) {
-    val backgroundBrush = if (isEuro) {
-        Brush.radialGradient(
-            colors = listOf(Color(0xFFFFDF00), Color(0xFFD4AF37))
+    // Dynamic background brush with hot/cold accents
+    val backgroundBrush = when {
+        isHot -> Brush.radialGradient(
+            colors = listOf(Color(0xFFFF5722), Color(0xFFD32F2F))
         )
-    } else {
-        Brush.radialGradient(
+        isCold -> Brush.radialGradient(
+            colors = listOf(Color(0xFF00E5FF), Color(0xFF0091EA))
+        )
+        isEuro -> Brush.radialGradient(
+            colors = listOf(Color(0xFFFFEA3B), Color(0xFFFFC107))
+        )
+        else -> Brush.radialGradient(
             colors = listOf(Color(0xFF2196F3), Color(0xFF0D47A1))
         )
     }
 
     val borderColor = when {
-        isHot -> Color(0xFFFF3D00)
-        isCold -> Color(0xFF00E5FF)
-        else -> Color.White.copy(alpha = 0.3f)
+        isHot -> Color(0xFFFFD700) // Golden bright ring for hot
+        isCold -> Color(0xFFFFFFFF) // White crystal ring for cold
+        else -> Color.White.copy(alpha = 0.4f)
     }
 
-    val textColor = if (isEuro) Color(0xFF111111) else Color.White
+    val textColor = if (isEuro && !isHot && !isCold) Color(0xFF111111) else Color.White
 
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -58,7 +66,7 @@ fun NumberBall(
                     .clip(CircleShape)
                     .background(backgroundBrush)
                     .border(
-                        width = if (isHot || isCold) 2.5.dp else 1.dp,
+                        width = if (isHot || isCold) 3.dp else 1.5.dp,
                         color = borderColor,
                         shape = CircleShape
                     ),
@@ -72,49 +80,61 @@ fun NumberBall(
                 )
             }
 
+            // More visible and clear Hot / Cold Badge
             if (isHot) {
-                Box(
+                Surface(
                     modifier = Modifier
                         .align(Alignment.TopEnd)
-                        .offset(x = 4.dp, y = (-2).dp)
-                        .clip(CircleShape)
-                        .background(Color(0xFFFF3D00))
-                        .padding(horizontal = 3.dp, vertical = 1.dp)
+                        .offset(x = 6.dp, y = (-4).dp),
+                    shape = CircleShape,
+                    color = Color(0xFFFF1744),
+                    shadowElevation = 4.dp
                 ) {
-                    Text(
-                        text = "🔥",
-                        fontSize = 9.sp
-                    )
+                    Box(
+                        modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(
+                            text = "🔥",
+                            fontSize = 11.sp
+                        )
+                    }
                 }
             } else if (isCold) {
-                Box(
+                Surface(
                     modifier = Modifier
                         .align(Alignment.TopEnd)
-                        .offset(x = 4.dp, y = (-2).dp)
-                        .clip(CircleShape)
-                        .background(Color(0xFF00B0FF))
-                        .padding(horizontal = 3.dp, vertical = 1.dp)
+                        .offset(x = 6.dp, y = (-4).dp),
+                    shape = CircleShape,
+                    color = Color(0xFF00B0FF),
+                    shadowElevation = 4.dp
                 ) {
-                    Text(
-                        text = "❄️",
-                        fontSize = 9.sp
-                    )
+                    Box(
+                        modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(
+                            text = "❄️",
+                            fontSize = 11.sp
+                        )
+                    }
                 }
             }
         }
 
         if (frequency != null) {
-            Spacer(modifier = Modifier.height(2.dp))
-            Box(
-                modifier = Modifier
-                    .clip(RoundedCornerShape(4.dp))
-                    .background(Color.Black.copy(alpha = 0.08f))
-                    .padding(horizontal = 4.dp, vertical = 1.dp)
+            Spacer(modifier = Modifier.height(3.dp))
+            Surface(
+                shape = RoundedCornerShape(6.dp),
+                color = MaterialTheme.colorScheme.surfaceVariant,
+                tonalElevation = 2.dp
             ) {
                 Text(
                     text = "${frequency}x",
                     fontSize = 10.sp,
-                    fontWeight = FontWeight.SemiBold
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(horizontal = 5.dp, vertical = 1.dp)
                 )
             }
         }
