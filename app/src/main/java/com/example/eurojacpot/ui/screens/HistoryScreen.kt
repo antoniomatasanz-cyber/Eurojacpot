@@ -35,11 +35,73 @@ fun HistoryScreen(viewModel: EurojackpotViewModel) {
     var showMenu by remember { mutableStateOf(false) }
     val context = LocalContext.current
 
+    // Add Official Draw Dialog state
+    var showAddDialog by remember { mutableStateOf(false) }
+    var inputMains by remember { mutableStateOf("") }
+    var inputEuros by remember { mutableStateOf("") }
+    var inputDateStr by remember { mutableStateOf(SimpleDateFormat("dd/MM/yyyy", Locale.getDefault()).format(Date())) }
+
     LaunchedEffect(updateMessage) {
         updateMessage?.let { msg ->
             snackbarHostState.showSnackbar(msg)
             viewModel.clearUpdateMessage()
         }
+    }
+
+    if (showAddDialog) {
+        AlertDialog(
+            onDismissRequest = { showAddDialog = false },
+            title = { Text("Añadir Sorteo Oficial ONCE") },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text("Introduce los números oficiales del sorteo de Eurojackpot:", style = MaterialTheme.typography.bodySmall)
+                    OutlinedTextField(
+                        value = inputDateStr,
+                        onValueChange = { inputDateStr = it },
+                        label = { Text("Fecha (dd/MM/yyyy)") },
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                    OutlinedTextField(
+                        value = inputMains,
+                        onValueChange = { inputMains = it },
+                        label = { Text("Principales 5 números (ej: 4,15,22,38,44)") },
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                    OutlinedTextField(
+                        value = inputEuros,
+                        onValueChange = { inputEuros = it },
+                        label = { Text("Soles 2 números (ej: 2,9)") },
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                }
+            },
+            confirmButton = {
+                Button(
+                    onClick = {
+                        try {
+                            val parsedDate = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault()).parse(inputDateStr)?.time ?: System.currentTimeMillis()
+                            viewModel.addOfficialDraw(parsedDate, inputMains, inputEuros)
+                            showAddDialog = false
+                            inputMains = ""
+                            inputEuros = ""
+                        } catch (_: Exception) {
+                            viewModel.addOfficialDraw(System.currentTimeMillis(), inputMains, inputEuros)
+                            showAddDialog = false
+                        }
+                    }
+                ) {
+                    Text("Guardar Sorteo")
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showAddDialog = false }) {
+                    Text("Cancelar")
+                }
+            }
+        )
     }
 
     Scaffold(
@@ -66,7 +128,7 @@ fun HistoryScreen(viewModel: EurojackpotViewModel) {
                             IconButton(onClick = { showMenu = true }) {
                                 Icon(
                                     imageVector = Icons.Default.Refresh,
-                                    contentDescription = "Opciones de Actualización",
+                                    contentDescription = "Opciones",
                                     tint = MaterialTheme.colorScheme.onPrimaryContainer
                                 )
                             }
@@ -77,24 +139,10 @@ fun HistoryScreen(viewModel: EurojackpotViewModel) {
                             onDismissRequest = { showMenu = false }
                         ) {
                             DropdownMenuItem(
-                                text = { Text("🔄 Actualizar desde ONCE") },
+                                text = { Text("🔄 Actualizar Sorteos Recientes") },
                                 onClick = {
                                     showMenu = false
                                     viewModel.updateDraws(UpdateSource.ONCE)
-                                }
-                            )
-                            DropdownMenuItem(
-                                text = { Text("🛡️ Actualizar desde Loterías (Respaldo)") },
-                                onClick = {
-                                    showMenu = false
-                                    viewModel.updateDraws(UpdateSource.BACKUP)
-                                }
-                            )
-                            DropdownMenuItem(
-                                text = { Text("⚡ Actualización Automática (ONCE + SELAE)") },
-                                onClick = {
-                                    showMenu = false
-                                    viewModel.updateDraws(UpdateSource.AUTO)
                                 }
                             )
                             HorizontalDivider()
@@ -131,64 +179,35 @@ fun HistoryScreen(viewModel: EurojackpotViewModel) {
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
-            // Direct update buttons for ONCE and official backup source
+            // Action buttons: Add Official Draw & Official Web Link
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 Button(
-                    onClick = { viewModel.updateDraws(UpdateSource.ONCE) },
-                    enabled = !isUpdating,
+                    onClick = { showAddDialog = true },
                     modifier = Modifier.weight(1f).height(42.dp),
                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)
                 ) {
                     Text(
-                        text = "🔄 Actualizar ONCE",
+                        text = "➕ Añadir Sorteo Oficial",
                         style = MaterialTheme.typography.labelMedium,
                         fontWeight = FontWeight.Bold
                     )
                 }
 
-                Button(
-                    onClick = { viewModel.updateDraws(UpdateSource.BACKUP) },
-                    enabled = !isUpdating,
-                    modifier = Modifier.weight(1f).height(42.dp),
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = MaterialTheme.colorScheme.secondaryContainer,
-                        contentColor = MaterialTheme.colorScheme.onSecondaryContainer
-                    )
-                ) {
-                    Text(
-                        text = "🛡️ Loterías (Respaldo)",
-                        style = MaterialTheme.typography.labelMedium,
-                        fontWeight = FontWeight.Bold
-                    )
-                }
-            }
-
-            // Direct Official Web Links Buttons (Guarantees 100% correct official results access)
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
                 OutlinedButton(
                     onClick = {
                         val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://www.juegosonce.es/resultados-eurojackpot"))
                         context.startActivity(intent)
                     },
-                    modifier = Modifier.weight(1f).height(38.dp)
+                    modifier = Modifier.weight(1f).height(42.dp)
                 ) {
-                    Text("🌐 Web Oficial ONCE", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
-                }
-
-                OutlinedButton(
-                    onClick = {
-                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://www.loteriasyapuestas.es/es/eurojackpot"))
-                        context.startActivity(intent)
-                    },
-                    modifier = Modifier.weight(1f).height(38.dp)
-                ) {
-                    Text("🌐 Web Loterías (SELAE)", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
+                    Text(
+                        text = "🌐 Web Oficial ONCE",
+                        style = MaterialTheme.typography.labelSmall,
+                        fontWeight = FontWeight.Bold
+                    )
                 }
             }
 

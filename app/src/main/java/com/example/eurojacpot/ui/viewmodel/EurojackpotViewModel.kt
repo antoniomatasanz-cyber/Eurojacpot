@@ -523,6 +523,31 @@ class EurojackpotViewModel(application: Application) : AndroidViewModel(applicat
         }
     }
 
+    fun addOfficialDraw(dateMillis: Long, mainNumbersStr: String, euroNumbersStr: String) {
+        viewModelScope.launch {
+            try {
+                val mainList = mainNumbersStr.split(",").mapNotNull { it.trim().toIntOrNull() }.filter { it in 1..50 }.sorted()
+                val euroList = euroNumbersStr.split(",").mapNotNull { it.trim().toIntOrNull() }.filter { it in 1..12 }.sorted()
+
+                if (mainList.size == 5 && euroList.size == 2) {
+                    val newDraw = DrawEntity(
+                        drawDate = dateMillis,
+                        mainNumbers = mainList.joinToString(","),
+                        euroNumbers = euroList.joinToString(",")
+                    )
+                    database.drawDao().insertDraws(listOf(newDraw))
+                    val updatedList = repository.getAllDrawsList()
+                    calculateFrequencies(updatedList)
+                    _updateMessage.value = "✅ Sorteo oficial añadido correctamente al histórico."
+                } else {
+                    _updateMessage.value = "❌ Formato incorrecto. Introduce 5 números principales (1-50) y 2 soles (1-12)."
+                }
+            } catch (e: Exception) {
+                _updateMessage.value = "❌ Error al añadir el sorteo: ${e.localizedMessage}"
+            }
+        }
+    }
+
     fun clearUpdateMessage() {
         _updateMessage.value = null
     }
