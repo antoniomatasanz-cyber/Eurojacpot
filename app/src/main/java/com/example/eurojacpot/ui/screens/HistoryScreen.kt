@@ -1,5 +1,7 @@
 package com.example.eurojacpot.ui.screens
 
+import android.content.Intent
+import android.net.Uri
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -9,6 +11,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.eurojacpot.ui.components.NumberBall
@@ -30,6 +33,7 @@ fun HistoryScreen(viewModel: EurojackpotViewModel) {
     val isUpdating by viewModel.isUpdating.collectAsState()
     val snackbarHostState = remember { SnackbarHostState() }
     var showMenu by remember { mutableStateOf(false) }
+    val context = LocalContext.current
 
     LaunchedEffect(updateMessage) {
         updateMessage?.let { msg ->
@@ -93,6 +97,23 @@ fun HistoryScreen(viewModel: EurojackpotViewModel) {
                                     viewModel.updateDraws(UpdateSource.AUTO)
                                 }
                             )
+                            HorizontalDivider()
+                            DropdownMenuItem(
+                                text = { Text("🌐 Ver Web Oficial ONCE") },
+                                onClick = {
+                                    showMenu = false
+                                    val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://www.juegosonce.es/resultados-eurojackpot"))
+                                    context.startActivity(intent)
+                                }
+                            )
+                            DropdownMenuItem(
+                                text = { Text("🌐 Ver Web Loterías y Apuestas") },
+                                onClick = {
+                                    showMenu = false
+                                    val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://www.loteriasyapuestas.es/es/eurojackpot"))
+                                    context.startActivity(intent)
+                                }
+                            )
                         }
                     }
                 },
@@ -108,9 +129,9 @@ fun HistoryScreen(viewModel: EurojackpotViewModel) {
                 .fillMaxSize()
                 .padding(padding)
                 .padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
+            verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
-            // Direct update buttons for ONCE and official backup source (Loterías y Apuestas)
+            // Direct update buttons for ONCE and official backup source
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -145,6 +166,32 @@ fun HistoryScreen(viewModel: EurojackpotViewModel) {
                 }
             }
 
+            // Direct Official Web Links Buttons (Guarantees 100% correct official results access)
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                OutlinedButton(
+                    onClick = {
+                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://www.juegosonce.es/resultados-eurojackpot"))
+                        context.startActivity(intent)
+                    },
+                    modifier = Modifier.weight(1f).height(38.dp)
+                ) {
+                    Text("🌐 Web Oficial ONCE", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
+                }
+
+                OutlinedButton(
+                    onClick = {
+                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://www.loteriasyapuestas.es/es/eurojackpot"))
+                        context.startActivity(intent)
+                    },
+                    modifier = Modifier.weight(1f).height(38.dp)
+                ) {
+                    Text("🌐 Web Loterías (SELAE)", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
+                }
+            }
+
             // Filter Chips
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -164,7 +211,7 @@ fun HistoryScreen(viewModel: EurojackpotViewModel) {
                 )
             }
 
-            Spacer(modifier = Modifier.height(4.dp))
+            Spacer(modifier = Modifier.height(2.dp))
 
             if (filteredDraws.isEmpty()) {
                 Box(
