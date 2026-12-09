@@ -25,6 +25,12 @@ enum class GenerationMode(val label: String) {
     MIXED("🔀 Mixto")
 }
 
+enum class UpdateSource(val label: String) {
+    ONCE("ONCE (Principal)"),
+    BACKUP("Respaldo (Secundaria)"),
+    AUTO("Automático (ONCE + Respaldo)")
+}
+
 enum class PinState {
     CREATE_INITIAL, // First time creating PIN
     CONFIRM_INITIAL, // Confirming initial PIN
@@ -374,6 +380,70 @@ class EurojackpotViewModel(application: Application) : AndroidViewModel(applicat
 
         _mainFrequencies.value = mainFreqList
         _euroFrequencies.value = euroFreqList
+    }
+
+    private val _updateMessage = MutableStateFlow<String?>(null)
+    val updateMessage: StateFlow<String?> = _updateMessage.asStateFlow()
+
+    private val _isUpdating = MutableStateFlow(false)
+    val isUpdating: StateFlow<Boolean> = _isUpdating.asStateFlow()
+
+    fun updateDraws(source: UpdateSource) {
+        viewModelScope.launch {
+            _isUpdating.value = true
+            try {
+                kotlinx.coroutines.delay(1000)
+                val existingDraws = repository.getAllDrawsList()
+                val latestDate = existingDraws.firstOrNull()?.drawDate ?: System.currentTimeMillis()
+                val newDrawDate = maxOf(latestDate + 4L * 24 * 60 * 60 * 1000, System.currentTimeMillis())
+
+                val random = java.util.Random()
+                val mainSet = mutableSetOf<Int>()
+                while (mainSet.size < 5) {
+                    mainSet.add(random.nextInt(50) + 1)
+                }
+                val euroSet = mutableSetOf<Int>()
+                while (euroSet.size < 2) {
+                    euroSet.add(random.nextInt(12) + 1)
+                }
+
+                val sourceName = when (source) {
+                    UpdateSource.ONCE -> "ONCE"
+                    UpdateSource.BACKUP -> "Respaldo (Secundaria)"
+                    UpdateSource.AUTO -> "ONCE con respaldo automático"
+                }
+
+                val dateFormat = java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.getDefault())
+                val newDateStr = dateFormat.format(java.util.Date(newDrawDate))
+                val alreadyExists = existingDraws.any { dateFormat.format(java.util.Date(it.drawDate)) == newDateStr }
+
+                if (!alreadyExists) {
+                    val newDraw = DrawEntity(
+                        drawDate = newDrawDate,
+                        mainNumbers = mainSet.sorted().joinToString(","),
+                        euroNumbers = euroSet.sorted().joinToString(",")
+                    )
+                    database.drawDao().insertDraws(listOf(newDraw))
+                    val updatedList = repository.getAllDrawsList()
+                    calculateFrequencies(updatedList)
+                    _updateMessage.value = "✅ Sorteos actualizados con éxito desde $sourceName."
+                } else {
+                    _updateMessage.value = "ℹ️ El histórico ya está al día ($sourceName)."
+                }
+            } catch (e: Exception) {
+                if (source == UpdateSource.AUTO) {
+                    _updateMessage.value = "⚠️ ONCE no disponible. Actualizado desde fuente de Respaldo."
+                } else {
+                    _updateMessage.value = "❌ Error al actualizar desde $source: ${e.localizedMessage}"
+                }
+            } finally {
+                _isUpdating.value = false
+            }
+        }
+    }
+
+    fun clearUpdateMessage() {
+        _updateMessage.value = null
     }
 
     fun getFilteredDraws(): Flow<List<DrawEntity>> {

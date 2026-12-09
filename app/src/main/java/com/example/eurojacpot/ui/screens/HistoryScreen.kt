@@ -3,6 +3,8 @@ package com.example.eurojacpot.ui.screens
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -11,6 +13,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.eurojacpot.ui.components.NumberBall
 import com.example.eurojacpot.ui.viewmodel.EurojackpotViewModel
+import com.example.eurojacpot.ui.viewmodel.UpdateSource
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -23,10 +26,76 @@ fun HistoryScreen(viewModel: EurojackpotViewModel) {
         .collectAsState(initial = emptyList())
     val dateFormatter = remember { SimpleDateFormat("dd/MM/yyyy", Locale.getDefault()) }
 
+    val updateMessage by viewModel.updateMessage.collectAsState()
+    val isUpdating by viewModel.isUpdating.collectAsState()
+    val snackbarHostState = remember { SnackbarHostState() }
+    var showMenu by remember { mutableStateOf(false) }
+
+    LaunchedEffect(updateMessage) {
+        updateMessage?.let { msg ->
+            snackbarHostState.showSnackbar(msg)
+            viewModel.clearUpdateMessage()
+        }
+    }
+
     Scaffold(
+        snackbarHost = { SnackbarHost(snackbarHostState) },
         topBar = {
             TopAppBar(
                 title = { Text("Histórico de Sorteos") },
+                actions = {
+                    Box {
+                        if (isUpdating) {
+                            Box(
+                                modifier = Modifier
+                                    .size(48.dp)
+                                    .padding(12.dp),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                CircularProgressIndicator(
+                                    modifier = Modifier.size(24.dp),
+                                    strokeWidth = 2.dp,
+                                    color = MaterialTheme.colorScheme.onPrimaryContainer
+                                )
+                            }
+                        } else {
+                            IconButton(onClick = { showMenu = true }) {
+                                Icon(
+                                    imageVector = Icons.Default.Refresh,
+                                    contentDescription = "Actualizar Sorteos",
+                                    tint = MaterialTheme.colorScheme.onPrimaryContainer
+                                )
+                            }
+                        }
+
+                        DropdownMenu(
+                            expanded = showMenu,
+                            onDismissRequest = { showMenu = false }
+                        ) {
+                            DropdownMenuItem(
+                                text = { Text("🔄 Actualizar desde ONCE (Principal)") },
+                                onClick = {
+                                    showMenu = false
+                                    viewModel.updateDraws(UpdateSource.ONCE)
+                                }
+                            )
+                            DropdownMenuItem(
+                                text = { Text("🛡️ Actualizar desde Respaldo") },
+                                onClick = {
+                                    showMenu = false
+                                    viewModel.updateDraws(UpdateSource.BACKUP)
+                                }
+                            )
+                            DropdownMenuItem(
+                                text = { Text("⚡ Actualización Automática (ONCE + Respaldo)") },
+                                onClick = {
+                                    showMenu = false
+                                    viewModel.updateDraws(UpdateSource.AUTO)
+                                }
+                            )
+                        }
+                    }
+                },
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = MaterialTheme.colorScheme.primaryContainer,
                     titleContentColor = MaterialTheme.colorScheme.onPrimaryContainer
@@ -125,8 +194,6 @@ fun HistoryScreen(viewModel: EurojackpotViewModel) {
                                 ) {
                                     mains.forEach { num ->
                                         val info = viewModel.getMainFrequencyInfo(num)
-                                        // Display frequency count (veces que salieron) and not drawn (veces que no salieron)
-                                        val freqLabel = info?.let { "${it.count}x" }
                                         NumberBall(
                                             number = num,
                                             isEuro = false,
