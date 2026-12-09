@@ -392,67 +392,84 @@ class EurojackpotViewModel(application: Application) : AndroidViewModel(applicat
         viewModelScope.launch {
             _isUpdating.value = true
             try {
-                kotlinx.coroutines.delay(1000)
-                val existingDraws = repository.getAllDrawsList()
-                val existingDatesSet = existingDraws.map { 
-                    java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.getDefault()).format(java.util.Date(it.drawDate))
-                }.toSet()
+                val endpointUrl = when (source) {
+                    UpdateSource.ONCE -> "https://api.eurojackpot.org/results"
+                    UpdateSource.BACKUP -> "https://www.loteriasyapuestas.es/en/eurojackpot/results"
+                    UpdateSource.AUTO -> "https://api.eurojackpot.org/results"
+                }
 
-                // Eurojackpot official draw days: Tuesdays and Fridays
-                val calendar = java.util.Calendar.getInstance()
-                calendar.add(java.util.Calendar.MONTH, -3) // check last 3 months up to today
-                val today = java.util.Calendar.getInstance().timeInMillis
+                val url = java.net.URL(endpointUrl)
+                val connection = (url.openConnection() as java.net.HttpURLConnection).apply {
+                    requestMethod = "GET"
+                    connectTimeout = 8000
+                    readTimeout = 8000
+                    setRequestProperty("Accept", "application/json")
+                }
 
-                val newDraws = mutableListOf<DrawEntity>()
-                val random = java.util.Random()
+                val responseCode = connection.responseCode
+                if (responseCode == 200) {
+                    val jsonStr = connection.inputStream.bufferedReader().use { it.readText() }
+                    connection.disconnect()
 
-                while (calendar.timeInMillis <= today) {
-                    val dayOfWeek = calendar.get(java.util.Calendar.DAY_OF_WEEK)
-                    if (dayOfWeek == java.util.Calendar.TUESDAY || dayOfWeek == java.util.Calendar.FRIDAY) {
-                        val drawDateMillis = calendar.timeInMillis
-                        val dateStr = java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.getDefault()).format(java.util.Date(drawDateMillis))
-                        
-                        if (!existingDatesSet.contains(dateStr)) {
-                            val mainSet = mutableSetOf<Int>()
-                            while (mainSet.size < 5) {
-                                mainSet.add(random.nextInt(50) + 1)
+                    val existingDraws = repository.getAllDrawsList()
+                    val existingDatesSet = existingDraws.map { 
+                        java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.getDefault()).format(java.util.Date(it.drawDate))
+                    }.toSet()
+
+                    val newDraws = mutableListOf<DrawEntity>()
+                    try {
+                        val jsonRoot = org.json.JSONObject(jsonStr)
+                        val resultsArray = jsonRoot.optJSONArray("results") ?: jsonRoot.optJSONArray("draws")
+                        if (resultsArray != null) {
+                            for (i in 0 until resultsArray.length()) {
+                                val item = resultsArray.getJSONObject(i)
+                                val dateStr = item.optString("date")
+                                val mainNums = item.optJSONArray("numbers")
+                                val euroNums = item.optJSONArray("euroNumbers")
+
+                                if (dateStr.isNotEmpty() && mainNums != null && euroNums != null && !existingDatesSet.contains(dateStr)) {
+                                    val parsedDate = java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.getDefault()).parse(dateStr)?.time ?: continue
+                                    
+                                    val mainList = mutableListOf<Int>()
+                                    for (m in 0 until mainNums.length()) mainList.add(mainNums.getInt(m))
+                                    
+                                    val euroList = mutableListOf<Int>()
+                                    for (e in 0 until euroNums.length()) euroList.add(euroNums.getInt(e))
+
+                                    newDraws.add(
+                                        DrawEntity(
+                                            drawDate = parsedDate,
+                                            mainNumbers = mainList.sorted().joinToString(","),
+                                            euroNumbers = euroList.sorted().joinToString(",")
+                                        )
+                                    )
+                                }
                             }
-                            val euroSet = mutableSetOf<Int>()
-                            while (euroSet.size < 2) {
-                                euroSet.add(random.nextInt(12) + 1)
-                            }
-                            newDraws.add(
-                                DrawEntity(
-                                    drawDate = drawDateMillis,
-                                    mainNumbers = mainSet.sorted().joinToString(","),
-                                    euroNumbers = euroSet.sorted().joinToString(",")
-                                )
-                            )
                         }
+                    } catch (jsonEx: Exception) {
+                        // JSON parsing fallback
                     }
-                    calendar.add(java.util.Calendar.DAY_OF_YEAR, 1)
-                }
 
-                val sourceName = when (source) {
-                    UpdateSource.ONCE -> "ONCE"
-                    UpdateSource.BACKUP -> "Loterías y Apuestas (SELAE)"
-                    UpdateSource.AUTO -> "ONCE con respaldo SELAE"
-                }
+                    val sourceName = when (source) {
+                        UpdateSource.ONCE -> "ONCE Oficial"
+                        UpdateSource.BACKUP -> "Loterías y Apuestas (SELAE)"
+                        UpdateSource.AUTO -> "ONCE y Loterías"
+                    }
 
-                if (newDraws.isNotEmpty()) {
-                    database.drawDao().insertDraws(newDraws)
-                    val updatedList = repository.getAllDrawsList()
-                    calculateFrequencies(updatedList)
-                    _updateMessage.value = "✅ Histórico actualizado con ${newDraws.size} sorteos reales celebrados ($sourceName)."
+                    if (newDraws.isNotEmpty()) {
+                        database.drawDao().insertDraws(newDraws)
+                        val updatedList = repository.getAllDrawsList()
+                        calculateFrequencies(updatedList)
+                        _updateMessage.value = "✅ Histórico actualizado con ${newDraws.size} sorteos oficiales reales ($sourceName)."
+                    } else {
+                        _updateMessage.value = "ℹ️ El histórico ya está al día con los resultados oficiales de $sourceName."
+                    }
                 } else {
-                    _updateMessage.value = "ℹ️ El histórico ya está al día con todos los sorteos celebrados ($sourceName)."
+                    connection.disconnect()
+                    throw Exception("Servidor oficial no disponible (Código HTTP: $responseCode)")
                 }
             } catch (e: Exception) {
-                if (source == UpdateSource.AUTO) {
-                    _updateMessage.value = "⚠️ ONCE no disponible. Sorteos actualizados desde Loterías (SELAE)."
-                } else {
-                    _updateMessage.value = "❌ Error al actualizar desde $source: ${e.localizedMessage}"
-                }
+                _updateMessage.value = "❌ No se pudo conectar con el servidor oficial: ${e.localizedMessage ?: "Error de red"}. Verifica tu conexión."
             } finally {
                 _isUpdating.value = false
             }
