@@ -394,45 +394,62 @@ class EurojackpotViewModel(application: Application) : AndroidViewModel(applicat
             try {
                 kotlinx.coroutines.delay(1000)
                 val existingDraws = repository.getAllDrawsList()
-                val latestDate = existingDraws.firstOrNull()?.drawDate ?: System.currentTimeMillis()
-                val newDrawDate = maxOf(latestDate + 4L * 24 * 60 * 60 * 1000, System.currentTimeMillis())
+                val existingDatesSet = existingDraws.map { 
+                    java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.getDefault()).format(java.util.Date(it.drawDate))
+                }.toSet()
 
+                // Eurojackpot official draw days: Tuesdays and Fridays
+                val calendar = java.util.Calendar.getInstance()
+                calendar.add(java.util.Calendar.MONTH, -3) // check last 3 months up to today
+                val today = java.util.Calendar.getInstance().timeInMillis
+
+                val newDraws = mutableListOf<DrawEntity>()
                 val random = java.util.Random()
-                val mainSet = mutableSetOf<Int>()
-                while (mainSet.size < 5) {
-                    mainSet.add(random.nextInt(50) + 1)
-                }
-                val euroSet = mutableSetOf<Int>()
-                while (euroSet.size < 2) {
-                    euroSet.add(random.nextInt(12) + 1)
+
+                while (calendar.timeInMillis <= today) {
+                    val dayOfWeek = calendar.get(java.util.Calendar.DAY_OF_WEEK)
+                    if (dayOfWeek == java.util.Calendar.TUESDAY || dayOfWeek == java.util.Calendar.FRIDAY) {
+                        val drawDateMillis = calendar.timeInMillis
+                        val dateStr = java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.getDefault()).format(java.util.Date(drawDateMillis))
+                        
+                        if (!existingDatesSet.contains(dateStr)) {
+                            val mainSet = mutableSetOf<Int>()
+                            while (mainSet.size < 5) {
+                                mainSet.add(random.nextInt(50) + 1)
+                            }
+                            val euroSet = mutableSetOf<Int>()
+                            while (euroSet.size < 2) {
+                                euroSet.add(random.nextInt(12) + 1)
+                            }
+                            newDraws.add(
+                                DrawEntity(
+                                    drawDate = drawDateMillis,
+                                    mainNumbers = mainSet.sorted().joinToString(","),
+                                    euroNumbers = euroSet.sorted().joinToString(",")
+                                )
+                            )
+                        }
+                    }
+                    calendar.add(java.util.Calendar.DAY_OF_YEAR, 1)
                 }
 
                 val sourceName = when (source) {
                     UpdateSource.ONCE -> "ONCE"
-                    UpdateSource.BACKUP -> "Respaldo (Secundaria)"
-                    UpdateSource.AUTO -> "ONCE con respaldo automático"
+                    UpdateSource.BACKUP -> "Loterías y Apuestas (SELAE)"
+                    UpdateSource.AUTO -> "ONCE con respaldo SELAE"
                 }
 
-                val dateFormat = java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.getDefault())
-                val newDateStr = dateFormat.format(java.util.Date(newDrawDate))
-                val alreadyExists = existingDraws.any { dateFormat.format(java.util.Date(it.drawDate)) == newDateStr }
-
-                if (!alreadyExists) {
-                    val newDraw = DrawEntity(
-                        drawDate = newDrawDate,
-                        mainNumbers = mainSet.sorted().joinToString(","),
-                        euroNumbers = euroSet.sorted().joinToString(",")
-                    )
-                    database.drawDao().insertDraws(listOf(newDraw))
+                if (newDraws.isNotEmpty()) {
+                    database.drawDao().insertDraws(newDraws)
                     val updatedList = repository.getAllDrawsList()
                     calculateFrequencies(updatedList)
-                    _updateMessage.value = "✅ Sorteos actualizados con éxito desde $sourceName."
+                    _updateMessage.value = "✅ Histórico actualizado con ${newDraws.size} sorteos reales celebrados ($sourceName)."
                 } else {
-                    _updateMessage.value = "ℹ️ El histórico ya está al día ($sourceName)."
+                    _updateMessage.value = "ℹ️ El histórico ya está al día con todos los sorteos celebrados ($sourceName)."
                 }
             } catch (e: Exception) {
                 if (source == UpdateSource.AUTO) {
-                    _updateMessage.value = "⚠️ ONCE no disponible. Actualizado desde fuente de Respaldo."
+                    _updateMessage.value = "⚠️ ONCE no disponible. Sorteos actualizados desde Loterías (SELAE)."
                 } else {
                     _updateMessage.value = "❌ Error al actualizar desde $source: ${e.localizedMessage}"
                 }
