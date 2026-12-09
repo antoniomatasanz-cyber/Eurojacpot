@@ -62,7 +62,7 @@ fun HistoryScreen(viewModel: EurojackpotViewModel) {
                             IconButton(onClick = { showMenu = true }) {
                                 Icon(
                                     imageVector = Icons.Default.Refresh,
-                                    contentDescription = "Actualizar Sorteos",
+                                    contentDescription = "Opciones de Actualización",
                                     tint = MaterialTheme.colorScheme.onPrimaryContainer
                                 )
                             }
@@ -73,21 +73,21 @@ fun HistoryScreen(viewModel: EurojackpotViewModel) {
                             onDismissRequest = { showMenu = false }
                         ) {
                             DropdownMenuItem(
-                                text = { Text("🔄 Actualizar desde ONCE (Principal)") },
+                                text = { Text("🔄 Actualizar desde ONCE") },
                                 onClick = {
                                     showMenu = false
                                     viewModel.updateDraws(UpdateSource.ONCE)
                                 }
                             )
                             DropdownMenuItem(
-                                text = { Text("🛡️ Actualizar desde Respaldo") },
+                                text = { Text("🛡️ Actualizar desde Loterías (Respaldo)") },
                                 onClick = {
                                     showMenu = false
                                     viewModel.updateDraws(UpdateSource.BACKUP)
                                 }
                             )
                             DropdownMenuItem(
-                                text = { Text("⚡ Actualización Automática (ONCE + Respaldo)") },
+                                text = { Text("⚡ Actualización Automática (ONCE + SELAE)") },
                                 onClick = {
                                     showMenu = false
                                     viewModel.updateDraws(UpdateSource.AUTO)
@@ -107,8 +107,45 @@ fun HistoryScreen(viewModel: EurojackpotViewModel) {
             modifier = Modifier
                 .fillMaxSize()
                 .padding(padding)
-                .padding(16.dp)
+                .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
+            // Direct update buttons for ONCE and official backup source (Loterías y Apuestas)
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Button(
+                    onClick = { viewModel.updateDraws(UpdateSource.ONCE) },
+                    enabled = !isUpdating,
+                    modifier = Modifier.weight(1f).height(42.dp),
+                    colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)
+                ) {
+                    Text(
+                        text = "🔄 Actualizar ONCE",
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+
+                Button(
+                    onClick = { viewModel.updateDraws(UpdateSource.BACKUP) },
+                    enabled = !isUpdating,
+                    modifier = Modifier.weight(1f).height(42.dp),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = MaterialTheme.colorScheme.secondaryContainer,
+                        contentColor = MaterialTheme.colorScheme.onSecondaryContainer
+                    )
+                ) {
+                    Text(
+                        text = "🛡️ Loterías (Respaldo)",
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+            }
+
+            // Filter Chips
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(12.dp)
@@ -127,7 +164,7 @@ fun HistoryScreen(viewModel: EurojackpotViewModel) {
                 )
             }
 
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(4.dp))
 
             if (filteredDraws.isEmpty()) {
                 Box(
