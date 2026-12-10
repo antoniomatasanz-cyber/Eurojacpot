@@ -18,5 +18,6 @@ data class DrawEntity(
     val id: Long = 0L,
     val drawDate: Long,
     val mainNumbers: String,
-    val euroNumbers: String
+    val euroNumbers: String,
+    val source: String = "ONCE"
 )
