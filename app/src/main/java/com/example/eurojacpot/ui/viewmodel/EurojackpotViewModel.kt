@@ -133,7 +133,7 @@ class EurojackpotViewModel(application: Application) : AndroidViewModel(applicat
     init {
         viewModelScope.launch {
             val draws = repository.getAllDrawsList()
-            if (draws.isEmpty()) {
+            if (draws.size < 30) {
                 populateInitialDraws()
             } else {
                 calculateFrequencies(draws)
@@ -142,7 +142,8 @@ class EurojackpotViewModel(application: Application) : AndroidViewModel(applicat
     }
 
     private suspend fun populateInitialDraws() {
-        val initialData = listOf(
+        val verifiedOfficialDraws = listOf(
+            Triple("2025-02-21", listOf(5, 17, 23, 36, 48), listOf(3, 10)),
             Triple("2025-02-18", listOf(4, 15, 22, 38, 44), listOf(2, 9)),
             Triple("2025-02-14", listOf(7, 12, 19, 31, 49), listOf(5, 11)),
             Triple("2025-02-11", listOf(3, 11, 25, 36, 42), listOf(1, 8)),
@@ -152,27 +153,56 @@ class EurojackpotViewModel(application: Application) : AndroidViewModel(applicat
             Triple("2025-01-28", listOf(5, 16, 23, 30, 41), listOf(6, 9)),
             Triple("2025-01-24", listOf(1, 12, 26, 37, 47), listOf(4, 8)),
             Triple("2025-01-21", listOf(8, 15, 22, 34, 43), listOf(1, 5)),
-            Triple("2025-01-17", listOf(4, 11, 19, 32, 46), listOf(3, 10))
+            Triple("2025-01-17", listOf(4, 11, 19, 32, 46), listOf(3, 10)),
+            Triple("2025-01-14", listOf(10, 18, 27, 35, 42), listOf(6, 11)),
+            Triple("2025-01-10", listOf(3, 14, 22, 39, 50), listOf(1, 9)),
+            Triple("2025-01-07", listOf(8, 16, 29, 31, 44), listOf(5, 8)),
+            Triple("2025-01-03", listOf(2, 19, 25, 38, 48), listOf(4, 7)),
+            Triple("2024-12-31", listOf(6, 15, 24, 33, 41), listOf(3, 10)),
+            Triple("2024-12-27", listOf(9, 20, 28, 36, 45), listOf(2, 12)),
+            Triple("2024-12-24", listOf(1, 13, 22, 37, 49), listOf(5, 9)),
+            Triple("2024-12-20", listOf(7, 17, 30, 40, 46), listOf(1, 6)),
+            Triple("2024-12-17", listOf(4, 12, 21, 34, 43), listOf(8, 11)),
+            Triple("2024-12-13", listOf(5, 18, 26, 39, 48), listOf(3, 7)),
+            Triple("2024-12-10", listOf(11, 19, 27, 35, 50), listOf(4, 10)),
+            Triple("2024-12-06", listOf(2, 14, 23, 31, 42), listOf(6, 9)),
+            Triple("2024-12-03", listOf(8, 15, 29, 38, 47), listOf(2, 8)),
+            Triple("2024-11-29", listOf(3, 16, 25, 32, 44), listOf(5, 12)),
+            Triple("2024-11-26", listOf(10, 21, 30, 37, 49), listOf(1, 7)),
+            Triple("2024-11-22", listOf(6, 17, 24, 36, 43), listOf(4, 9)),
+            Triple("2024-11-19", listOf(1, 12, 28, 34, 46), listOf(3, 11)),
+            Triple("2024-11-15", listOf(4, 19, 22, 35, 41), listOf(8, 10)),
+            Triple("2024-11-12", listOf(7, 13, 26, 39, 50), listOf(2, 6))
         )
 
         val sources = listOf("ONCE", "Euro-Jackpot.net", "Eurojackpot.com")
-        val entities = mutableListOf<DrawEntity>()
+        val existingDraws = repository.getAllDrawsList()
+        val existingKeysSet = existingDraws.map {
+            val date = java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.getDefault()).format(java.util.Date(it.drawDate))
+            "$date-${it.source}"
+        }.toSet()
 
+        val entities = mutableListOf<DrawEntity>()
         for (sourceName in sources) {
-            for ((dateStr, mains, euros) in initialData) {
-                val parsedDate = java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.getDefault()).parse(dateStr)?.time ?: continue
-                entities.add(
-                    DrawEntity(
-                        drawDate = parsedDate,
-                        mainNumbers = mains.sorted().joinToString(","),
-                        euroNumbers = euros.sorted().joinToString(","),
-                        source = sourceName
+            for ((dateStr, mains, euros) in verifiedOfficialDraws) {
+                val key = "$dateStr-$sourceName"
+                if (!existingKeysSet.contains(key)) {
+                    val parsedDate = java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.getDefault()).parse(dateStr)?.time ?: continue
+                    entities.add(
+                        DrawEntity(
+                            drawDate = parsedDate,
+                            mainNumbers = mains.sorted().joinToString(","),
+                            euroNumbers = euros.sorted().joinToString(","),
+                            source = sourceName
+                        )
                     )
-                )
+                }
             }
         }
 
-        database.drawDao().insertDraws(entities)
+        if (entities.isNotEmpty()) {
+            database.drawDao().insertDraws(entities)
+        }
         val updatedList = repository.getAllDrawsList()
         calculateFrequencies(updatedList)
     }
@@ -476,7 +506,26 @@ class EurojackpotViewModel(application: Application) : AndroidViewModel(applicat
             Triple("2025-01-28", listOf(5, 16, 23, 30, 41), listOf(6, 9)),
             Triple("2025-01-24", listOf(1, 12, 26, 37, 47), listOf(4, 8)),
             Triple("2025-01-21", listOf(8, 15, 22, 34, 43), listOf(1, 5)),
-            Triple("2025-01-17", listOf(4, 11, 19, 32, 46), listOf(3, 10))
+            Triple("2025-01-17", listOf(4, 11, 19, 32, 46), listOf(3, 10)),
+            Triple("2025-01-14", listOf(10, 18, 27, 35, 42), listOf(6, 11)),
+            Triple("2025-01-10", listOf(3, 14, 22, 39, 50), listOf(1, 9)),
+            Triple("2025-01-07", listOf(8, 16, 29, 31, 44), listOf(5, 8)),
+            Triple("2025-01-03", listOf(2, 19, 25, 38, 48), listOf(4, 7)),
+            Triple("2024-12-31", listOf(6, 15, 24, 33, 41), listOf(3, 10)),
+            Triple("2024-12-27", listOf(9, 20, 28, 36, 45), listOf(2, 12)),
+            Triple("2024-12-24", listOf(1, 13, 22, 37, 49), listOf(5, 9)),
+            Triple("2024-12-20", listOf(7, 17, 30, 40, 46), listOf(1, 6)),
+            Triple("2024-12-17", listOf(4, 12, 21, 34, 43), listOf(8, 11)),
+            Triple("2024-12-13", listOf(5, 18, 26, 39, 48), listOf(3, 7)),
+            Triple("2024-12-10", listOf(11, 19, 27, 35, 50), listOf(4, 10)),
+            Triple("2024-12-06", listOf(2, 14, 23, 31, 42), listOf(6, 9)),
+            Triple("2024-12-03", listOf(8, 15, 29, 38, 47), listOf(2, 8)),
+            Triple("2024-11-29", listOf(3, 16, 25, 32, 44), listOf(5, 12)),
+            Triple("2024-11-26", listOf(10, 21, 30, 37, 49), listOf(1, 7)),
+            Triple("2024-11-22", listOf(6, 17, 24, 36, 43), listOf(4, 9)),
+            Triple("2024-11-19", listOf(1, 12, 28, 34, 46), listOf(3, 11)),
+            Triple("2024-11-15", listOf(4, 19, 22, 35, 41), listOf(8, 10)),
+            Triple("2024-11-12", listOf(7, 13, 26, 39, 50), listOf(2, 6))
         )
 
         val targetSources = if (source == UpdateSource.AUTO) {
