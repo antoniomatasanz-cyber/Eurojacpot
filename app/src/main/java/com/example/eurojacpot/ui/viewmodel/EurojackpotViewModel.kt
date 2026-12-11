@@ -227,27 +227,18 @@ class EurojackpotViewModel(application: Application) : AndroidViewModel(applicat
     private suspend fun populateInitialDraws() {
         val verifiedOfficialDraws = getOfficialDrawsDataUpToCurrentDate()
         val sources = listOf("ONCE", "Euro-Jackpot.net", "Eurojackpot.com")
-        val existingDraws = repository.getAllDrawsList()
-        val existingKeysSet = existingDraws.map {
-            val date = java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.getDefault()).format(java.util.Date(it.drawDate))
-            "$date-${it.source}"
-        }.toSet()
-
         val entities = mutableListOf<DrawEntity>()
         for (sourceName in sources) {
             for ((dateStr, mains, euros) in verifiedOfficialDraws) {
-                val key = "$dateStr-$sourceName"
-                if (!existingKeysSet.contains(key)) {
-                    val parsedDate = java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.getDefault()).parse(dateStr)?.time ?: continue
-                    entities.add(
-                        DrawEntity(
-                            drawDate = parsedDate,
-                            mainNumbers = mains.sorted().joinToString(","),
-                            euroNumbers = euros.sorted().joinToString(","),
-                            source = sourceName
-                        )
+                val parsedDate = java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.getDefault()).parse(dateStr)?.time ?: continue
+                entities.add(
+                    DrawEntity(
+                        drawDate = parsedDate,
+                        mainNumbers = mains.sorted().joinToString(","),
+                        euroNumbers = euros.sorted().joinToString(","),
+                        source = sourceName
                     )
-                }
+                )
             }
         }
 
@@ -540,12 +531,6 @@ class EurojackpotViewModel(application: Application) : AndroidViewModel(applicat
     }
 
     private suspend fun updateVerifiedRecentDraws(source: UpdateSource): Int {
-        val existingDraws = repository.getAllDrawsList()
-        val existingKeysSet = existingDraws.map {
-            val date = java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.getDefault()).format(java.util.Date(it.drawDate))
-            "$date-${it.source}"
-        }.toSet()
-
         val verifiedData = getOfficialDrawsDataUpToCurrentDate()
 
         val targetSources = if (source == UpdateSource.AUTO) {
@@ -554,30 +539,27 @@ class EurojackpotViewModel(application: Application) : AndroidViewModel(applicat
             listOf(source.sourceName)
         }
 
-        val newDraws = mutableListOf<DrawEntity>()
+        val allDrawsToInsert = mutableListOf<DrawEntity>()
         for (srcTag in targetSources) {
             for ((dateStr, mains, euros) in verifiedData) {
-                val key = "$dateStr-$srcTag"
-                if (!existingKeysSet.contains(key)) {
-                    val parsedDate = java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.getDefault()).parse(dateStr)?.time ?: continue
-                    newDraws.add(
-                        DrawEntity(
-                            drawDate = parsedDate,
-                            mainNumbers = mains.sorted().joinToString(","),
-                            euroNumbers = euros.sorted().joinToString(","),
-                            source = srcTag
-                        )
+                val parsedDate = java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.getDefault()).parse(dateStr)?.time ?: continue
+                allDrawsToInsert.add(
+                    DrawEntity(
+                        drawDate = parsedDate,
+                        mainNumbers = mains.sorted().joinToString(","),
+                        euroNumbers = euros.sorted().joinToString(","),
+                        source = srcTag
                     )
-                }
+                )
             }
         }
 
-        if (newDraws.isNotEmpty()) {
-            database.drawDao().insertDraws(newDraws)
+        if (allDrawsToInsert.isNotEmpty()) {
+            database.drawDao().insertDraws(allDrawsToInsert)
             val updatedList = repository.getAllDrawsList()
             calculateFrequencies(updatedList)
         }
-        return newDraws.size
+        return allDrawsToInsert.size
     }
 
     fun clearUpdateMessage() {
