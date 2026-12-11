@@ -144,7 +144,7 @@ class EurojackpotViewModel(application: Application) : AndroidViewModel(applicat
 
     private fun getOfficialDrawsDataUpToCurrentDate(): List<Triple<String, List<Int>, List<Int>>> {
         val verifiedData = mutableListOf(
-            Triple("2026-12-08", listOf(4, 16, 25, 33, 49), listOf(2, 8)),
+            Triple("2026-12-08", listOf(1, 4, 17, 24, 47), listOf(7, 8)),
             Triple("2026-12-04", listOf(7, 12, 21, 38, 45), listOf(3, 10)),
             Triple("2026-12-01", listOf(2, 19, 24, 31, 46), listOf(1, 7)),
             Triple("2026-11-27", listOf(6, 14, 22, 36, 42), listOf(4, 9)),
