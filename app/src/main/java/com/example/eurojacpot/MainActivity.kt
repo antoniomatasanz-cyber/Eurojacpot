@@ -28,7 +28,7 @@ import com.example.eurojacpot.ui.viewmodel.EurojackpotViewModel
 
 sealed class Screen(val route: String, val title: String, val icon: ImageVector) {
     object Generator : Screen("generator", "Generador", Icons.Default.Home)
-    object History : Screen("history", "Histórico", Icons.Default.DateRange)
+    object History : Screen("history", "Historial", Icons.Default.DateRange)
     object Stats : Screen("stats", "Estadísticas", Icons.Default.Info)
     object SavedBets : Screen("saved_bets", "Mis Apuestas", Icons.Default.Favorite)
 }

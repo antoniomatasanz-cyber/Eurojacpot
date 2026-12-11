@@ -6,7 +6,7 @@ import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.sqlite.db.SupportSQLiteDatabase
 
-@Database(entities = [SavedBetEntity::class, DrawEntity::class], version = 3, exportSchema = false)
+@Database(entities = [SavedBetEntity::class, DrawEntity::class], version = 7, exportSchema = false)
 abstract class EurojackpotDatabase : RoomDatabase() {
     abstract fun savedBetDao(): SavedBetDao
     abstract fun drawDao(): DrawDao
