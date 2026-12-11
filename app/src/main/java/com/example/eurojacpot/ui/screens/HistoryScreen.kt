@@ -34,11 +34,63 @@ fun HistoryScreen(viewModel: EurojackpotViewModel) {
     val dateFormatter = remember { SimpleDateFormat("dd/MM/yyyy", Locale.getDefault()) }
     val context = LocalContext.current
 
+    var showAddDialog by remember { mutableStateOf(false) }
+    var inputDate by remember { mutableStateOf("2026-12-08") }
+    var inputMains by remember { mutableStateOf("") }
+    var inputEuros by remember { mutableStateOf("") }
+
     fun openUrl(url: String) {
         try {
             val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
             context.startActivity(intent)
         } catch (_: Exception) {}
+    }
+
+    if (showAddDialog) {
+        AlertDialog(
+            onDismissRequest = { showAddDialog = false },
+            title = { Text("Registrar / Corregir Sorteo ONCE") },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    OutlinedTextField(
+                        value = inputDate,
+                        onValueChange = { inputDate = it },
+                        label = { Text("Fecha (AAAA-MM-DD)") },
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                    OutlinedTextField(
+                        value = inputMains,
+                        onValueChange = { inputMains = it },
+                        label = { Text("Números principales (ej: 1,4,17,24,47)") },
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                    OutlinedTextField(
+                        value = inputEuros,
+                        onValueChange = { inputEuros = it },
+                        label = { Text("Soles / Estrellas (ej: 7,8)") },
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                }
+            },
+            confirmButton = {
+                Button(onClick = {
+                    try {
+                        val parsed = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).parse(inputDate)
+                        if (parsed != null && inputMains.isNotBlank() && inputEuros.isNotBlank()) {
+                            viewModel.insertOrUpdateOfficialDraw(parsed.time, inputMains, inputEuros, "ONCE")
+                            showAddDialog = false
+                        }
+                    } catch (_: Exception) {}
+                }) {
+                    Text("Guardar Sorteo")
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showAddDialog = false }) {
+                    Text("Cancelar")
+                }
+            }
+        )
     }
 
     Scaffold(
@@ -57,17 +109,30 @@ fun HistoryScreen(viewModel: EurojackpotViewModel) {
                 .fillMaxSize()
                 .padding(padding)
                 .padding(12.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp)
+            verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             // Button link to ONCE results
             Button(
                 onClick = { openUrl("https://www.juegosonce.es/resultados-eurojackpot") },
-                modifier = Modifier.fillMaxWidth().height(48.dp),
+                modifier = Modifier.fillMaxWidth().height(44.dp),
                 colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)
             ) {
                 Text(
                     text = "🌐 Ver Resultados Oficiales en Web ONCE",
                     style = MaterialTheme.typography.labelMedium,
+                    fontWeight = FontWeight.Bold
+                )
+            }
+
+            // Button to open manual entry / correction dialog
+            Button(
+                onClick = { showAddDialog = true },
+                modifier = Modifier.fillMaxWidth().height(38.dp),
+                colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.secondaryContainer, contentColor = MaterialTheme.colorScheme.onSecondaryContainer)
+            ) {
+                Text(
+                    text = "✏️ Introducir / Corregir Sorteo Manualmente",
+                    style = MaterialTheme.typography.labelSmall,
                     fontWeight = FontWeight.Bold
                 )
             }
@@ -80,7 +145,7 @@ fun HistoryScreen(viewModel: EurojackpotViewModel) {
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(10.dp),
+                        .padding(8.dp),
                     horizontalArrangement = Arrangement.SpaceAround,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
@@ -109,19 +174,19 @@ fun HistoryScreen(viewModel: EurojackpotViewModel) {
             } else {
                 LazyColumn(
                     modifier = Modifier.weight(1f).fillMaxWidth(),
-                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     items(last10Draws) { draw ->
                         Card(
                             modifier = Modifier.fillMaxWidth(),
-                            elevation = CardDefaults.cardElevation(defaultElevation = 3.dp),
+                            elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
                             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
                         ) {
                             Column(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .padding(14.dp),
-                                verticalArrangement = Arrangement.spacedBy(10.dp)
+                                    .padding(12.dp),
+                                verticalArrangement = Arrangement.spacedBy(6.dp)
                             ) {
                                 // Header: Date and Source
                                 Row(
@@ -168,7 +233,7 @@ fun HistoryScreen(viewModel: EurojackpotViewModel) {
                                         NumberBall(
                                             number = num,
                                             isEuro = false,
-                                            size = 38.dp,
+                                            size = 36.dp,
                                             isHot = info?.isHot == true,
                                             isCold = info?.isCold == true,
                                             frequency = info?.count
@@ -191,7 +256,7 @@ fun HistoryScreen(viewModel: EurojackpotViewModel) {
                                         NumberBall(
                                             number = num,
                                             isEuro = true,
-                                            size = 38.dp,
+                                            size = 36.dp,
                                             isHot = info?.isHot == true,
                                             isCold = info?.isCold == true,
                                             frequency = info?.count
