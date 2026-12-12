@@ -28,6 +28,7 @@ fun HistoryScreen(viewModel: EurojackpotViewModel) {
     val allDraws by viewModel.allDraws.collectAsState()
     val last10Draws = remember(allDraws) {
         allDraws.filter { it.source.equals("ONCE", ignoreCase = true) }
+            .distinctBy { it.drawDate }
             .sortedByDescending { it.drawDate }
             .take(10)
     }
