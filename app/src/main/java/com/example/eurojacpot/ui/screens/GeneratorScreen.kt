@@ -179,7 +179,7 @@ fun GeneratorScreen(viewModel: EurojackpotViewModel) {
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onSurface
                         )
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                             (1..5).forEach { count ->
                                 val isSelected = betCount == count
                                 val bgBtnColor by animateColorAsState(
@@ -193,7 +193,7 @@ fun GeneratorScreen(viewModel: EurojackpotViewModel) {
 
                                 Box(
                                     modifier = Modifier
-                                        .size(38.dp)
+                                        .size(40.dp)
                                         .clip(CircleShape)
                                         .background(bgBtnColor)
                                         .then(

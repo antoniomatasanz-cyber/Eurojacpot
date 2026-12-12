@@ -18,6 +18,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.eurojacpot.ui.components.NumberBall
 import com.example.eurojacpot.ui.viewmodel.EurojackpotViewModel
+import com.example.eurojacpot.ui.viewmodel.UpdateSource
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -112,11 +113,24 @@ fun HistoryScreen(viewModel: EurojackpotViewModel) {
                 .padding(12.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
+            // Main Update Database Action Button
+            Button(
+                onClick = { viewModel.updateDraws(UpdateSource.AUTO) },
+                modifier = Modifier.fillMaxWidth().height(46.dp),
+                colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)
+            ) {
+                Text(
+                    text = "🔄 Actualizar Base de Datos de Sorteos Oficiales",
+                    style = MaterialTheme.typography.labelMedium,
+                    fontWeight = FontWeight.Bold
+                )
+            }
+
             // Button link to ONCE results
             Button(
                 onClick = { openUrl("https://www.juegosonce.es/resultados-eurojackpot") },
                 modifier = Modifier.fillMaxWidth().height(44.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)
+                colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.secondary)
             ) {
                 Text(
                     text = "🌐 Ver Resultados Oficiales en Web ONCE",
