@@ -63,7 +63,13 @@ fun HistoryScreen(viewModel: EurojackpotViewModel) {
             onDismissRequest = { showAddDialog = false },
             title = { Text("Registrar / Corregir Sorteo ONCE") },
             text = {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Text(
+                        text = "💡 Fuente de respaldo: Consulta la fecha exacta en la web oficial de la ONCE o Euro-Jackpot.net para contrastar los números antes de guardar.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.primary,
+                        fontWeight = FontWeight.Medium
+                    )
                     OutlinedTextField(
                         value = inputDate,
                         onValueChange = { inputDate = it },
