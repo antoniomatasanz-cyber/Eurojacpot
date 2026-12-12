@@ -36,6 +36,16 @@ fun HistoryScreen(viewModel: EurojackpotViewModel) {
     val dateFormatter = remember { SimpleDateFormat("dd/MM/yyyy", Locale.getDefault()) }
     val context = LocalContext.current
 
+    val updateMessage by viewModel.updateMessage.collectAsState()
+    val snackbarHostState = remember { SnackbarHostState() }
+
+    LaunchedEffect(updateMessage) {
+        updateMessage?.let { msg ->
+            snackbarHostState.showSnackbar(msg)
+            viewModel.clearUpdateMessage()
+        }
+    }
+
     var showAddDialog by remember { mutableStateOf(false) }
     var inputDate by remember { mutableStateOf("2026-12-08") }
     var inputMains by remember { mutableStateOf("") }
@@ -96,6 +106,7 @@ fun HistoryScreen(viewModel: EurojackpotViewModel) {
     }
 
     Scaffold(
+        snackbarHost = { SnackbarHost(snackbarHostState) },
         topBar = {
             TopAppBar(
                 title = { Text("Historial ONCE • Últimos 10 Sorteos", style = MaterialTheme.typography.titleMedium) },
@@ -241,14 +252,14 @@ fun HistoryScreen(viewModel: EurojackpotViewModel) {
                                 )
                                 Row(
                                     modifier = Modifier.fillMaxWidth(),
-                                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                                    horizontalArrangement = Arrangement.SpaceBetween
                                 ) {
                                     mains.forEach { num ->
                                         val info = viewModel.getMainFrequencyInfo(num)
                                         NumberBall(
                                             number = num,
                                             isEuro = false,
-                                            size = 36.dp,
+                                            size = 34.dp,
                                             isHot = info?.isHot == true,
                                             isCold = info?.isCold == true,
                                             frequency = info?.count
@@ -264,14 +275,14 @@ fun HistoryScreen(viewModel: EurojackpotViewModel) {
                                 )
                                 Row(
                                     modifier = Modifier.fillMaxWidth(),
-                                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                                    horizontalArrangement = Arrangement.spacedBy(12.dp)
                                 ) {
                                     euros.forEach { num ->
                                         val info = viewModel.getEuroFrequencyInfo(num)
                                         NumberBall(
                                             number = num,
                                             isEuro = true,
-                                            size = 36.dp,
+                                            size = 34.dp,
                                             isHot = info?.isHot == true,
                                             isCold = info?.isCold == true,
                                             frequency = info?.count
