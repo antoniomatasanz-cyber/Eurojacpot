@@ -67,7 +67,7 @@ fun HistoryScreen(viewModel: EurojackpotViewModel) {
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Text(
-                        text = "💡 Fuente de respaldo: Introduce la fecha para consultar la orientación oficial de respaldo.",
+                        text = "💡 Introduce la fecha del sorteo oficial celebrado y ratificado para consultar su combinación registrada.",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.primary,
                         fontWeight = FontWeight.Medium
@@ -92,7 +92,7 @@ fun HistoryScreen(viewModel: EurojackpotViewModel) {
                                 verticalArrangement = Arrangement.spacedBy(4.dp)
                             ) {
                                 Text(
-                                    text = "💡 Orientación oficial encontrada:",
+                                    text = "✅ Resultado oficial ratificado (ONCE):",
                                     style = MaterialTheme.typography.labelSmall,
                                     fontWeight = FontWeight.Bold,
                                     color = MaterialTheme.colorScheme.onPrimaryContainer
@@ -109,7 +109,7 @@ fun HistoryScreen(viewModel: EurojackpotViewModel) {
                                     },
                                     contentPadding = PaddingValues(0.dp)
                                 ) {
-                                    Text("📥 Rellenar automáticamente", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
+                                    Text("📥 Rellenar con resultado oficial", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
                                 }
                             }
                         }
