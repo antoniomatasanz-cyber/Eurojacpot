@@ -67,7 +67,7 @@ fun HistoryScreen(viewModel: EurojackpotViewModel) {
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Text(
-                        text = "💡 Introduce la fecha del sorteo oficial celebrado y ratificado para consultar su combinación registrada.",
+                        text = "💡 Introduce la fecha para comprobar y mostrar el resultado oficial ratificado (puedes verificarlo con el botón de la web de la ONCE).",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.primary,
                         fontWeight = FontWeight.Medium
@@ -89,7 +89,7 @@ fun HistoryScreen(viewModel: EurojackpotViewModel) {
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .padding(8.dp),
-                                verticalArrangement = Arrangement.spacedBy(4.dp)
+                                verticalArrangement = Arrangement.spacedBy(6.dp)
                             ) {
                                 Text(
                                     text = "✅ Resultado oficial ratificado (ONCE):",
@@ -102,14 +102,26 @@ fun HistoryScreen(viewModel: EurojackpotViewModel) {
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onPrimaryContainer
                                 )
-                                TextButton(
-                                    onClick = {
-                                        inputMains = backupDraw.first
-                                        inputEuros = backupDraw.second
-                                    },
-                                    contentPadding = PaddingValues(0.dp)
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.SpaceBetween
                                 ) {
-                                    Text("📥 Rellenar con resultado oficial", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
+                                    TextButton(
+                                        onClick = {
+                                            inputMains = backupDraw.first
+                                            inputEuros = backupDraw.second
+                                        },
+                                        contentPadding = PaddingValues(0.dp)
+                                    ) {
+                                        Text("📥 Rellenar", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
+                                    }
+
+                                    TextButton(
+                                        onClick = { openUrl("https://www.juegosonce.es/resultados-eurojackpot") },
+                                        contentPadding = PaddingValues(0.dp)
+                                    ) {
+                                        Text("🌐 Comprobar Web ONCE", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
+                                    }
                                 }
                             }
                         }
