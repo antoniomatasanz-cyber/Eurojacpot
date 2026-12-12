@@ -51,6 +51,8 @@ fun HistoryScreen(viewModel: EurojackpotViewModel) {
     var inputMains by remember { mutableStateOf("") }
     var inputEuros by remember { mutableStateOf("") }
 
+    val backupDraw = remember(inputDate) { viewModel.getBackupDrawForDate(inputDate.trim()) }
+
     fun openUrl(url: String) {
         try {
             val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
@@ -65,17 +67,54 @@ fun HistoryScreen(viewModel: EurojackpotViewModel) {
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Text(
-                        text = "💡 Fuente de respaldo: Consulta la fecha exacta en la web oficial de la ONCE o Euro-Jackpot.net para contrastar los números antes de guardar.",
+                        text = "💡 Fuente de respaldo: Introduce la fecha para consultar la orientación oficial de respaldo.",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.primary,
                         fontWeight = FontWeight.Medium
                     )
+
                     OutlinedTextField(
                         value = inputDate,
                         onValueChange = { inputDate = it },
                         label = { Text("Fecha (AAAA-MM-DD)") },
                         modifier = Modifier.fillMaxWidth()
                     )
+
+                    if (backupDraw != null) {
+                        Surface(
+                            shape = MaterialTheme.shapes.small,
+                            color = MaterialTheme.colorScheme.primaryContainer
+                        ) {
+                            Column(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(8.dp),
+                                verticalArrangement = Arrangement.spacedBy(4.dp)
+                            ) {
+                                Text(
+                                    text = "💡 Orientación oficial encontrada:",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.onPrimaryContainer
+                                )
+                                Text(
+                                    text = "Principales: ${backupDraw.first} | Soles: ${backupDraw.second}",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onPrimaryContainer
+                                )
+                                TextButton(
+                                    onClick = {
+                                        inputMains = backupDraw.first
+                                        inputEuros = backupDraw.second
+                                    },
+                                    contentPadding = PaddingValues(0.dp)
+                                ) {
+                                    Text("📥 Rellenar automáticamente", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
+                                }
+                            }
+                        }
+                    }
+
                     OutlinedTextField(
                         value = inputMains,
                         onValueChange = { inputMains = it },

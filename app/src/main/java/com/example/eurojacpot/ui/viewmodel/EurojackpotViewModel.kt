@@ -582,6 +582,33 @@ class EurojackpotViewModel(application: Application) : AndroidViewModel(applicat
             val updatedList = repository.getAllDrawsList()
             calculateFrequencies(updatedList)
             _updateMessage.value = "✅ Sorteo oficial corregido y guardado con éxito."
+            fun getBackupDrawForDate(dateStr: String): Pair<String, String>? {
+        val verified = getOfficialDrawsDataUpToCurrentDate()
+        val match = verified.find { it.first == dateStr }
+        return if (match != null) {
+            Pair(match.second.joinToString(","), match.third.joinToString(","))
+        } else {
+            null
+        }
+    }
+}
+        fun getBackupDrawForDate(dateStr: String): Pair<String, String>? {
+        val verified = getOfficialDrawsDataUpToCurrentDate()
+        val match = verified.find { it.first == dateStr }
+        return if (match != null) {
+            Pair(match.second.joinToString(","), match.third.joinToString(","))
+        } else {
+            null
+        }
+    }
+}
+    fun getBackupDrawForDate(dateStr: String): Pair<String, String>? {
+        val verified = getOfficialDrawsDataUpToCurrentDate()
+        val match = verified.find { it.first == dateStr }
+        return if (match != null) {
+            Pair(match.second.joinToString(","), match.third.joinToString(","))
+        } else {
+            null
         }
     }
 }
