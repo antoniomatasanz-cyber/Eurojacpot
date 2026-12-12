@@ -32,6 +32,9 @@ interface DrawDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertDraws(draws: List<DrawEntity>)
 
+    @Query("DELETE FROM draws WHERE drawDate = :drawDate AND source = :source")
+    suspend fun deleteDrawByDateAndSource(drawDate: Long, source: String)
+
     @Query("SELECT COUNT(*) FROM draws")
     suspend fun getDrawCount(): Int
 }

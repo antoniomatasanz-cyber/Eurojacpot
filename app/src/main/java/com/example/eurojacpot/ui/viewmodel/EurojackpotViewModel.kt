@@ -568,6 +568,7 @@ class EurojackpotViewModel(application: Application) : AndroidViewModel(applicat
 
     fun insertOrUpdateOfficialDraw(dateMillis: Long, mainNumbersStr: String, euroNumbersStr: String, source: String = "ONCE") {
         viewModelScope.launch {
+            database.drawDao().deleteDrawByDateAndSource(dateMillis, source)
             database.drawDao().insertDraws(
                 listOf(
                     DrawEntity(
@@ -580,7 +581,7 @@ class EurojackpotViewModel(application: Application) : AndroidViewModel(applicat
             )
             val updatedList = repository.getAllDrawsList()
             calculateFrequencies(updatedList)
-            _updateMessage.value = "✅ Sorteo oficial guardado con éxito."
+            _updateMessage.value = "✅ Sorteo oficial corregido y guardado con éxito."
         }
     }
 }
