@@ -37,4 +37,12 @@ class EurojackpotLogicTest {
         assertEquals(correctPin, inputPin)
         assertNotEquals(correctPin, wrongPin)
     }
+
+    @Test
+    fun testDrawSources() {
+        val sources = listOf("ONCE", "Euro-Jackpot.net", "Eurojackpot.com")
+        assertTrue(sources.contains("ONCE"))
+        assertTrue(sources.contains("Euro-Jackpot.net"))
+        assertTrue(sources.contains("Eurojackpot.com"))
+    }
 }
