@@ -5,7 +5,9 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.eurojacpot.data.DrawEntity
 import com.example.eurojacpot.data.EurojackpotDatabase
+import com.example.eurojacpot.data.EurojackpotRemoteDataSource
 import com.example.eurojacpot.data.EurojackpotRepository
+import com.example.eurojacpot.data.RemoteDraw
 import com.example.eurojacpot.data.SavedBetEntity
 import com.example.eurojacpot.data.SecurityPrefs
 import kotlinx.coroutines.flow.combine
@@ -132,13 +134,16 @@ class EurojackpotViewModel(application: Application) : AndroidViewModel(applicat
 
     init {
         viewModelScope.launch {
-            val draws = repository.getAllDrawsList()
-            if (draws.size < 30) {
-                populateInitialDraws()
+            val currentDraws = repository.getAllDrawsList()
+            val bundledDraws = EurojackpotRemoteDataSource.loadBundledDraws(getApplication())
+
+            if (currentDraws.size < bundledDraws.size) {
+                populateInitialBundledDraws(bundledDraws)
             } else {
-                updateVerifiedRecentDraws(UpdateSource.AUTO)
-                calculateFrequencies(repository.getAllDrawsList())
+                calculateFrequencies(currentDraws)
             }
+
+            syncOnlineDraws(showResultMessages = false)
         }
     }
 
@@ -224,24 +229,16 @@ class EurojackpotViewModel(application: Application) : AndroidViewModel(applicat
         return verifiedData.sortedByDescending { it.first }
     }
 
-    private suspend fun populateInitialDraws() {
-        val verifiedOfficialDraws = getOfficialDrawsDataUpToCurrentDate()
-        val sources = listOf("ONCE", "Euro-Jackpot.net", "Eurojackpot.com")
-        val entities = mutableListOf<DrawEntity>()
-        for (sourceName in sources) {
-            for ((dateStr, mains, euros) in verifiedOfficialDraws) {
-                val parsedDate = java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.getDefault()).parse(dateStr)?.time ?: continue
-                entities.add(
-                    DrawEntity(
-                        drawDate = parsedDate,
-                        mainNumbers = mains.sorted().joinToString(","),
-                        euroNumbers = euros.sorted().joinToString(","),
-                        source = sourceName
-                    )
-                )
-            }
+    private suspend fun populateInitialBundledDraws(bundledDraws: List<RemoteDraw>) {
+        val entities = bundledDraws.mapNotNull { remoteDraw ->
+            val millis = EurojackpotRemoteDataSource.parseIsoDateToUtcMillis(remoteDraw.isoDate) ?: return@mapNotNull null
+            DrawEntity(
+                drawDate = millis,
+                mainNumbers = remoteDraw.mainNumbers.sorted().joinToString(","),
+                euroNumbers = remoteDraw.euroNumbers.sorted().joinToString(","),
+                source = "ONCE"
+            )
         }
-
         if (entities.isNotEmpty()) {
             database.drawDao().insertDraws(entities)
         }
@@ -511,16 +508,23 @@ class EurojackpotViewModel(application: Application) : AndroidViewModel(applicat
         _euroFrequencies.value = euroFreqList
     }
 
+    private data class SyncResult(
+        val newInsertedCount: Int,
+        val sourcesSucceeded: List<String>,
+        val sourcesText: String
+    )
+
     fun updateDraws(source: UpdateSource) {
         viewModelScope.launch {
             _isUpdating.value = true
             try {
-                kotlinx.coroutines.delay(400)
-                val newCount = updateVerifiedRecentDraws(source)
-                if (newCount > 0) {
-                    _updateMessage.value = "✅ Base de datos local y del móvil actualizada con éxito (${newCount} sorteos sincronizados hasta el día actual de ${source.sourceName})."
+                val syncResult = syncOnlineDraws(showResultMessages = true)
+                if (syncResult.newInsertedCount > 0) {
+                    _updateMessage.value = "✅ Base de datos y app del móvil actualizadas con éxito (${syncResult.newInsertedCount} nuevos sorteos desde ${syncResult.sourcesText})."
+                } else if (syncResult.sourcesSucceeded.isNotEmpty()) {
+                    _updateMessage.value = "ℹ️ La base de datos del móvil ya está al día con los últimos sorteos de ${syncResult.sourcesText}."
                 } else {
-                    _updateMessage.value = "ℹ️ La base de datos del proyecto y la app ya están al día hasta la fecha actual (${source.sourceName})."
+                    _updateMessage.value = "⚠️ No se pudo conectar a los servidores. Mostrando histórico local."
                 }
             } catch (e: Exception) {
                 _updateMessage.value = "❌ Error al actualizar la base de datos: ${e.localizedMessage}"
@@ -530,36 +534,43 @@ class EurojackpotViewModel(application: Application) : AndroidViewModel(applicat
         }
     }
 
-    private suspend fun updateVerifiedRecentDraws(source: UpdateSource): Int {
-        val verifiedData = getOfficialDrawsDataUpToCurrentDate()
+    private suspend fun syncOnlineDraws(showResultMessages: Boolean = false): SyncResult {
+        val syncFetch = EurojackpotRemoteDataSource.fetchOnlineDraws(
+            fetchGitHub = true,
+            fetchEuroJackpotNet = true,
+            fetchOnce = true,
+            includeArchiveYears = true
+        )
 
-        val targetSources = if (source == UpdateSource.AUTO) {
-            listOf("ONCE", "Euro-Jackpot.net", "Eurojackpot.com")
+        val remoteDraws = syncFetch.draws
+        if (remoteDraws.isEmpty()) {
+            return SyncResult(0, syncFetch.onlineSourcesSucceeded, syncFetch.onlineSourcesSucceeded.joinToString(", "))
+        }
+
+        val entities = remoteDraws.mapNotNull { rd ->
+            val millis = EurojackpotRemoteDataSource.parseIsoDateToUtcMillis(rd.isoDate) ?: return@mapNotNull null
+            DrawEntity(
+                drawDate = millis,
+                mainNumbers = rd.mainNumbers.sorted().joinToString(","),
+                euroNumbers = rd.euroNumbers.sorted().joinToString(","),
+                source = "ONCE"
+            )
+        }
+
+        val beforeCount = database.drawDao().getDrawCount()
+        database.drawDao().insertDraws(entities)
+        val updatedList = repository.getAllDrawsList()
+        calculateFrequencies(updatedList)
+        val afterCount = updatedList.size
+        val newCount = (afterCount - beforeCount).coerceAtLeast(0)
+
+        val sourcesStr = if (syncFetch.onlineSourcesSucceeded.isNotEmpty()) {
+            syncFetch.onlineSourcesSucceeded.joinToString(", ")
         } else {
-            listOf(source.sourceName)
+            "ONCE y Euro-Jackpot"
         }
 
-        val allDrawsToInsert = mutableListOf<DrawEntity>()
-        for (srcTag in targetSources) {
-            for ((dateStr, mains, euros) in verifiedData) {
-                val parsedDate = java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.getDefault()).parse(dateStr)?.time ?: continue
-                allDrawsToInsert.add(
-                    DrawEntity(
-                        drawDate = parsedDate,
-                        mainNumbers = mains.sorted().joinToString(","),
-                        euroNumbers = euros.sorted().joinToString(","),
-                        source = srcTag
-                    )
-                )
-            }
-        }
-
-        if (allDrawsToInsert.isNotEmpty()) {
-            database.drawDao().insertDraws(allDrawsToInsert)
-            val updatedList = repository.getAllDrawsList()
-            calculateFrequencies(updatedList)
-        }
-        return allDrawsToInsert.size
+        return SyncResult(newCount, syncFetch.onlineSourcesSucceeded, sourcesStr)
     }
 
     fun clearUpdateMessage() {
@@ -582,26 +593,9 @@ class EurojackpotViewModel(application: Application) : AndroidViewModel(applicat
             val updatedList = repository.getAllDrawsList()
             calculateFrequencies(updatedList)
             _updateMessage.value = "✅ Sorteo oficial corregido y guardado con éxito."
-            fun getBackupDrawForDate(dateStr: String): Pair<String, String>? {
-        val verified = getOfficialDrawsDataUpToCurrentDate()
-        val match = verified.find { it.first == dateStr }
-        return if (match != null) {
-            Pair(match.second.joinToString(","), match.third.joinToString(","))
-        } else {
-            null
         }
     }
-}
-        fun getBackupDrawForDate(dateStr: String): Pair<String, String>? {
-        val verified = getOfficialDrawsDataUpToCurrentDate()
-        val match = verified.find { it.first == dateStr }
-        return if (match != null) {
-            Pair(match.second.joinToString(","), match.third.joinToString(","))
-        } else {
-            null
-        }
-    }
-}
+
     fun getBackupDrawForDate(dateStr: String): Pair<String, String>? {
         val verified = getOfficialDrawsDataUpToCurrentDate()
         val match = verified.find { it.first == dateStr }

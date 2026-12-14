@@ -37,4 +37,10 @@ interface DrawDao {
 
     @Query("SELECT COUNT(*) FROM draws")
     suspend fun getDrawCount(): Int
+
+    @Query("SELECT MAX(drawDate) FROM draws")
+    suspend fun getLatestDrawDate(): Long?
+
+    @Query("DELETE FROM draws")
+    suspend fun deleteAllDraws()
 }

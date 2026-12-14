@@ -1,0 +1,38 @@
+name: Update Eurojackpot Draws
+
+on:
+  schedule:
+    # Martes y Viernes después del sorteo (21:30 UTC y 23:00 UTC)
+    - cron: '30 21 * * 2,5'
+    - cron: '0 23 * * 2,5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-draws:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Fetch official Eurojackpot results
+        run: python .github/scripts/update_draws.py
+
+      - name: Commit and push updated draws if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/draws.json app/src/main/assets/draws.json
+          if git diff --staged --quiet; then
+            echo "No new draws to commit."
+          else
+            git commit -m "chore: Actualizar histórico oficial de sorteos Eurojackpot"
+            git push
+          fi

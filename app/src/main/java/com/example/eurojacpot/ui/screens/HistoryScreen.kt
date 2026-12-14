@@ -8,7 +8,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.DateRange
+import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -26,13 +26,8 @@ import java.util.Locale
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HistoryScreen(viewModel: EurojackpotViewModel) {
-    val allDraws by viewModel.allDraws.collectAsState()
-    val last10Draws = remember(allDraws) {
-        allDraws.filter { it.source.equals("ONCE", ignoreCase = true) }
-            .distinctBy { it.drawDate }
-            .sortedByDescending { it.drawDate }
-            .take(10)
-    }
+    val filteredDraws by viewModel.filteredDraws.collectAsState()
+    val filterMonths by viewModel.historyFilterMonths.collectAsState()
     val dateFormatter = remember { SimpleDateFormat("dd/MM/yyyy", Locale.getDefault()) }
     val context = LocalContext.current
 
@@ -166,11 +161,19 @@ fun HistoryScreen(viewModel: EurojackpotViewModel) {
         snackbarHost = { SnackbarHost(snackbarHostState) },
         topBar = {
             TopAppBar(
-                title = { Text("Historial ONCE • Últimos 10 Sorteos", style = MaterialTheme.typography.titleMedium) },
+                title = { Text("Historial Oficial • ${filteredDraws.size} Sorteos", style = MaterialTheme.typography.titleMedium) },
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = MaterialTheme.colorScheme.primaryContainer,
                     titleContentColor = MaterialTheme.colorScheme.onPrimaryContainer
-                )
+                ),
+                actions = {
+                    IconButton(onClick = { viewModel.lockApp() }) {
+                        Icon(
+                            imageVector = Icons.Default.Lock,
+                            contentDescription = "Bloquear App"
+                        )
+                    }
+                }
             )
         }
     ) { padding ->
@@ -191,6 +194,31 @@ fun HistoryScreen(viewModel: EurojackpotViewModel) {
                     text = "🔄 Actualizar Base de Datos de Sorteos Oficiales",
                     style = MaterialTheme.typography.labelMedium,
                     fontWeight = FontWeight.Bold
+                )
+            }
+
+            // Time Filter Row (3 Meses, 6 Meses, Todos)
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text("Filtro:", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
+
+                FilterChip(
+                    selected = filterMonths == 0,
+                    onClick = { viewModel.setHistoryFilterMonths(0) },
+                    label = { Text("Todos", style = MaterialTheme.typography.labelSmall) }
+                )
+                FilterChip(
+                    selected = filterMonths == 3,
+                    onClick = { viewModel.setHistoryFilterMonths(3) },
+                    label = { Text("3 Meses", style = MaterialTheme.typography.labelSmall) }
+                )
+                FilterChip(
+                    selected = filterMonths == 6,
+                    onClick = { viewModel.setHistoryFilterMonths(6) },
+                    label = { Text("6 Meses", style = MaterialTheme.typography.labelSmall) }
                 )
             }
 
@@ -243,13 +271,13 @@ fun HistoryScreen(viewModel: EurojackpotViewModel) {
                 }
             }
 
-            if (last10Draws.isEmpty()) {
+            if (filteredDraws.isEmpty()) {
                 Box(
                     modifier = Modifier.weight(1f).fillMaxWidth(),
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
-                        text = "No hay sorteos de ONCE registrados en el historial.",
+                        text = "No hay sorteos registrados en el filtro seleccionado.",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -259,7 +287,7 @@ fun HistoryScreen(viewModel: EurojackpotViewModel) {
                     modifier = Modifier.weight(1f).fillMaxWidth(),
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    items(last10Draws) { draw ->
+                    items(filteredDraws) { draw ->
                         Card(
                             modifier = Modifier.fillMaxWidth(),
                             elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
