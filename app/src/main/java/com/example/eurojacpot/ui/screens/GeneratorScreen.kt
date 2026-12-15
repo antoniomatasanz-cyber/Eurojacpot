@@ -9,14 +9,17 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Lock
-import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FavoriteBorder
+import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -33,6 +36,7 @@ import androidx.compose.ui.unit.sp
 import com.example.eurojacpot.R
 import com.example.eurojacpot.ui.components.NumberBall
 import com.example.eurojacpot.ui.viewmodel.EurojackpotViewModel
+import com.example.eurojacpot.ui.viewmodel.GeneratedBet
 import com.example.eurojacpot.ui.viewmodel.GenerationMode
 import kotlinx.coroutines.launch
 
@@ -42,6 +46,12 @@ fun GeneratorScreen(viewModel: EurojackpotViewModel) {
     val generatedBets by viewModel.generatedBets.collectAsState()
     var betCount by remember { mutableIntStateOf(1) }
     var selectedMode by remember { mutableStateOf(GenerationMode.RANDOM) }
+    var activeTab by remember { mutableIntStateOf(0) } // 0: Auto Generator, 1: Manual Ticket
+
+    // Manual Ticket selection state
+    var manualMains by remember { mutableStateOf(setOf<Int>()) }
+    var manualEuros by remember { mutableStateOf(setOf<Int>()) }
+
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
 
@@ -57,7 +67,7 @@ fun GeneratorScreen(viewModel: EurojackpotViewModel) {
                             modifier = Modifier.size(32.dp).padding(end = 8.dp)
                         )
                         Text(
-                            "Generador Inteligente",
+                            "Generador Inteligente y Boleto",
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold
                         )
@@ -82,341 +92,597 @@ fun GeneratorScreen(viewModel: EurojackpotViewModel) {
             modifier = Modifier
                 .fillMaxSize()
                 .padding(padding)
-                .padding(16.dp),
+                .padding(12.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(14.dp)
+            verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
-            // Main Strategy Selection Container
-            Surface(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .shadow(4.dp, RoundedCornerShape(20.dp)),
-                shape = RoundedCornerShape(20.dp),
-                color = MaterialTheme.colorScheme.surface,
-                tonalElevation = 2.dp
+            // Hot / Cold / Neutral Legend Card
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
             ) {
-                Column(
-                    modifier = Modifier.padding(16.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(vertical = 6.dp, horizontal = 8.dp),
+                    horizontalArrangement = Arrangement.SpaceAround,
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text(
-                        text = "🎯 Estrategia de Selección",
-                        style = MaterialTheme.typography.labelLarge,
-                        fontWeight = FontWeight.ExtraBold,
-                        color = MaterialTheme.colorScheme.primary
-                    )
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Box(modifier = Modifier.size(10.dp).background(Color(0xFFFF3D00), CircleShape))
+                        Text("🔥 Caliente", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
+                    }
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Box(modifier = Modifier.size(10.dp).background(Color(0xFF00E5FF), CircleShape))
+                        Text("❄️ Frío", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
+                    }
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Box(modifier = Modifier.size(10.dp).background(MaterialTheme.colorScheme.outline, CircleShape))
+                        Text("⚪ Neutro / Medio", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
+                    }
+                }
+            }
 
-                    // Custom Stylish Strategy Option Buttons
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+            // Mode Selector Tabs (Auto Generator vs Manual Ticket)
+            TabRow(
+                selectedTabIndex = activeTab,
+                modifier = Modifier.fillMaxWidth().height(42.dp)
+            ) {
+                Tab(
+                    selected = activeTab == 0,
+                    onClick = { activeTab = 0 },
+                    text = {
+                        Text(
+                            "⚡ Generador Automático",
+                            style = MaterialTheme.typography.labelMedium,
+                            fontWeight = if (activeTab == 0) FontWeight.ExtraBold else FontWeight.Normal,
+                            color = if (activeTab == 0) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                )
+                Tab(
+                    selected = activeTab == 1,
+                    onClick = { activeTab = 1 },
+                    text = {
+                        Text(
+                            "✏️ Rellenar Boleto Manual",
+                            style = MaterialTheme.typography.labelMedium,
+                            fontWeight = if (activeTab == 1) FontWeight.ExtraBold else FontWeight.Normal,
+                            color = if (activeTab == 1) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                )
+            }
+
+            if (activeTab == 0) {
+                // AUTO GENERATOR MODE
+                Surface(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .shadow(3.dp, RoundedCornerShape(16.dp)),
+                    shape = RoundedCornerShape(16.dp),
+                    color = MaterialTheme.colorScheme.surface,
+                    tonalElevation = 2.dp
+                ) {
+                    Column(
+                        modifier = Modifier.padding(14.dp),
+                        verticalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
-                        listOf(
-                            GenerationMode.RANDOM to ("🎲" to "Aleatorio"),
-                            GenerationMode.HOT to ("🔥" to "Calientes"),
-                            GenerationMode.COLD to ("❄️" to "Fríos"),
-                            GenerationMode.MIXED to ("🔀" to "Mixto")
-                        ).forEach { (mode, pair) ->
-                            val (emoji, title) = pair
-                            val isSelected = selectedMode == mode
+                        Text(
+                            text = "🎯 Estrategia de Selección",
+                            style = MaterialTheme.typography.labelLarge,
+                            fontWeight = FontWeight.ExtraBold,
+                            color = MaterialTheme.colorScheme.primary
+                        )
 
-                            val activeGradient = when (mode) {
-                                GenerationMode.RANDOM -> Brush.horizontalGradient(listOf(Color(0xFFFFB300), Color(0xFFF57C00)))
-                                GenerationMode.HOT -> Brush.horizontalGradient(listOf(Color(0xFFFF5252), Color(0xFFFF1744)))
-                                GenerationMode.COLD -> Brush.horizontalGradient(listOf(Color(0xFF00E5FF), Color(0xFF0091EA)))
-                                GenerationMode.MIXED -> Brush.horizontalGradient(listOf(Color(0xFFAB47BC), Color(0xFF7B1FA2)))
-                            }
+                        // Custom Strategy Buttons
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(6.dp)
+                        ) {
+                            listOf(
+                                GenerationMode.RANDOM to ("🎲" to "Aleatorio"),
+                                GenerationMode.HOT to ("🔥" to "Calientes"),
+                                GenerationMode.COLD to ("❄️" to "Fríos"),
+                                GenerationMode.MIXED to ("🔀" to "Mixto")
+                            ).forEach { (mode, pair) ->
+                                val (emoji, title) = pair
+                                val isSelected = selectedMode == mode
 
-                            val scale by animateFloatAsState(
-                                targetValue = if (isSelected) 1.03f else 1.0f,
-                                animationSpec = spring(),
-                                label = "scale"
-                            )
+                                val activeGradient = when (mode) {
+                                    GenerationMode.RANDOM -> Brush.horizontalGradient(listOf(Color(0xFFFFB300), Color(0xFFF57C00)))
+                                    GenerationMode.HOT -> Brush.horizontalGradient(listOf(Color(0xFFFF5252), Color(0xFFFF1744)))
+                                    GenerationMode.COLD -> Brush.horizontalGradient(listOf(Color(0xFF00E5FF), Color(0xFF0091EA)))
+                                    GenerationMode.MIXED -> Brush.horizontalGradient(listOf(Color(0xFFAB47BC), Color(0xFF7B1FA2)))
+                                }
 
-                            Box(
-                                modifier = Modifier
-                                    .weight(1f)
-                                    .scale(scale)
-                                    .height(48.dp)
-                                    .clip(RoundedCornerShape(14.dp))
-                                    .then(
-                                        if (isSelected) {
-                                            Modifier.background(activeGradient)
-                                        } else {
-                                            Modifier
-                                                .background(MaterialTheme.colorScheme.surfaceVariant)
-                                                .border(
-                                                    1.dp,
-                                                    MaterialTheme.colorScheme.outline.copy(alpha = 0.3f),
-                                                    RoundedCornerShape(14.dp)
-                                                )
-                                        }
-                                    )
-                                    .clickable { selectedMode = mode },
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Column(
-                                    horizontalAlignment = Alignment.CenterHorizontally,
-                                    verticalArrangement = Arrangement.Center
+                                val scale by animateFloatAsState(
+                                    targetValue = if (isSelected) 1.03f else 1.0f,
+                                    animationSpec = spring(),
+                                    label = "scale"
+                                )
+
+                                Box(
+                                    modifier = Modifier
+                                        .weight(1f)
+                                        .scale(scale)
+                                        .height(44.dp)
+                                        .clip(RoundedCornerShape(12.dp))
+                                        .then(
+                                            if (isSelected) {
+                                                Modifier.background(activeGradient)
+                                            } else {
+                                                Modifier
+                                                    .background(MaterialTheme.colorScheme.surfaceVariant)
+                                                    .border(
+                                                        1.dp,
+                                                        MaterialTheme.colorScheme.outline.copy(alpha = 0.3f),
+                                                        RoundedCornerShape(12.dp)
+                                                    )
+                                            }
+                                        )
+                                        .clickable { selectedMode = mode },
+                                    contentAlignment = Alignment.Center
                                 ) {
-                                    Text(
-                                        text = emoji,
-                                        fontSize = 16.sp
+                                    Column(
+                                        horizontalAlignment = Alignment.CenterHorizontally,
+                                        verticalArrangement = Arrangement.Center
+                                    ) {
+                                        Text(text = emoji, fontSize = 14.sp)
+                                        Text(
+                                            text = title,
+                                            style = MaterialTheme.typography.labelSmall,
+                                            fontWeight = if (isSelected) FontWeight.ExtraBold else FontWeight.Medium,
+                                            color = if (isSelected) Color.White else MaterialTheme.colorScheme.onSurfaceVariant
+                                        )
+                                    }
+                                }
+                            }
+                        }
+
+                        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f))
+
+                        // Bet Count Selector
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                text = "🔢 Número de Apuestas:",
+                                style = MaterialTheme.typography.labelMedium,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                (1..5).forEach { count ->
+                                    val isSelected = betCount == count
+                                    val bgBtnColor by animateColorAsState(
+                                        targetValue = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant,
+                                        label = "bgColor"
                                     )
-                                    Text(
-                                        text = title,
-                                        style = MaterialTheme.typography.labelSmall,
-                                        fontWeight = if (isSelected) FontWeight.ExtraBold else FontWeight.Medium,
-                                        color = if (isSelected) Color.White else MaterialTheme.colorScheme.onSurfaceVariant
+                                    val textColor by animateColorAsState(
+                                        targetValue = if (isSelected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant,
+                                        label = "textColor"
                                     )
+
+                                    Box(
+                                        modifier = Modifier
+                                            .size(36.dp)
+                                            .clip(CircleShape)
+                                            .background(bgBtnColor)
+                                            .clickable { betCount = count },
+                                        contentAlignment = Alignment.Center
+                                    ) {
+                                        Text(
+                                            text = count.toString(),
+                                            style = MaterialTheme.typography.labelMedium,
+                                            fontWeight = if (isSelected) FontWeight.ExtraBold else FontWeight.Normal,
+                                            color = textColor
+                                        )
+                                    }
                                 }
                             }
                         }
                     }
+                }
 
-                    HorizontalDivider(modifier = Modifier.padding(vertical = 2.dp), color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f))
+                // High-Impact Generate Button
+                val buttonGradient = Brush.horizontalGradient(
+                    colors = listOf(Color(0xFFFFB300), Color(0xFFFF6D00), Color(0xFFFF3D00))
+                )
 
-                    // Bet Count Selector with Circular Pill Buttons
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(50.dp)
+                        .shadow(6.dp, RoundedCornerShape(14.dp))
+                        .clip(RoundedCornerShape(14.dp))
+                        .background(buttonGradient)
+                        .clickable { viewModel.generateBets(betCount, selectedMode) },
+                    contentAlignment = Alignment.Center
+                ) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Star,
+                            contentDescription = "Generar",
+                            tint = Color.White,
+                            modifier = Modifier.size(20.dp)
+                        )
+                        Text(
+                            text = "GENERAR COMBINACIÓN DE SUERTE",
+                            style = MaterialTheme.typography.titleSmall,
+                            fontWeight = FontWeight.ExtraBold,
+                            color = Color.White,
+                            letterSpacing = 0.5.sp
+                        )
+                    }
+                }
+
+                if (generatedBets.isEmpty()) {
+                    Box(
+                        modifier = Modifier.weight(1f).fillMaxWidth(),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Column(
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.spacedBy(6.dp)
+                        ) {
+                            Text(
+                                text = "✨ Elige tu estrategia y pulsa 'Generar'",
+                                style = MaterialTheme.typography.bodyMedium,
+                                fontWeight = FontWeight.Medium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                            Text(
+                                text = "El sistema calcula combinaciones optimizadas según estadísticas reales.",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.outline
+                            )
+                        }
+                    }
+                } else {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = "🔢 Número de Apuestas:",
-                            style = MaterialTheme.typography.labelMedium,
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.onSurface
+                            text = "Combinaciones Generadas (${generatedBets.size})",
+                            style = MaterialTheme.typography.titleSmall,
+                            fontWeight = FontWeight.ExtraBold
                         )
-                        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                            (1..5).forEach { count ->
-                                val isSelected = betCount == count
-                                val bgBtnColor by animateColorAsState(
-                                    targetValue = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant,
-                                    label = "bgColor"
-                                )
-                                val textColor by animateColorAsState(
-                                    targetValue = if (isSelected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant,
-                                    label = "textColor"
-                                )
+                    }
 
-                                Box(
-                                    modifier = Modifier
-                                        .size(40.dp)
-                                        .clip(CircleShape)
-                                        .background(bgBtnColor)
-                                        .then(
-                                            if (!isSelected) Modifier.border(
-                                                1.dp,
-                                                MaterialTheme.colorScheme.outline.copy(alpha = 0.3f),
-                                                CircleShape
-                                            ) else Modifier
-                                        )
-                                        .clickable { betCount = count },
-                                    contentAlignment = Alignment.Center
+                    LazyColumn(
+                        modifier = Modifier.weight(1f).fillMaxWidth(),
+                        verticalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        items(generatedBets) { bet ->
+                            var isSaved by remember { mutableStateOf(false) }
+
+                            Card(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .shadow(2.dp, RoundedCornerShape(14.dp)),
+                                shape = RoundedCornerShape(14.dp),
+                                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
+                            ) {
+                                Column(
+                                    modifier = Modifier.fillMaxWidth().padding(12.dp),
+                                    verticalArrangement = Arrangement.spacedBy(8.dp)
                                 ) {
+                                    Row(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        horizontalArrangement = Arrangement.SpaceBetween,
+                                        verticalAlignment = Alignment.CenterVertically
+                                    ) {
+                                        Surface(
+                                            shape = RoundedCornerShape(8.dp),
+                                            color = MaterialTheme.colorScheme.secondaryContainer
+                                        ) {
+                                            Text(
+                                                text = bet.mode.label,
+                                                style = MaterialTheme.typography.labelSmall,
+                                                fontWeight = FontWeight.Bold,
+                                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
+                                                color = MaterialTheme.colorScheme.onSecondaryContainer
+                                            )
+                                        }
+
+                                        FilledTonalButton(
+                                            onClick = {
+                                                viewModel.saveBet(bet)
+                                                isSaved = true
+                                                scope.launch {
+                                                    snackbarHostState.showSnackbar("¡Apuesta guardada con éxito!")
+                                                }
+                                            },
+                                            contentPadding = PaddingValues(horizontal = 10.dp, vertical = 2.dp),
+                                            modifier = Modifier.height(32.dp)
+                                        ) {
+                                            Icon(
+                                                imageVector = if (isSaved) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
+                                                contentDescription = "Guardar",
+                                                modifier = Modifier.size(14.dp),
+                                                tint = if (isSaved) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary
+                                            )
+                                            Spacer(modifier = Modifier.width(4.dp))
+                                            Text(
+                                                text = if (isSaved) "Guardada" else "Guardar",
+                                                style = MaterialTheme.typography.labelSmall,
+                                                fontWeight = FontWeight.Bold
+                                            )
+                                        }
+                                    }
+
                                     Text(
-                                        text = "$count",
-                                        style = MaterialTheme.typography.labelLarge,
-                                        fontWeight = if (isSelected) FontWeight.ExtraBold else FontWeight.Normal,
-                                        color = textColor
+                                        text = "Principales (1-50):",
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = MaterialTheme.colorScheme.outline
                                     )
+
+                                    Row(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                                    ) {
+                                        bet.mainNumbers.forEach { num ->
+                                            val info = viewModel.getMainFrequencyInfo(num)
+                                            NumberBall(
+                                                number = num,
+                                                isEuro = false,
+                                                size = 36.dp,
+                                                isHot = info?.isHot == true,
+                                                isCold = info?.isCold == true,
+                                                frequency = info?.count
+                                            )
+                                        }
+                                    }
+
+                                    Text(
+                                        text = "Soles / Estrellas (1-12):",
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = MaterialTheme.colorScheme.outline
+                                    )
+
+                                    Row(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                                    ) {
+                                        bet.euroNumbers.forEach { num ->
+                                            val info = viewModel.getEuroFrequencyInfo(num)
+                                            NumberBall(
+                                                number = num,
+                                                isEuro = true,
+                                                size = 36.dp,
+                                                isHot = info?.isHot == true,
+                                                isCold = info?.isCold == true,
+                                                frequency = info?.count
+                                            )
+                                        }
+                                    }
                                 }
                             }
                         }
-                    }
-                }
-            }
-
-            // High-Impact Luxury Generate Button
-            val buttonGradient = Brush.horizontalGradient(
-                colors = listOf(
-                    Color(0xFFFFB300),
-                    Color(0xFFFF6D00),
-                    Color(0xFFFF3D00)
-                )
-            )
-
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(54.dp)
-                    .shadow(8.dp, RoundedCornerShape(16.dp))
-                    .clip(RoundedCornerShape(16.dp))
-                    .background(buttonGradient)
-                    .clickable { viewModel.generateBets(betCount, selectedMode) },
-                contentAlignment = Alignment.Center
-            ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.Star,
-                        contentDescription = "Generar",
-                        tint = Color.White,
-                        modifier = Modifier.size(22.dp)
-                    )
-                    Text(
-                        text = "GENERAR COMBINACIÓN DE SUERTE",
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.ExtraBold,
-                        color = Color.White,
-                        letterSpacing = 0.5.sp
-                    )
-                }
-            }
-
-            if (generatedBets.isEmpty()) {
-                Box(
-                    modifier = Modifier
-                        .weight(1f)
-                        .fillMaxWidth(),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Column(
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        Text(
-                            text = "✨ Elige tu estrategia y pulsa 'Generar'",
-                            style = MaterialTheme.typography.bodyLarge,
-                            fontWeight = FontWeight.Medium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                        Text(
-                            text = "El sistema optimiza las combinaciones basándose en estadísticas reales.",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.outline
-                        )
                     }
                 }
             } else {
-                Row(
+                // INTERACTIVE MANUAL TICKET MODE (REFILL BOLETO MANUAL)
+                Card(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
+                    elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
                 ) {
-                    Text(
-                        text = "Combinaciones Generadas (${generatedBets.size})",
-                        style = MaterialTheme.typography.titleSmall,
-                        fontWeight = FontWeight.ExtraBold
-                    )
-                }
-
-                LazyColumn(
-                    modifier = Modifier.weight(1f).fillMaxWidth(),
-                    verticalArrangement = Arrangement.spacedBy(10.dp)
-                ) {
-                    items(generatedBets) { bet ->
-                        var isSaved by remember { mutableStateOf(false) }
-
-                        Card(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .shadow(2.dp, RoundedCornerShape(16.dp)),
-                            shape = RoundedCornerShape(16.dp),
-                            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
+                    Column(
+                        modifier = Modifier.padding(10.dp),
+                        verticalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Column(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(14.dp),
-                                verticalArrangement = Arrangement.spacedBy(8.dp)
+                            Text(
+                                text = "Principales (Elige 5): ${manualMains.size}/5",
+                                style = MaterialTheme.typography.labelMedium,
+                                fontWeight = FontWeight.Bold,
+                                color = if (manualMains.size == 5) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                            Text(
+                                text = "Soles (Elige 2): ${manualEuros.size}/2",
+                                style = MaterialTheme.typography.labelMedium,
+                                fontWeight = FontWeight.Bold,
+                                color = if (manualEuros.size == 2) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            Button(
+                                onClick = {
+                                    manualMains = emptySet()
+                                    manualEuros = emptySet()
+                                },
+                                modifier = Modifier.weight(1f).height(34.dp),
+                                colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.errorContainer, contentColor = MaterialTheme.colorScheme.onErrorContainer)
                             ) {
-                                Row(
-                                    modifier = Modifier.fillMaxWidth(),
-                                    horizontalArrangement = Arrangement.SpaceBetween,
-                                    verticalAlignment = Alignment.CenterVertically
-                                ) {
-                                    Surface(
-                                        shape = RoundedCornerShape(8.dp),
-                                        color = MaterialTheme.colorScheme.secondaryContainer
-                                    ) {
-                                        Text(
-                                            text = bet.mode.label,
-                                            style = MaterialTheme.typography.labelSmall,
-                                            fontWeight = FontWeight.Bold,
-                                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
-                                            color = MaterialTheme.colorScheme.onSecondaryContainer
-                                        )
-                                    }
+                                Text("Limpiar", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
+                            }
 
-                                    // Prettier Save Button inside Card
-                                    FilledTonalButton(
-                                        onClick = {
-                                            viewModel.saveBet(bet)
-                                            isSaved = true
-                                            scope.launch {
-                                                snackbarHostState.showSnackbar("¡Apuesta guardada con éxito!")
-                                            }
-                                        },
-                                        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
-                                        modifier = Modifier.height(34.dp)
-                                    ) {
-                                        Icon(
-                                            imageVector = if (isSaved) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
-                                            contentDescription = "Guardar",
-                                            modifier = Modifier.size(16.dp),
-                                            tint = if (isSaved) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary
-                                        )
-                                        Spacer(modifier = Modifier.width(4.dp))
-                                        Text(
-                                            text = if (isSaved) "Guardada" else "Guardar",
-                                            style = MaterialTheme.typography.labelSmall,
-                                            fontWeight = FontWeight.Bold
-                                        )
-                                    }
-                                }
-
-                                Text(
-                                    text = "Principales (1-50):",
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = MaterialTheme.colorScheme.outline
-                                )
-
-                                Row(
-                                    modifier = Modifier.fillMaxWidth(),
-                                    horizontalArrangement = Arrangement.spacedBy(6.dp)
-                                ) {
-                                    bet.mainNumbers.forEach { num ->
-                                        val info = viewModel.getMainFrequencyInfo(num)
-                                        NumberBall(
-                                            number = num,
-                                            isEuro = false,
-                                            size = 36.dp,
-                                            isHot = info?.isHot == true,
-                                            isCold = info?.isCold == true,
-                                            frequency = info?.count
-                                        )
-                                    }
-                                }
-
-                                Text(
-                                    text = "Soles / Estrellas (1-12):",
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = MaterialTheme.colorScheme.outline
-                                )
-
-                                Row(
-                                    modifier = Modifier.fillMaxWidth(),
-                                    horizontalArrangement = Arrangement.spacedBy(6.dp)
-                                ) {
-                                    bet.euroNumbers.forEach { num ->
-                                        val info = viewModel.getEuroFrequencyInfo(num)
-                                        NumberBall(
-                                            number = num,
-                                            isEuro = true,
-                                            size = 36.dp,
-                                            isHot = info?.isHot == true,
-                                            isCold = info?.isCold == true,
-                                            frequency = info?.count
-                                        )
-                                    }
-                                }
+                            Button(
+                                onClick = {
+                                    manualMains = (1..50).shuffled().take(5).toSet()
+                                    manualEuros = (1..12).shuffled().take(2).toSet()
+                                },
+                                modifier = Modifier.weight(1f).height(34.dp),
+                                colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.secondaryContainer, contentColor = MaterialTheme.colorScheme.onSecondaryContainer)
+                            ) {
+                                Text("Aleatorio", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
                             }
                         }
                     }
+                }
+
+                // Main Numbers Grid (1-50)
+                Text(
+                    text = "Números Principales (1 - 50):",
+                    style = MaterialTheme.typography.labelMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.primary
+                )
+
+                LazyVerticalGrid(
+                    columns = GridCells.Fixed(7),
+                    modifier = Modifier.fillMaxWidth().weight(1.2f),
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    items((1..50).toList()) { number ->
+                        val isSelected = manualMains.contains(number)
+                        val freqInfo = viewModel.getMainFrequencyInfo(number)
+                        val isHot = freqInfo?.isHot == true
+                        val isCold = freqInfo?.isCold == true
+
+                        Box(
+                            modifier = Modifier
+                                .aspectRatio(1f)
+                                .clip(CircleShape)
+                                .background(
+                                    when {
+                                        isSelected -> Brush.radialGradient(listOf(Color(0xFFFFD700), Color(0xFFFFA000)))
+                                        isHot -> Brush.radialGradient(listOf(Color(0xFFFF5722), Color(0xFFC62828)))
+                                        isCold -> Brush.radialGradient(listOf(Color(0xFF00E5FF), Color(0xFF0277BD)))
+                                        else -> Brush.radialGradient(listOf(Color(0xFF42A5F5), Color(0xFF1565C0)))
+                                    }
+                                )
+                                .border(
+                                    width = if (isSelected) 3.dp else 1.dp,
+                                    color = if (isSelected) Color(0xFFFF3D00) else Color.White.copy(alpha = 0.4f),
+                                    shape = CircleShape
+                                )
+                                .clickable {
+                                    manualMains = if (isSelected) {
+                                        manualMains - number
+                                    } else {
+                                        if (manualMains.size < 5) manualMains + number else manualMains
+                                    }
+                                },
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                Text(
+                                    text = number.toString().padStart(2, '0'),
+                                    color = if (isSelected) Color(0xFF111111) else Color.White,
+                                    fontWeight = FontWeight.Bold,
+                                    fontSize = 12.sp
+                                )
+                                Text(
+                                    text = if (isHot) "🔥" else if (isCold) "❄️" else "⚪",
+                                    fontSize = 7.sp
+                                )
+                            }
+                        }
+                    }
+                }
+
+                // Euro / Soles Numbers Grid (1-12)
+                Text(
+                    text = "Soles / Estrellas (1 - 12):",
+                    style = MaterialTheme.typography.labelMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.tertiary
+                )
+
+                LazyVerticalGrid(
+                    columns = GridCells.Fixed(6),
+                    modifier = Modifier.fillMaxWidth().weight(0.6f),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    items((1..12).toList()) { number ->
+                        val isSelected = manualEuros.contains(number)
+                        val freqInfo = viewModel.getEuroFrequencyInfo(number)
+                        val isHot = freqInfo?.isHot == true
+                        val isCold = freqInfo?.isCold == true
+
+                        Box(
+                            modifier = Modifier
+                                .aspectRatio(1f)
+                                .clip(CircleShape)
+                                .background(
+                                    when {
+                                        isSelected -> Brush.radialGradient(listOf(Color(0xFFFFD700), Color(0xFFFF8F00)))
+                                        isHot -> Brush.radialGradient(listOf(Color(0xFFFF5722), Color(0xFFC62828)))
+                                        isCold -> Brush.radialGradient(listOf(Color(0xFF00E5FF), Color(0xFF0277BD)))
+                                        else -> Brush.radialGradient(listOf(Color(0xFF9C27B0), Color(0xFF4A148C)))
+                                    }
+                                )
+                                .border(
+                                    width = if (isSelected) 3.dp else 1.dp,
+                                    color = if (isSelected) Color(0xFFFF3D00) else Color.White.copy(alpha = 0.4f),
+                                    shape = CircleShape
+                                )
+                                .clickable {
+                                    manualEuros = if (isSelected) {
+                                        manualEuros - number
+                                    } else {
+                                        if (manualEuros.size < 2) manualEuros + number else manualEuros
+                                    }
+                                },
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                Text(
+                                    text = number.toString().padStart(2, '0'),
+                                    color = if (isSelected) Color(0xFF111111) else Color.White,
+                                    fontWeight = FontWeight.Bold,
+                                    fontSize = 13.sp
+                                )
+                                Text(
+                                    text = if (isHot) "🔥" else if (isCold) "❄️" else "⚪",
+                                    fontSize = 7.sp
+                                )
+                            }
+                        }
+                    }
+                }
+
+                // Save Manual Bet Button
+                val canSave = manualMains.size == 5 && manualEuros.size == 2
+                Button(
+                    onClick = {
+                        if (canSave) {
+                            val bet = GeneratedBet(
+                                mainNumbers = manualMains.sorted(),
+                                euroNumbers = manualEuros.sorted(),
+                                mode = GenerationMode.MIXED
+                            )
+                            viewModel.saveBet(bet)
+                            scope.launch {
+                                snackbarHostState.showSnackbar("¡Apuesta manual guardada con éxito en Mis Apuestas!")
+                            }
+                            manualMains = emptySet()
+                            manualEuros = emptySet()
+                        }
+                    },
+                    enabled = canSave,
+                    modifier = Modifier.fillMaxWidth().height(46.dp),
+                    shape = RoundedCornerShape(12.dp),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = MaterialTheme.colorScheme.primary,
+                        disabledContainerColor = MaterialTheme.colorScheme.surfaceVariant
+                    )
+                ) {
+                    Text(
+                        text = if (canSave) "💾 Guardar Boleto Manual" else "Selecciona 5 principales y 2 soles",
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.ExtraBold
+                    )
                 }
             }
         }

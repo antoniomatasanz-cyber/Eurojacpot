@@ -83,7 +83,7 @@ fun NumberBall(
         val badgeText = when {
             isHot -> "🔥 ${frequency ?: 0}x"
             isCold -> "❄️ ${frequency ?: 0}x"
-            frequency != null -> "${frequency}x"
+            frequency != null -> "⚪ ${frequency}x"
             else -> ""
         }
 
