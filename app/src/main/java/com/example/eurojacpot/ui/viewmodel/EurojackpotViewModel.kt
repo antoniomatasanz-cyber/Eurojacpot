@@ -351,6 +351,10 @@ class EurojackpotViewModel(application: Application) : AndroidViewModel(applicat
         return _euroFrequencies.value.find { it.number == number }
     }
 
+    fun clearGeneratedBets() {
+        _generatedBets.value = emptyList()
+    }
+
     fun generateBets(count: Int, mode: GenerationMode) {
         val bets = mutableListOf<GeneratedBet>()
         val random = Random()

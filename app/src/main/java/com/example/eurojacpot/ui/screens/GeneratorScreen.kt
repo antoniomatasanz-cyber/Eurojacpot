@@ -357,6 +357,12 @@ fun GeneratorScreen(viewModel: EurojackpotViewModel) {
                             style = MaterialTheme.typography.titleSmall,
                             fontWeight = FontWeight.ExtraBold
                         )
+                        TextButton(onClick = { viewModel.clearGeneratedBets() }) {
+                            Text(
+                                text = "Limpiar",
+                                fontWeight = FontWeight.Bold
+                            )
+                        }
                     }
 
                     LazyColumn(
