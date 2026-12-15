@@ -601,7 +601,7 @@ fun GeneratorScreen(viewModel: EurojackpotViewModel) {
                         }
                     }
 
-                    // Euro / Soles Numbers Grid (1-12): 6 columns x 2 compact rows
+                    // Euro / Soles Numbers Grid (1-12): 6 columns x 2 compact rows matching combination balls size
                     Text(
                         text = "Soles / Estrellas (1 - 12):",
                         style = MaterialTheme.typography.labelMedium,
@@ -613,7 +613,7 @@ fun GeneratorScreen(viewModel: EurojackpotViewModel) {
                         columns = GridCells.Fixed(6),
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(95.dp),
+                            .height(86.dp),
                         horizontalArrangement = Arrangement.spacedBy(4.dp),
                         verticalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
@@ -624,42 +624,47 @@ fun GeneratorScreen(viewModel: EurojackpotViewModel) {
                             val isCold = freqInfo?.isCold == true
 
                             Box(
-                                modifier = Modifier
-                                    .aspectRatio(1f)
-                                    .clip(CircleShape)
-                                    .background(
-                                        when {
-                                            isSelected -> Brush.radialGradient(listOf(Color(0xFFFFD700), Color(0xFFFF8F00)))
-                                            isHot -> Brush.radialGradient(listOf(Color(0xFFFF5722), Color(0xFFC62828)))
-                                            isCold -> Brush.radialGradient(listOf(Color(0xFF00E5FF), Color(0xFF0277BD)))
-                                            else -> Brush.radialGradient(listOf(Color(0xFF9C27B0), Color(0xFF4A148C)))
-                                        }
-                                    )
-                                    .border(
-                                        width = if (isSelected) 2.5.dp else 1.dp,
-                                        color = if (isSelected) Color(0xFFFF3D00) else Color.White.copy(alpha = 0.5f),
-                                        shape = CircleShape
-                                    )
-                                    .clickable {
-                                        manualEuros = if (isSelected) {
-                                            manualEuros - number
-                                        } else {
-                                            if (manualEuros.size < 2) manualEuros + number else manualEuros
-                                        }
-                                    },
+                                modifier = Modifier.fillMaxWidth(),
                                 contentAlignment = Alignment.Center
                             ) {
-                                Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                    Text(
-                                        text = number.toString().padStart(2, '0'),
-                                        color = if (isSelected) Color(0xFF111111) else Color.White,
-                                        fontWeight = FontWeight.Bold,
-                                        fontSize = 12.sp
-                                    )
-                                    Text(
-                                        text = if (isHot) "🔥" else if (isCold) "❄️" else "⚪",
-                                        fontSize = 9.5.sp
-                                    )
+                                Box(
+                                    modifier = Modifier
+                                        .size(36.dp)
+                                        .clip(CircleShape)
+                                        .background(
+                                            when {
+                                                isSelected -> Brush.radialGradient(listOf(Color(0xFFFFD700), Color(0xFFFF8F00)))
+                                                isHot -> Brush.radialGradient(listOf(Color(0xFFFF5722), Color(0xFFC62828)))
+                                                isCold -> Brush.radialGradient(listOf(Color(0xFF00E5FF), Color(0xFF0277BD)))
+                                                else -> Brush.radialGradient(listOf(Color(0xFFFFEE58), Color(0xFFFF8F00)))
+                                            }
+                                        )
+                                        .border(
+                                            width = if (isSelected) 2.5.dp else 1.dp,
+                                            color = if (isSelected) Color(0xFFFF3D00) else Color.White.copy(alpha = 0.5f),
+                                            shape = CircleShape
+                                        )
+                                        .clickable {
+                                            manualEuros = if (isSelected) {
+                                                manualEuros - number
+                                            } else {
+                                                if (manualEuros.size < 2) manualEuros + number else manualEuros
+                                            }
+                                        },
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                        Text(
+                                            text = number.toString().padStart(2, '0'),
+                                            color = if (isSelected || (!isHot && !isCold)) Color(0xFF1A237E) else Color.White,
+                                            fontWeight = FontWeight.Bold,
+                                            fontSize = 11.5.sp
+                                        )
+                                        Text(
+                                            text = if (isHot) "🔥" else if (isCold) "❄️" else "⚪",
+                                            fontSize = 8.5.sp
+                                        )
+                                    }
                                 }
                             }
                         }
