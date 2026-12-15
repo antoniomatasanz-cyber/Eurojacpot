@@ -1,2848 +1,2862 @@
 {
-    "updatedAt":  "2026-12-13T20:07:42Z",
-    "count":  203,
-    "draws":  [
-                  {
-                      "date":  "2026-12-11",
-                      "mainNumbers":  [
-                                          1,
-                                          21,
-                                          22,
-                                          27,
-                                          43
-                                      ],
-                      "euroNumbers":  [
-                                          1,
-                                          2
-                                      ]
-                  },
-                  {
-                      "date":  "2026-12-08",
-                      "mainNumbers":  [
-                                          1,
-                                          4,
-                                          17,
-                                          24,
-                                          47
-                                      ],
-                      "euroNumbers":  [
-                                          7,
-                                          8
-                                      ]
-                  },
-                  {
-                      "date":  "2026-12-04",
-                      "mainNumbers":  [
-                                          16,
-                                          22,
-                                          23,
-                                          42,
-                                          49
-                                      ],
-                      "euroNumbers":  [
-                                          1,
-                                          5
-                                      ]
-                  },
-                  {
-                      "date":  "2026-12-01",
-                      "mainNumbers":  [
-                                          18,
-                                          23,
-                                          25,
-                                          37,
-                                          39
-                                      ],
-                      "euroNumbers":  [
-                                          2,
-                                          10
-                                      ]
-                  },
-                  {
-                      "date":  "2026-11-27",
-                      "mainNumbers":  [
-                                          20,
-                                          21,
-                                          23,
-                                          25,
-                                          26
-                                      ],
-                      "euroNumbers":  [
-                                          3,
-                                          9
-                                      ]
-                  },
-                  {
-                      "date":  "2026-11-24",
-                      "mainNumbers":  [
-                                          22,
-                                          32,
-                                          35,
-                                          36,
-                                          40
-                                      ],
-                      "euroNumbers":  [
-                                          3,
-                                          9
-                                      ]
-                  },
-                  {
-                      "date":  "2026-11-20",
-                      "mainNumbers":  [
-                                          15,
-                                          28,
-                                          29,
-                                          34,
-                                          35
-                                      ],
-                      "euroNumbers":  [
-                                          5,
-                                          9
-                                      ]
-                  },
-                  {
-                      "date":  "2026-11-17",
-                      "mainNumbers":  [
-                                          1,
-                                          5,
-                                          7,
-                                          15,
-                                          19
-                                      ],
-                      "euroNumbers":  [
-                                          1,
-                                          11
-                                      ]
-                  },
-                  {
-                      "date":  "2026-11-13",
-                      "mainNumbers":  [
-                                          5,
-                                          12,
-                                          27,
-                                          35,
-                                          44
-                                      ],
-                      "euroNumbers":  [
-                                          4,
-                                          12
-                                      ]
-                  },
-                  {
-                      "date":  "2026-11-10",
-                      "mainNumbers":  [
-                                          7,
-                                          15,
-                                          17,
-                                          40,
-                                          44
-                                      ],
-                      "euroNumbers":  [
-                                          5,
-                                          11
-                                      ]
-                  },
-                  {
-                      "date":  "2026-11-06",
-                      "mainNumbers":  [
-                                          7,
-                                          30,
-                                          32,
-                                          35,
-                                          44
-                                      ],
-                      "euroNumbers":  [
-                                          2,
-                                          6
-                                      ]
-                  },
-                  {
-                      "date":  "2026-11-03",
-                      "mainNumbers":  [
-                                          2,
-                                          5,
-                                          12,
-                                          32,
-                                          43
-                                      ],
-                      "euroNumbers":  [
-                                          1,
-                                          3
-                                      ]
-                  },
-                  {
-                      "date":  "2026-10-30",
-                      "mainNumbers":  [
-                                          21,
-                                          26,
-                                          37,
-                                          39,
-                                          42
-                                      ],
-                      "euroNumbers":  [
-                                          5,
-                                          7
-                                      ]
-                  },
-                  {
-                      "date":  "2026-10-27",
-                      "mainNumbers":  [
-                                          11,
-                                          33,
-                                          38,
-                                          42,
-                                          47
-                                      ],
-                      "euroNumbers":  [
-                                          11,
-                                          12
-                                      ]
-                  },
-                  {
-                      "date":  "2026-10-23",
-                      "mainNumbers":  [
-                                          15,
-                                          20,
-                                          23,
-                                          29,
-                                          30
-                                      ],
-                      "euroNumbers":  [
-                                          5,
-                                          12
-                                      ]
-                  },
-                  {
-                      "date":  "2026-10-20",
-                      "mainNumbers":  [
-                                          5,
-                                          16,
-                                          32,
-                                          34,
-                                          38
-                                      ],
-                      "euroNumbers":  [
-                                          8,
-                                          9
-                                      ]
-                  },
-                  {
-                      "date":  "2026-10-16",
-                      "mainNumbers":  [
-                                          12,
-                                          24,
-                                          25,
-                                          29,
-                                          45
-                                      ],
-                      "euroNumbers":  [
-                                          1,
-                                          9
-                                      ]
-                  },
-                  {
-                      "date":  "2026-10-13",
-                      "mainNumbers":  [
-                                          11,
-                                          17,
-                                          20,
-                                          22,
-                                          35
-                                      ],
-                      "euroNumbers":  [
-                                          4,
-                                          8
-                                      ]
-                  },
-                  {
-                      "date":  "2026-10-09",
-                      "mainNumbers":  [
-                                          18,
-                                          38,
-                                          41,
-                                          43,
-                                          46
-                                      ],
-                      "euroNumbers":  [
-                                          7,
-                                          10
-                                      ]
-                  },
-                  {
-                      "date":  "2026-10-06",
-                      "mainNumbers":  [
-                                          7,
-                                          12,
-                                          19,
-                                          28,
-                                          50
-                                      ],
-                      "euroNumbers":  [
-                                          1,
-                                          6
-                                      ]
-                  },
-                  {
-                      "date":  "2026-10-02",
-                      "mainNumbers":  [
-                                          4,
-                                          6,
-                                          7,
-                                          17,
-                                          45
-                                      ],
-                      "euroNumbers":  [
-                                          7,
-                                          12
-                                      ]
-                  },
-                  {
-                      "date":  "2026-09-29",
-                      "mainNumbers":  [
-                                          21,
-                                          30,
-                                          36,
-                                          43,
-                                          48
-                                      ],
-                      "euroNumbers":  [
-                                          1,
-                                          5
-                                      ]
-                  },
-                  {
-                      "date":  "2026-09-25",
-                      "mainNumbers":  [
-                                          2,
-                                          7,
-                                          10,
-                                          29,
-                                          30
-                                      ],
-                      "euroNumbers":  [
-                                          5,
-                                          10
-                                      ]
-                  },
-                  {
-                      "date":  "2026-09-22",
-                      "mainNumbers":  [
-                                          17,
-                                          23,
-                                          33,
-                                          46,
-                                          47
-                                      ],
-                      "euroNumbers":  [
-                                          4,
-                                          5
-                                      ]
-                  },
-                  {
-                      "date":  "2026-09-18",
-                      "mainNumbers":  [
-                                          4,
-                                          25,
-                                          30,
-                                          32,
-                                          33
-                                      ],
-                      "euroNumbers":  [
-                                          4,
-                                          5
-                                      ]
-                  },
-                  {
-                      "date":  "2026-09-15",
-                      "mainNumbers":  [
-                                          5,
-                                          6,
-                                          10,
-                                          27,
-                                          42
-                                      ],
-                      "euroNumbers":  [
-                                          1,
-                                          8
-                                      ]
-                  },
-                  {
-                      "date":  "2026-09-11",
-                      "mainNumbers":  [
-                                          14,
-                                          21,
-                                          35,
-                                          37,
-                                          49
-                                      ],
-                      "euroNumbers":  [
-                                          1,
-                                          12
-                                      ]
-                  },
-                  {
-                      "date":  "2026-09-08",
-                      "mainNumbers":  [
-                                          14,
-                                          27,
-                                          34,
-                                          36,
-                                          47
-                                      ],
-                      "euroNumbers":  [
-                                          3,
-                                          4
-                                      ]
-                  },
-                  {
-                      "date":  "2026-09-04",
-                      "mainNumbers":  [
-                                          5,
-                                          14,
-                                          31,
-                                          33,
-                                          43
-                                      ],
-                      "euroNumbers":  [
-                                          3,
-                                          4
-                                      ]
-                  },
-                  {
-                      "date":  "2026-09-01",
-                      "mainNumbers":  [
-                                          9,
-                                          14,
-                                          35,
-                                          43,
-                                          50
-                                      ],
-                      "euroNumbers":  [
-                                          3,
-                                          7
-                                      ]
-                  },
-                  {
-                      "date":  "2026-08-28",
-                      "mainNumbers":  [
-                                          23,
-                                          34,
-                                          39,
-                                          45,
-                                          49
-                                      ],
-                      "euroNumbers":  [
-                                          1,
-                                          4
-                                      ]
-                  },
-                  {
-                      "date":  "2026-08-25",
-                      "mainNumbers":  [
-                                          4,
-                                          5,
-                                          7,
-                                          48,
-                                          50
-                                      ],
-                      "euroNumbers":  [
-                                          4,
-                                          5
-                                      ]
-                  },
-                  {
-                      "date":  "2026-08-21",
-                      "mainNumbers":  [
-                                          25,
-                                          35,
-                                          45,
-                                          46,
-                                          50
-                                      ],
-                      "euroNumbers":  [
-                                          4,
-                                          8
-                                      ]
-                  },
-                  {
-                      "date":  "2026-08-18",
-                      "mainNumbers":  [
-                                          15,
-                                          22,
-                                          24,
-                                          34,
-                                          42
-                                      ],
-                      "euroNumbers":  [
-                                          4,
-                                          7
-                                      ]
-                  },
-                  {
-                      "date":  "2026-08-14",
-                      "mainNumbers":  [
-                                          5,
-                                          26,
-                                          28,
-                                          30,
-                                          40
-                                      ],
-                      "euroNumbers":  [
-                                          3,
-                                          6
-                                      ]
-                  },
-                  {
-                      "date":  "2026-08-11",
-                      "mainNumbers":  [
-                                          4,
-                                          11,
-                                          12,
-                                          16,
-                                          30
-                                      ],
-                      "euroNumbers":  [
-                                          8,
-                                          9
-                                      ]
-                  },
-                  {
-                      "date":  "2026-08-07",
-                      "mainNumbers":  [
-                                          1,
-                                          3,
-                                          6,
-                                          13,
-                                          23
-                                      ],
-                      "euroNumbers":  [
-                                          5,
-                                          7
-                                      ]
-                  },
-                  {
-                      "date":  "2026-08-04",
-                      "mainNumbers":  [
-                                          3,
-                                          17,
-                                          30,
-                                          35,
-                                          43
-                                      ],
-                      "euroNumbers":  [
-                                          1,
-                                          12
-                                      ]
-                  },
-                  {
-                      "date":  "2026-07-31",
-                      "mainNumbers":  [
-                                          4,
-                                          10,
-                                          20,
-                                          40,
-                                          41
-                                      ],
-                      "euroNumbers":  [
-                                          4,
-                                          6
-                                      ]
-                  },
-                  {
-                      "date":  "2026-07-28",
-                      "mainNumbers":  [
-                                          11,
-                                          25,
-                                          40,
-                                          41,
-                                          45
-                                      ],
-                      "euroNumbers":  [
-                                          1,
-                                          5
-                                      ]
-                  },
-                  {
-                      "date":  "2026-07-24",
-                      "mainNumbers":  [
-                                          4,
-                                          6,
-                                          8,
-                                          17,
-                                          22
-                                      ],
-                      "euroNumbers":  [
-                                          7,
-                                          10
-                                      ]
-                  },
-                  {
-                      "date":  "2026-07-21",
-                      "mainNumbers":  [
-                                          4,
-                                          8,
-                                          10,
-                                          17,
-                                          37
-                                      ],
-                      "euroNumbers":  [
-                                          5,
-                                          7
-                                      ]
-                  },
-                  {
-                      "date":  "2026-07-17",
-                      "mainNumbers":  [
-                                          6,
-                                          21,
-                                          31,
-                                          47,
-                                          48
-                                      ],
-                      "euroNumbers":  [
-                                          2,
-                                          9
-                                      ]
-                  },
-                  {
-                      "date":  "2026-07-14",
-                      "mainNumbers":  [
-                                          5,
-                                          6,
-                                          17,
-                                          34,
-                                          36
-                                      ],
-                      "euroNumbers":  [
-                                          3,
-                                          11
-                                      ]
-                  },
-                  {
-                      "date":  "2026-07-10",
-                      "mainNumbers":  [
-                                          13,
-                                          25,
-                                          28,
-                                          42,
-                                          45
-                                      ],
-                      "euroNumbers":  [
-                                          5,
-                                          12
-                                      ]
-                  },
-                  {
-                      "date":  "2026-07-07",
-                      "mainNumbers":  [
-                                          6,
-                                          16,
-                                          24,
-                                          41,
-                                          46
-                                      ],
-                      "euroNumbers":  [
-                                          2,
-                                          3
-                                      ]
-                  },
-                  {
-                      "date":  "2026-07-03",
-                      "mainNumbers":  [
-                                          4,
-                                          9,
-                                          20,
-                                          25,
-                                          28
-                                      ],
-                      "euroNumbers":  [
-                                          1,
-                                          3
-                                      ]
-                  },
-                  {
-                      "date":  "2026-06-30",
-                      "mainNumbers":  [
-                                          12,
-                                          19,
-                                          34,
-                                          44,
-                                          50
-                                      ],
-                      "euroNumbers":  [
-                                          3,
-                                          8
-                                      ]
-                  },
-                  {
-                      "date":  "2026-06-26",
-                      "mainNumbers":  [
-                                          17,
-                                          25,
-                                          35,
-                                          39,
-                                          41
-                                      ],
-                      "euroNumbers":  [
-                                          5,
-                                          9
-                                      ]
-                  },
-                  {
-                      "date":  "2026-06-23",
-                      "mainNumbers":  [
-                                          24,
-                                          27,
-                                          43,
-                                          48,
-                                          50
-                                      ],
-                      "euroNumbers":  [
-                                          4,
-                                          12
-                                      ]
-                  },
-                  {
-                      "date":  "2026-06-19",
-                      "mainNumbers":  [
-                                          16,
-                                          27,
-                                          37,
-                                          42,
-                                          45
-                                      ],
-                      "euroNumbers":  [
-                                          5,
-                                          12
-                                      ]
-                  },
-                  {
-                      "date":  "2026-06-16",
-                      "mainNumbers":  [
-                                          9,
-                                          26,
-                                          29,
-                                          37,
-                                          42
-                                      ],
-                      "euroNumbers":  [
-                                          1,
-                                          7
-                                      ]
-                  },
-                  {
-                      "date":  "2026-06-12",
-                      "mainNumbers":  [
-                                          2,
-                                          4,
-                                          14,
-                                          18,
-                                          28
-                                      ],
-                      "euroNumbers":  [
-                                          9,
-                                          11
-                                      ]
-                  },
-                  {
-                      "date":  "2026-06-09",
-                      "mainNumbers":  [
-                                          1,
-                                          14,
-                                          22,
-                                          39,
-                                          48
-                                      ],
-                      "euroNumbers":  [
-                                          8,
-                                          11
-                                      ]
-                  },
-                  {
-                      "date":  "2026-06-05",
-                      "mainNumbers":  [
-                                          21,
-                                          23,
-                                          44,
-                                          47,
-                                          50
-                                      ],
-                      "euroNumbers":  [
-                                          1,
-                                          7
-                                      ]
-                  },
-                  {
-                      "date":  "2026-06-02",
-                      "mainNumbers":  [
-                                          2,
-                                          36,
-                                          38,
-                                          40,
-                                          46
-                                      ],
-                      "euroNumbers":  [
-                                          7,
-                                          8
-                                      ]
-                  },
-                  {
-                      "date":  "2026-05-29",
-                      "mainNumbers":  [
-                                          3,
-                                          20,
-                                          21,
-                                          42,
-                                          49
-                                      ],
-                      "euroNumbers":  [
-                                          5,
-                                          6
-                                      ]
-                  },
-                  {
-                      "date":  "2026-05-26",
-                      "mainNumbers":  [
-                                          5,
-                                          11,
-                                          23,
-                                          33,
-                                          42
-                                      ],
-                      "euroNumbers":  [
-                                          10,
-                                          12
-                                      ]
-                  },
-                  {
-                      "date":  "2026-05-22",
-                      "mainNumbers":  [
-                                          5,
-                                          34,
-                                          35,
-                                          42,
-                                          46
-                                      ],
-                      "euroNumbers":  [
-                                          3,
-                                          5
-                                      ]
-                  },
-                  {
-                      "date":  "2026-05-19",
-                      "mainNumbers":  [
-                                          10,
-                                          36,
-                                          37,
-                                          39,
-                                          47
-                                      ],
-                      "euroNumbers":  [
-                                          5,
-                                          6
-                                      ]
-                  },
-                  {
-                      "date":  "2026-05-15",
-                      "mainNumbers":  [
-                                          1,
-                                          32,
-                                          33,
-                                          36,
-                                          37
-                                      ],
-                      "euroNumbers":  [
-                                          7,
-                                          12
-                                      ]
-                  },
-                  {
-                      "date":  "2026-05-12",
-                      "mainNumbers":  [
-                                          7,
-                                          15,
-                                          19,
-                                          28,
-                                          35
-                                      ],
-                      "euroNumbers":  [
-                                          3,
-                                          11
-                                      ]
-                  },
-                  {
-                      "date":  "2026-05-08",
-                      "mainNumbers":  [
-                                          3,
-                                          17,
-                                          18,
-                                          31,
-                                          41
-                                      ],
-                      "euroNumbers":  [
-                                          6,
-                                          12
-                                      ]
-                  },
-                  {
-                      "date":  "2026-05-05",
-                      "mainNumbers":  [
-                                          1,
-                                          30,
-                                          33,
-                                          34,
-                                          43
-                                      ],
-                      "euroNumbers":  [
-                                          5,
-                                          10
-                                      ]
-                  },
-                  {
-                      "date":  "2026-05-01",
-                      "mainNumbers":  [
-                                          10,
-                                          11,
-                                          13,
-                                          16,
-                                          27
-                                      ],
-                      "euroNumbers":  [
-                                          5,
-                                          7
-                                      ]
-                  },
-                  {
-                      "date":  "2026-04-28",
-                      "mainNumbers":  [
-                                          19,
-                                          20,
-                                          41,
-                                          43,
-                                          46
-                                      ],
-                      "euroNumbers":  [
-                                          5,
-                                          7
-                                      ]
-                  },
-                  {
-                      "date":  "2026-04-24",
-                      "mainNumbers":  [
-                                          6,
-                                          21,
-                                          29,
-                                          39,
-                                          44
-                                      ],
-                      "euroNumbers":  [
-                                          1,
-                                          5
-                                      ]
-                  },
-                  {
-                      "date":  "2026-04-21",
-                      "mainNumbers":  [
-                                          31,
-                                          32,
-                                          36,
-                                          39,
-                                          47
-                                      ],
-                      "euroNumbers":  [
-                                          7,
-                                          8
-                                      ]
-                  },
-                  {
-                      "date":  "2026-04-17",
-                      "mainNumbers":  [
-                                          16,
-                                          31,
-                                          35,
-                                          43,
-                                          44
-                                      ],
-                      "euroNumbers":  [
-                                          2,
-                                          9
-                                      ]
-                  },
-                  {
-                      "date":  "2026-04-14",
-                      "mainNumbers":  [
-                                          13,
-                                          22,
-                                          32,
-                                          46,
-                                          47
-                                      ],
-                      "euroNumbers":  [
-                                          6,
-                                          7
-                                      ]
-                  },
-                  {
-                      "date":  "2026-04-10",
-                      "mainNumbers":  [
-                                          1,
-                                          6,
-                                          11,
-                                          18,
-                                          48
-                                      ],
-                      "euroNumbers":  [
-                                          10,
-                                          12
-                                      ]
-                  },
-                  {
-                      "date":  "2026-04-07",
-                      "mainNumbers":  [
-                                          2,
-                                          4,
-                                          16,
-                                          23,
-                                          27
-                                      ],
-                      "euroNumbers":  [
-                                          5,
-                                          8
-                                      ]
-                  },
-                  {
-                      "date":  "2026-04-03",
-                      "mainNumbers":  [
-                                          9,
-                                          10,
-                                          18,
-                                          22,
-                                          37
-                                      ],
-                      "euroNumbers":  [
-                                          1,
-                                          11
-                                      ]
-                  },
-                  {
-                      "date":  "2026-03-31",
-                      "mainNumbers":  [
-                                          5,
-                                          15,
-                                          18,
-                                          20,
-                                          35
-                                      ],
-                      "euroNumbers":  [
-                                          7,
-                                          8
-                                      ]
-                  },
-                  {
-                      "date":  "2026-03-27",
-                      "mainNumbers":  [
-                                          21,
-                                          23,
-                                          25,
-                                          38,
-                                          40
-                                      ],
-                      "euroNumbers":  [
-                                          7,
-                                          11
-                                      ]
-                  },
-                  {
-                      "date":  "2026-03-24",
-                      "mainNumbers":  [
-                                          9,
-                                          15,
-                                          23,
-                                          43,
-                                          48
-                                      ],
-                      "euroNumbers":  [
-                                          3,
-                                          5
-                                      ]
-                  },
-                  {
-                      "date":  "2026-03-20",
-                      "mainNumbers":  [
-                                          2,
-                                          17,
-                                          21,
-                                          25,
-                                          30
-                                      ],
-                      "euroNumbers":  [
-                                          2,
-                                          6
-                                      ]
-                  },
-                  {
-                      "date":  "2026-03-17",
-                      "mainNumbers":  [
-                                          12,
-                                          13,
-                                          16,
-                                          17,
-                                          37
-                                      ],
-                      "euroNumbers":  [
-                                          4,
-                                          11
-                                      ]
-                  },
-                  {
-                      "date":  "2026-03-13",
-                      "mainNumbers":  [
-                                          7,
-                                          23,
-                                          37,
-                                          44,
-                                          47
-                                      ],
-                      "euroNumbers":  [
-                                          2,
-                                          6
-                                      ]
-                  },
-                  {
-                      "date":  "2026-03-10",
-                      "mainNumbers":  [
-                                          2,
-                                          3,
-                                          17,
-                                          18,
-                                          28
-                                      ],
-                      "euroNumbers":  [
-                                          4,
-                                          10
-                                      ]
-                  },
-                  {
-                      "date":  "2026-03-06",
-                      "mainNumbers":  [
-                                          8,
-                                          17,
-                                          26,
-                                          31,
-                                          47
-                                      ],
-                      "euroNumbers":  [
-                                          1,
-                                          6
-                                      ]
-                  },
-                  {
-                      "date":  "2026-03-03",
-                      "mainNumbers":  [
-                                          1,
-                                          9,
-                                          14,
-                                          35,
-                                          49
-                                      ],
-                      "euroNumbers":  [
-                                          2,
-                                          10
-                                      ]
-                  },
-                  {
-                      "date":  "2026-02-27",
-                      "mainNumbers":  [
-                                          7,
-                                          17,
-                                          19,
-                                          28,
-                                          47
-                                      ],
-                      "euroNumbers":  [
-                                          2,
-                                          7
-                                      ]
-                  },
-                  {
-                      "date":  "2026-02-24",
-                      "mainNumbers":  [
-                                          4,
-                                          5,
-                                          26,
-                                          38,
-                                          48
-                                      ],
-                      "euroNumbers":  [
-                                          2,
-                                          9
-                                      ]
-                  },
-                  {
-                      "date":  "2026-02-20",
-                      "mainNumbers":  [
-                                          11,
-                                          17,
-                                          23,
-                                          36,
-                                          40
-                                      ],
-                      "euroNumbers":  [
-                                          5,
-                                          6
-                                      ]
-                  },
-                  {
-                      "date":  "2026-02-17",
-                      "mainNumbers":  [
-                                          8,
-                                          23,
-                                          39,
-                                          40,
-                                          44
-                                      ],
-                      "euroNumbers":  [
-                                          6,
-                                          7
-                                      ]
-                  },
-                  {
-                      "date":  "2026-02-13",
-                      "mainNumbers":  [
-                                          1,
-                                          21,
-                                          44,
-                                          45,
-                                          46
-                                      ],
-                      "euroNumbers":  [
-                                          2,
-                                          7
-                                      ]
-                  },
-                  {
-                      "date":  "2026-02-10",
-                      "mainNumbers":  [
-                                          12,
-                                          19,
-                                          34,
-                                          39,
-                                          47
-                                      ],
-                      "euroNumbers":  [
-                                          4,
-                                          5
-                                      ]
-                  },
-                  {
-                      "date":  "2026-02-06",
-                      "mainNumbers":  [
-                                          8,
-                                          14,
-                                          38,
-                                          41,
-                                          48
-                                      ],
-                      "euroNumbers":  [
-                                          1,
-                                          11
-                                      ]
-                  },
-                  {
-                      "date":  "2026-02-03",
-                      "mainNumbers":  [
-                                          3,
-                                          20,
-                                          27,
-                                          37,
-                                          44
-                                      ],
-                      "euroNumbers":  [
-                                          1,
-                                          2
-                                      ]
-                  },
-                  {
-                      "date":  "2026-01-30",
-                      "mainNumbers":  [
-                                          8,
-                                          13,
-                                          15,
-                                          17,
-                                          37
-                                      ],
-                      "euroNumbers":  [
-                                          3,
-                                          7
-                                      ]
-                  },
-                  {
-                      "date":  "2026-01-27",
-                      "mainNumbers":  [
-                                          13,
-                                          18,
-                                          19,
-                                          29,
-                                          32
-                                      ],
-                      "euroNumbers":  [
-                                          8,
-                                          9
-                                      ]
-                  },
-                  {
-                      "date":  "2026-01-23",
-                      "mainNumbers":  [
-                                          18,
-                                          36,
-                                          39,
-                                          45,
-                                          50
-                                      ],
-                      "euroNumbers":  [
-                                          6,
-                                          9
-                                      ]
-                  },
-                  {
-                      "date":  "2026-01-20",
-                      "mainNumbers":  [
-                                          16,
-                                          26,
-                                          32,
-                                          37,
-                                          45
-                                      ],
-                      "euroNumbers":  [
-                                          2,
-                                          3
-                                      ]
-                  },
-                  {
-                      "date":  "2026-01-16",
-                      "mainNumbers":  [
-                                          8,
-                                          16,
-                                          37,
-                                          39,
-                                          48
-                                      ],
-                      "euroNumbers":  [
-                                          5,
-                                          11
-                                      ]
-                  },
-                  {
-                      "date":  "2026-01-13",
-                      "mainNumbers":  [
-                                          2,
-                                          16,
-                                          27,
-                                          33,
-                                          47
-                                      ],
-                      "euroNumbers":  [
-                                          6,
-                                          12
-                                      ]
-                  },
-                  {
-                      "date":  "2026-01-09",
-                      "mainNumbers":  [
-                                          1,
-                                          17,
-                                          19,
-                                          25,
-                                          41
-                                      ],
-                      "euroNumbers":  [
-                                          6,
-                                          12
-                                      ]
-                  },
-                  {
-                      "date":  "2026-01-06",
-                      "mainNumbers":  [
-                                          21,
-                                          23,
-                                          30,
-                                          33,
-                                          38
-                                      ],
-                      "euroNumbers":  [
-                                          8,
-                                          12
-                                      ]
-                  },
-                  {
-                      "date":  "2026-01-02",
-                      "mainNumbers":  [
-                                          10,
-                                          15,
-                                          29,
-                                          34,
-                                          38
-                                      ],
-                      "euroNumbers":  [
-                                          2,
-                                          9
-                                      ]
-                  },
-                  {
-                      "date":  "2025-12-30",
-                      "mainNumbers":  [
-                                          10,
-                                          18,
-                                          20,
-                                          23,
-                                          27
-                                      ],
-                      "euroNumbers":  [
-                                          1,
-                                          6
-                                      ]
-                  },
-                  {
-                      "date":  "2025-12-26",
-                      "mainNumbers":  [
-                                          15,
-                                          21,
-                                          26,
-                                          29,
-                                          42
-                                      ],
-                      "euroNumbers":  [
-                                          4,
-                                          12
-                                      ]
-                  },
-                  {
-                      "date":  "2025-12-23",
-                      "mainNumbers":  [
-                                          24,
-                                          29,
-                                          35,
-                                          40,
-                                          41
-                                      ],
-                      "euroNumbers":  [
-                                          6,
-                                          7
-                                      ]
-                  },
-                  {
-                      "date":  "2025-12-19",
-                      "mainNumbers":  [
-                                          8,
-                                          9,
-                                          15,
-                                          35,
-                                          45
-                                      ],
-                      "euroNumbers":  [
-                                          2,
-                                          5
-                                      ]
-                  },
-                  {
-                      "date":  "2025-12-16",
-                      "mainNumbers":  [
-                                          12,
-                                          22,
-                                          28,
-                                          30,
-                                          31
-                                      ],
-                      "euroNumbers":  [
-                                          4,
-                                          11
-                                      ]
-                  },
-                  {
-                      "date":  "2025-12-12",
-                      "mainNumbers":  [
-                                          2,
-                                          25,
-                                          27,
-                                          37,
-                                          50
-                                      ],
-                      "euroNumbers":  [
-                                          2,
-                                          11
-                                      ]
-                  },
-                  {
-                      "date":  "2025-12-09",
-                      "mainNumbers":  [
-                                          2,
-                                          30,
-                                          32,
-                                          33,
-                                          37
-                                      ],
-                      "euroNumbers":  [
-                                          2,
-                                          9
-                                      ]
-                  },
-                  {
-                      "date":  "2025-12-05",
-                      "mainNumbers":  [
-                                          1,
-                                          4,
-                                          18,
-                                          22,
-                                          24
-                                      ],
-                      "euroNumbers":  [
-                                          6,
-                                          10
-                                      ]
-                  },
-                  {
-                      "date":  "2025-12-02",
-                      "mainNumbers":  [
-                                          14,
-                                          30,
-                                          34,
-                                          35,
-                                          40
-                                      ],
-                      "euroNumbers":  [
-                                          4,
-                                          6
-                                      ]
-                  },
-                  {
-                      "date":  "2025-11-28",
-                      "mainNumbers":  [
-                                          12,
-                                          16,
-                                          35,
-                                          46,
-                                          50
-                                      ],
-                      "euroNumbers":  [
-                                          3,
-                                          5
-                                      ]
-                  },
-                  {
-                      "date":  "2025-11-25",
-                      "mainNumbers":  [
-                                          1,
-                                          23,
-                                          30,
-                                          35,
-                                          46
-                                      ],
-                      "euroNumbers":  [
-                                          4,
-                                          8
-                                      ]
-                  },
-                  {
-                      "date":  "2025-11-21",
-                      "mainNumbers":  [
-                                          15,
-                                          24,
-                                          30,
-                                          45,
-                                          50
-                                      ],
-                      "euroNumbers":  [
-                                          5,
-                                          6
-                                      ]
-                  },
-                  {
-                      "date":  "2025-11-18",
-                      "mainNumbers":  [
-                                          19,
-                                          25,
-                                          27,
-                                          41,
-                                          49
-                                      ],
-                      "euroNumbers":  [
-                                          3,
-                                          9
-                                      ]
-                  },
-                  {
-                      "date":  "2025-11-14",
-                      "mainNumbers":  [
-                                          3,
-                                          5,
-                                          20,
-                                          30,
-                                          37
-                                      ],
-                      "euroNumbers":  [
-                                          6,
-                                          12
-                                      ]
-                  },
-                  {
-                      "date":  "2025-11-11",
-                      "mainNumbers":  [
-                                          8,
-                                          24,
-                                          25,
-                                          41,
-                                          50
-                                      ],
-                      "euroNumbers":  [
-                                          8,
-                                          9
-                                      ]
-                  },
-                  {
-                      "date":  "2025-11-07",
-                      "mainNumbers":  [
-                                          13,
-                                          19,
-                                          22,
-                                          35,
-                                          40
-                                      ],
-                      "euroNumbers":  [
-                                          2,
-                                          8
-                                      ]
-                  },
-                  {
-                      "date":  "2025-11-04",
-                      "mainNumbers":  [
-                                          3,
-                                          21,
-                                          22,
-                                          33,
-                                          39
-                                      ],
-                      "euroNumbers":  [
-                                          1,
-                                          9
-                                      ]
-                  },
-                  {
-                      "date":  "2025-10-31",
-                      "mainNumbers":  [
-                                          5,
-                                          11,
-                                          40,
-                                          41,
-                                          47
-                                      ],
-                      "euroNumbers":  [
-                                          1,
-                                          5
-                                      ]
-                  },
-                  {
-                      "date":  "2025-10-28",
-                      "mainNumbers":  [
-                                          3,
-                                          4,
-                                          22,
-                                          45,
-                                          50
-                                      ],
-                      "euroNumbers":  [
-                                          9,
-                                          12
-                                      ]
-                  },
-                  {
-                      "date":  "2025-10-24",
-                      "mainNumbers":  [
-                                          12,
-                                          13,
-                                          27,
-                                          42,
-                                          43
-                                      ],
-                      "euroNumbers":  [
-                                          3,
-                                          4
-                                      ]
-                  },
-                  {
-                      "date":  "2025-10-21",
-                      "mainNumbers":  [
-                                          6,
-                                          21,
-                                          30,
-                                          40,
-                                          46
-                                      ],
-                      "euroNumbers":  [
-                                          3,
-                                          4
-                                      ]
-                  },
-                  {
-                      "date":  "2025-10-17",
-                      "mainNumbers":  [
-                                          18,
-                                          21,
-                                          34,
-                                          35,
-                                          46
-                                      ],
-                      "euroNumbers":  [
-                                          2,
-                                          3
-                                      ]
-                  },
-                  {
-                      "date":  "2025-10-14",
-                      "mainNumbers":  [
-                                          8,
-                                          12,
-                                          13,
-                                          49,
-                                          50
-                                      ],
-                      "euroNumbers":  [
-                                          2,
-                                          4
-                                      ]
-                  },
-                  {
-                      "date":  "2025-10-10",
-                      "mainNumbers":  [
-                                          4,
-                                          5,
-                                          24,
-                                          31,
-                                          41
-                                      ],
-                      "euroNumbers":  [
-                                          3,
-                                          12
-                                      ]
-                  },
-                  {
-                      "date":  "2025-10-07",
-                      "mainNumbers":  [
-                                          10,
-                                          22,
-                                          38,
-                                          42,
-                                          48
-                                      ],
-                      "euroNumbers":  [
-                                          2,
-                                          9
-                                      ]
-                  },
-                  {
-                      "date":  "2025-10-03",
-                      "mainNumbers":  [
-                                          1,
-                                          2,
-                                          7,
-                                          21,
-                                          27
-                                      ],
-                      "euroNumbers":  [
-                                          8,
-                                          12
-                                      ]
-                  },
-                  {
-                      "date":  "2025-09-30",
-                      "mainNumbers":  [
-                                          8,
-                                          11,
-                                          13,
-                                          24,
-                                          27
-                                      ],
-                      "euroNumbers":  [
-                                          3,
-                                          7
-                                      ]
-                  },
-                  {
-                      "date":  "2025-09-26",
-                      "mainNumbers":  [
-                                          12,
-                                          24,
-                                          26,
-                                          35,
-                                          48
-                                      ],
-                      "euroNumbers":  [
-                                          1,
-                                          2
-                                      ]
-                  },
-                  {
-                      "date":  "2025-09-23",
-                      "mainNumbers":  [
-                                          7,
-                                          18,
-                                          31,
-                                          32,
-                                          33
-                                      ],
-                      "euroNumbers":  [
-                                          10,
-                                          11
-                                      ]
-                  },
-                  {
-                      "date":  "2025-09-19",
-                      "mainNumbers":  [
-                                          9,
-                                          37,
-                                          40,
-                                          41,
-                                          46
-                                      ],
-                      "euroNumbers":  [
-                                          1,
-                                          12
-                                      ]
-                  },
-                  {
-                      "date":  "2025-09-16",
-                      "mainNumbers":  [
-                                          8,
-                                          9,
-                                          14,
-                                          37,
-                                          39
-                                      ],
-                      "euroNumbers":  [
-                                          1,
-                                          9
-                                      ]
-                  },
-                  {
-                      "date":  "2025-09-12",
-                      "mainNumbers":  [
-                                          7,
-                                          22,
-                                          24,
-                                          33,
-                                          45
-                                      ],
-                      "euroNumbers":  [
-                                          4,
-                                          12
-                                      ]
-                  },
-                  {
-                      "date":  "2025-09-09",
-                      "mainNumbers":  [
-                                          14,
-                                          18,
-                                          24,
-                                          27,
-                                          50
-                                      ],
-                      "euroNumbers":  [
-                                          8,
-                                          9
-                                      ]
-                  },
-                  {
-                      "date":  "2025-09-05",
-                      "mainNumbers":  [
-                                          6,
-                                          14,
-                                          25,
-                                          29,
-                                          46
-                                      ],
-                      "euroNumbers":  [
-                                          7,
-                                          11
-                                      ]
-                  },
-                  {
-                      "date":  "2025-09-02",
-                      "mainNumbers":  [
-                                          1,
-                                          5,
-                                          12,
-                                          38,
-                                          47
-                                      ],
-                      "euroNumbers":  [
-                                          7,
-                                          8
-                                      ]
-                  },
-                  {
-                      "date":  "2025-08-29",
-                      "mainNumbers":  [
-                                          3,
-                                          5,
-                                          19,
-                                          23,
-                                          48
-                                      ],
-                      "euroNumbers":  [
-                                          1,
-                                          5
-                                      ]
-                  },
-                  {
-                      "date":  "2025-08-26",
-                      "mainNumbers":  [
-                                          8,
-                                          14,
-                                          21,
-                                          26,
-                                          35
-                                      ],
-                      "euroNumbers":  [
-                                          4,
-                                          8
-                                      ]
-                  },
-                  {
-                      "date":  "2025-08-22",
-                      "mainNumbers":  [
-                                          3,
-                                          14,
-                                          16,
-                                          22,
-                                          34
-                                      ],
-                      "euroNumbers":  [
-                                          7,
-                                          10
-                                      ]
-                  },
-                  {
-                      "date":  "2025-08-19",
-                      "mainNumbers":  [
-                                          3,
-                                          4,
-                                          11,
-                                          33,
-                                          47
-                                      ],
-                      "euroNumbers":  [
-                                          6,
-                                          9
-                                      ]
-                  },
-                  {
-                      "date":  "2025-08-15",
-                      "mainNumbers":  [
-                                          5,
-                                          11,
-                                          20,
-                                          33,
-                                          43
-                                      ],
-                      "euroNumbers":  [
-                                          6,
-                                          12
-                                      ]
-                  },
-                  {
-                      "date":  "2025-08-12",
-                      "mainNumbers":  [
-                                          11,
-                                          16,
-                                          29,
-                                          37,
-                                          42
-                                      ],
-                      "euroNumbers":  [
-                                          1,
-                                          11
-                                      ]
-                  },
-                  {
-                      "date":  "2025-08-08",
-                      "mainNumbers":  [
-                                          7,
-                                          16,
-                                          23,
-                                          41,
-                                          42
-                                      ],
-                      "euroNumbers":  [
-                                          1,
-                                          4
-                                      ]
-                  },
-                  {
-                      "date":  "2025-08-05",
-                      "mainNumbers":  [
-                                          1,
-                                          18,
-                                          21,
-                                          22,
-                                          34
-                                      ],
-                      "euroNumbers":  [
-                                          1,
-                                          6
-                                      ]
-                  },
-                  {
-                      "date":  "2025-08-01",
-                      "mainNumbers":  [
-                                          4,
-                                          11,
-                                          12,
-                                          20,
-                                          33
-                                      ],
-                      "euroNumbers":  [
-                                          3,
-                                          5
-                                      ]
-                  },
-                  {
-                      "date":  "2025-07-29",
-                      "mainNumbers":  [
-                                          20,
-                                          21,
-                                          38,
-                                          43,
-                                          49
-                                      ],
-                      "euroNumbers":  [
-                                          6,
-                                          11
-                                      ]
-                  },
-                  {
-                      "date":  "2025-07-25",
-                      "mainNumbers":  [
-                                          7,
-                                          8,
-                                          13,
-                                          29,
-                                          36
-                                      ],
-                      "euroNumbers":  [
-                                          4,
-                                          8
-                                      ]
-                  },
-                  {
-                      "date":  "2025-07-22",
-                      "mainNumbers":  [
-                                          5,
-                                          20,
-                                          42,
-                                          46,
-                                          48
-                                      ],
-                      "euroNumbers":  [
-                                          7,
-                                          8
-                                      ]
-                  },
-                  {
-                      "date":  "2025-07-18",
-                      "mainNumbers":  [
-                                          10,
-                                          12,
-                                          21,
-                                          25,
-                                          39
-                                      ],
-                      "euroNumbers":  [
-                                          2,
-                                          4
-                                      ]
-                  },
-                  {
-                      "date":  "2025-07-15",
-                      "mainNumbers":  [
-                                          13,
-                                          28,
-                                          33,
-                                          37,
-                                          45
-                                      ],
-                      "euroNumbers":  [
-                                          6,
-                                          11
-                                      ]
-                  },
-                  {
-                      "date":  "2025-07-11",
-                      "mainNumbers":  [
-                                          6,
-                                          12,
-                                          13,
-                                          43,
-                                          46
-                                      ],
-                      "euroNumbers":  [
-                                          6,
-                                          11
-                                      ]
-                  },
-                  {
-                      "date":  "2025-07-08",
-                      "mainNumbers":  [
-                                          21,
-                                          27,
-                                          29,
-                                          34,
-                                          43
-                                      ],
-                      "euroNumbers":  [
-                                          6,
-                                          10
-                                      ]
-                  },
-                  {
-                      "date":  "2025-07-04",
-                      "mainNumbers":  [
-                                          14,
-                                          23,
-                                          34,
-                                          41,
-                                          44
-                                      ],
-                      "euroNumbers":  [
-                                          5,
-                                          10
-                                      ]
-                  },
-                  {
-                      "date":  "2025-07-01",
-                      "mainNumbers":  [
-                                          1,
-                                          9,
-                                          10,
-                                          12,
-                                          14
-                                      ],
-                      "euroNumbers":  [
-                                          6,
-                                          8
-                                      ]
-                  },
-                  {
-                      "date":  "2025-06-27",
-                      "mainNumbers":  [
-                                          4,
-                                          14,
-                                          26,
-                                          29,
-                                          50
-                                      ],
-                      "euroNumbers":  [
-                                          3,
-                                          12
-                                      ]
-                  },
-                  {
-                      "date":  "2025-06-24",
-                      "mainNumbers":  [
-                                          20,
-                                          31,
-                                          35,
-                                          40,
-                                          44
-                                      ],
-                      "euroNumbers":  [
-                                          3,
-                                          4
-                                      ]
-                  },
-                  {
-                      "date":  "2025-06-20",
-                      "mainNumbers":  [
-                                          6,
-                                          12,
-                                          18,
-                                          37,
-                                          46
-                                      ],
-                      "euroNumbers":  [
-                                          7,
-                                          9
-                                      ]
-                  },
-                  {
-                      "date":  "2025-06-17",
-                      "mainNumbers":  [
-                                          10,
-                                          13,
-                                          15,
-                                          33,
-                                          35
-                                      ],
-                      "euroNumbers":  [
-                                          7,
-                                          12
-                                      ]
-                  },
-                  {
-                      "date":  "2025-06-13",
-                      "mainNumbers":  [
-                                          1,
-                                          15,
-                                          18,
-                                          27,
-                                          46
-                                      ],
-                      "euroNumbers":  [
-                                          5,
-                                          9
-                                      ]
-                  },
-                  {
-                      "date":  "2025-06-10",
-                      "mainNumbers":  [
-                                          1,
-                                          17,
-                                          20,
-                                          28,
-                                          42
-                                      ],
-                      "euroNumbers":  [
-                                          2,
-                                          12
-                                      ]
-                  },
-                  {
-                      "date":  "2025-06-06",
-                      "mainNumbers":  [
-                                          7,
-                                          8,
-                                          11,
-                                          23,
-                                          39
-                                      ],
-                      "euroNumbers":  [
-                                          5,
-                                          11
-                                      ]
-                  },
-                  {
-                      "date":  "2025-06-03",
-                      "mainNumbers":  [
-                                          6,
-                                          8,
-                                          19,
-                                          26,
-                                          30
-                                      ],
-                      "euroNumbers":  [
-                                          1,
-                                          12
-                                      ]
-                  },
-                  {
-                      "date":  "2025-05-30",
-                      "mainNumbers":  [
-                                          4,
-                                          5,
-                                          26,
-                                          29,
-                                          43
-                                      ],
-                      "euroNumbers":  [
-                                          5,
-                                          9
-                                      ]
-                  },
-                  {
-                      "date":  "2025-05-27",
-                      "mainNumbers":  [
-                                          6,
-                                          9,
-                                          17,
-                                          25,
-                                          41
-                                      ],
-                      "euroNumbers":  [
-                                          4,
-                                          10
-                                      ]
-                  },
-                  {
-                      "date":  "2025-05-23",
-                      "mainNumbers":  [
-                                          11,
-                                          17,
-                                          19,
-                                          33,
-                                          40
-                                      ],
-                      "euroNumbers":  [
-                                          7,
-                                          12
-                                      ]
-                  },
-                  {
-                      "date":  "2025-05-20",
-                      "mainNumbers":  [
-                                          8,
-                                          19,
-                                          20,
-                                          21,
-                                          28
-                                      ],
-                      "euroNumbers":  [
-                                          7,
-                                          10
-                                      ]
-                  },
-                  {
-                      "date":  "2025-05-16",
-                      "mainNumbers":  [
-                                          6,
-                                          8,
-                                          15,
-                                          27,
-                                          39
-                                      ],
-                      "euroNumbers":  [
-                                          6,
-                                          12
-                                      ]
-                  },
-                  {
-                      "date":  "2025-05-13",
-                      "mainNumbers":  [
-                                          14,
-                                          16,
-                                          19,
-                                          33,
-                                          34
-                                      ],
-                      "euroNumbers":  [
-                                          5,
-                                          12
-                                      ]
-                  },
-                  {
-                      "date":  "2025-05-09",
-                      "mainNumbers":  [
-                                          1,
-                                          5,
-                                          27,
-                                          36,
-                                          43
-                                      ],
-                      "euroNumbers":  [
-                                          5,
-                                          9
-                                      ]
-                  },
-                  {
-                      "date":  "2025-05-06",
-                      "mainNumbers":  [
-                                          1,
-                                          21,
-                                          22,
-                                          46,
-                                          49
-                                      ],
-                      "euroNumbers":  [
-                                          9,
-                                          10
-                                      ]
-                  },
-                  {
-                      "date":  "2025-05-02",
-                      "mainNumbers":  [
-                                          3,
-                                          15,
-                                          22,
-                                          33,
-                                          35
-                                      ],
-                      "euroNumbers":  [
-                                          1,
-                                          7
-                                      ]
-                  },
-                  {
-                      "date":  "2025-04-29",
-                      "mainNumbers":  [
-                                          17,
-                                          21,
-                                          27,
-                                          30,
-                                          34
-                                      ],
-                      "euroNumbers":  [
-                                          8,
-                                          11
-                                      ]
-                  },
-                  {
-                      "date":  "2025-04-25",
-                      "mainNumbers":  [
-                                          13,
-                                          14,
-                                          40,
-                                          43,
-                                          45
-                                      ],
-                      "euroNumbers":  [
-                                          5,
-                                          8
-                                      ]
-                  },
-                  {
-                      "date":  "2025-04-22",
-                      "mainNumbers":  [
-                                          10,
-                                          16,
-                                          23,
-                                          29,
-                                          38
-                                      ],
-                      "euroNumbers":  [
-                                          3,
-                                          5
-                                      ]
-                  },
-                  {
-                      "date":  "2025-04-18",
-                      "mainNumbers":  [
-                                          7,
-                                          8,
-                                          12,
-                                          29,
-                                          44
-                                      ],
-                      "euroNumbers":  [
-                                          3,
-                                          12
-                                      ]
-                  },
-                  {
-                      "date":  "2025-04-15",
-                      "mainNumbers":  [
-                                          8,
-                                          11,
-                                          13,
-                                          33,
-                                          35
-                                      ],
-                      "euroNumbers":  [
-                                          1,
-                                          10
-                                      ]
-                  },
-                  {
-                      "date":  "2025-04-11",
-                      "mainNumbers":  [
-                                          2,
-                                          26,
-                                          27,
-                                          28,
-                                          49
-                                      ],
-                      "euroNumbers":  [
-                                          1,
-                                          10
-                                      ]
-                  },
-                  {
-                      "date":  "2025-04-08",
-                      "mainNumbers":  [
-                                          17,
-                                          39,
-                                          40,
-                                          41,
-                                          47
-                                      ],
-                      "euroNumbers":  [
-                                          5,
-                                          8
-                                      ]
-                  },
-                  {
-                      "date":  "2025-04-04",
-                      "mainNumbers":  [
-                                          19,
-                                          23,
-                                          29,
-                                          37,
-                                          38
-                                      ],
-                      "euroNumbers":  [
-                                          2,
-                                          8
-                                      ]
-                  },
-                  {
-                      "date":  "2025-04-01",
-                      "mainNumbers":  [
-                                          12,
-                                          17,
-                                          39,
-                                          41,
-                                          50
-                                      ],
-                      "euroNumbers":  [
-                                          9,
-                                          12
-                                      ]
-                  },
-                  {
-                      "date":  "2025-03-28",
-                      "mainNumbers":  [
-                                          2,
-                                          15,
-                                          19,
-                                          34,
-                                          49
-                                      ],
-                      "euroNumbers":  [
-                                          2,
-                                          6
-                                      ]
-                  },
-                  {
-                      "date":  "2025-03-25",
-                      "mainNumbers":  [
-                                          3,
-                                          11,
-                                          30,
-                                          35,
-                                          50
-                                      ],
-                      "euroNumbers":  [
-                                          4,
-                                          5
-                                      ]
-                  },
-                  {
-                      "date":  "2025-03-21",
-                      "mainNumbers":  [
-                                          8,
-                                          9,
-                                          12,
-                                          14,
-                                          16
-                                      ],
-                      "euroNumbers":  [
-                                          6,
-                                          12
-                                      ]
-                  },
-                  {
-                      "date":  "2025-03-18",
-                      "mainNumbers":  [
-                                          1,
-                                          7,
-                                          14,
-                                          47,
-                                          50
-                                      ],
-                      "euroNumbers":  [
-                                          3,
-                                          7
-                                      ]
-                  },
-                  {
-                      "date":  "2025-03-14",
-                      "mainNumbers":  [
-                                          6,
-                                          13,
-                                          28,
-                                          37,
-                                          45
-                                      ],
-                      "euroNumbers":  [
-                                          5,
-                                          10
-                                      ]
-                  },
-                  {
-                      "date":  "2025-03-11",
-                      "mainNumbers":  [
-                                          15,
-                                          18,
-                                          22,
-                                          23,
-                                          44
-                                      ],
-                      "euroNumbers":  [
-                                          1,
-                                          11
-                                      ]
-                  },
-                  {
-                      "date":  "2025-03-07",
-                      "mainNumbers":  [
-                                          7,
-                                          11,
-                                          12,
-                                          32,
-                                          42
-                                      ],
-                      "euroNumbers":  [
-                                          1,
-                                          4
-                                      ]
-                  },
-                  {
-                      "date":  "2025-03-04",
-                      "mainNumbers":  [
-                                          4,
-                                          12,
-                                          35,
-                                          37,
-                                          48
-                                      ],
-                      "euroNumbers":  [
-                                          4,
-                                          10
-                                      ]
-                  },
-                  {
-                      "date":  "2025-02-28",
-                      "mainNumbers":  [
-                                          3,
-                                          4,
-                                          13,
-                                          20,
-                                          21
-                                      ],
-                      "euroNumbers":  [
-                                          8,
-                                          12
-                                      ]
-                  },
-                  {
-                      "date":  "2025-02-25",
-                      "mainNumbers":  [
-                                          28,
-                                          31,
-                                          38,
-                                          42,
-                                          48
-                                      ],
-                      "euroNumbers":  [
-                                          3,
-                                          10
-                                      ]
-                  },
-                  {
-                      "date":  "2025-02-21",
-                      "mainNumbers":  [
-                                          18,
-                                          26,
-                                          29,
-                                          35,
-                                          36
-                                      ],
-                      "euroNumbers":  [
-                                          11,
-                                          12
-                                      ]
-                  },
-                  {
-                      "date":  "2025-02-18",
-                      "mainNumbers":  [
-                                          1,
-                                          9,
-                                          14,
-                                          19,
-                                          44
-                                      ],
-                      "euroNumbers":  [
-                                          2,
-                                          3
-                                      ]
-                  },
-                  {
-                      "date":  "2025-02-14",
-                      "mainNumbers":  [
-                                          12,
-                                          14,
-                                          18,
-                                          45,
-                                          50
-                                      ],
-                      "euroNumbers":  [
-                                          2,
-                                          10
-                                      ]
-                  },
-                  {
-                      "date":  "2025-02-11",
-                      "mainNumbers":  [
-                                          3,
-                                          12,
-                                          22,
-                                          28,
-                                          47
-                                      ],
-                      "euroNumbers":  [
-                                          1,
-                                          12
-                                      ]
-                  },
-                  {
-                      "date":  "2025-02-07",
-                      "mainNumbers":  [
-                                          15,
-                                          17,
-                                          27,
-                                          33,
-                                          45
-                                      ],
-                      "euroNumbers":  [
-                                          5,
-                                          9
-                                      ]
-                  },
-                  {
-                      "date":  "2025-02-04",
-                      "mainNumbers":  [
-                                          10,
-                                          18,
-                                          21,
-                                          41,
-                                          42
-                                      ],
-                      "euroNumbers":  [
-                                          3,
-                                          9
-                                      ]
-                  },
-                  {
-                      "date":  "2025-01-31",
-                      "mainNumbers":  [
-                                          1,
-                                          23,
-                                          32,
-                                          42,
-                                          47
-                                      ],
-                      "euroNumbers":  [
-                                          4,
-                                          11
-                                      ]
-                  },
-                  {
-                      "date":  "2025-01-28",
-                      "mainNumbers":  [
-                                          2,
-                                          7,
-                                          28,
-                                          43,
-                                          46
-                                      ],
-                      "euroNumbers":  [
-                                          5,
-                                          12
-                                      ]
-                  },
-                  {
-                      "date":  "2025-01-24",
-                      "mainNumbers":  [
-                                          2,
-                                          9,
-                                          16,
-                                          46,
-                                          47
-                                      ],
-                      "euroNumbers":  [
-                                          3,
-                                          9
-                                      ]
-                  },
-                  {
-                      "date":  "2025-01-21",
-                      "mainNumbers":  [
-                                          3,
-                                          17,
-                                          22,
-                                          28,
-                                          40
-                                      ],
-                      "euroNumbers":  [
-                                          4,
-                                          9
-                                      ]
-                  },
-                  {
-                      "date":  "2025-01-17",
-                      "mainNumbers":  [
-                                          7,
-                                          9,
-                                          14,
-                                          18,
-                                          31
-                                      ],
-                      "euroNumbers":  [
-                                          7,
-                                          8
-                                      ]
-                  },
-                  {
-                      "date":  "2025-01-14",
-                      "mainNumbers":  [
-                                          10,
-                                          11,
-                                          17,
-                                          20,
-                                          30
-                                      ],
-                      "euroNumbers":  [
-                                          2,
-                                          6
-                                      ]
-                  },
-                  {
-                      "date":  "2025-01-10",
-                      "mainNumbers":  [
-                                          17,
-                                          34,
-                                          38,
-                                          42,
-                                          48
-                                      ],
-                      "euroNumbers":  [
-                                          2,
-                                          11
-                                      ]
-                  },
-                  {
-                      "date":  "2025-01-07",
-                      "mainNumbers":  [
-                                          1,
-                                          16,
-                                          20,
-                                          23,
-                                          44
-                                      ],
-                      "euroNumbers":  [
-                                          5,
-                                          9
-                                      ]
-                  },
-                  {
-                      "date":  "2025-01-03",
-                      "mainNumbers":  [
-                                          1,
-                                          20,
-                                          21,
-                                          27,
-                                          29
-                                      ],
-                      "euroNumbers":  [
-                                          8,
-                                          10
-                                      ]
-                  }
-              ]
+  "updatedAt": "2026-12-15T22:44:51Z",
+  "count": 204,
+  "draws": [
+    {
+      "date": "2026-12-15",
+      "mainNumbers": [
+        2,
+        15,
+        17,
+        27,
+        33
+      ],
+      "euroNumbers": [
+        2,
+        9
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "mainNumbers": [
+        1,
+        21,
+        22,
+        27,
+        43
+      ],
+      "euroNumbers": [
+        1,
+        2
+      ]
+    },
+    {
+      "date": "2026-12-08",
+      "mainNumbers": [
+        1,
+        4,
+        17,
+        24,
+        47
+      ],
+      "euroNumbers": [
+        7,
+        8
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "mainNumbers": [
+        16,
+        22,
+        23,
+        42,
+        49
+      ],
+      "euroNumbers": [
+        1,
+        5
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "mainNumbers": [
+        18,
+        23,
+        25,
+        37,
+        39
+      ],
+      "euroNumbers": [
+        2,
+        10
+      ]
+    },
+    {
+      "date": "2026-11-27",
+      "mainNumbers": [
+        20,
+        21,
+        23,
+        25,
+        26
+      ],
+      "euroNumbers": [
+        3,
+        9
+      ]
+    },
+    {
+      "date": "2026-11-24",
+      "mainNumbers": [
+        22,
+        32,
+        35,
+        36,
+        40
+      ],
+      "euroNumbers": [
+        3,
+        9
+      ]
+    },
+    {
+      "date": "2026-11-20",
+      "mainNumbers": [
+        15,
+        28,
+        29,
+        34,
+        35
+      ],
+      "euroNumbers": [
+        5,
+        9
+      ]
+    },
+    {
+      "date": "2026-11-17",
+      "mainNumbers": [
+        1,
+        5,
+        7,
+        15,
+        19
+      ],
+      "euroNumbers": [
+        1,
+        11
+      ]
+    },
+    {
+      "date": "2026-11-13",
+      "mainNumbers": [
+        5,
+        12,
+        27,
+        35,
+        44
+      ],
+      "euroNumbers": [
+        4,
+        12
+      ]
+    },
+    {
+      "date": "2026-11-10",
+      "mainNumbers": [
+        7,
+        15,
+        17,
+        40,
+        44
+      ],
+      "euroNumbers": [
+        5,
+        11
+      ]
+    },
+    {
+      "date": "2026-11-06",
+      "mainNumbers": [
+        7,
+        30,
+        32,
+        35,
+        44
+      ],
+      "euroNumbers": [
+        2,
+        6
+      ]
+    },
+    {
+      "date": "2026-11-03",
+      "mainNumbers": [
+        2,
+        5,
+        12,
+        32,
+        43
+      ],
+      "euroNumbers": [
+        1,
+        3
+      ]
+    },
+    {
+      "date": "2026-10-30",
+      "mainNumbers": [
+        21,
+        26,
+        37,
+        39,
+        42
+      ],
+      "euroNumbers": [
+        5,
+        7
+      ]
+    },
+    {
+      "date": "2026-10-27",
+      "mainNumbers": [
+        11,
+        33,
+        38,
+        42,
+        47
+      ],
+      "euroNumbers": [
+        11,
+        12
+      ]
+    },
+    {
+      "date": "2026-10-23",
+      "mainNumbers": [
+        15,
+        20,
+        23,
+        29,
+        30
+      ],
+      "euroNumbers": [
+        5,
+        12
+      ]
+    },
+    {
+      "date": "2026-10-20",
+      "mainNumbers": [
+        5,
+        16,
+        32,
+        34,
+        38
+      ],
+      "euroNumbers": [
+        8,
+        9
+      ]
+    },
+    {
+      "date": "2026-10-16",
+      "mainNumbers": [
+        12,
+        24,
+        25,
+        29,
+        45
+      ],
+      "euroNumbers": [
+        1,
+        9
+      ]
+    },
+    {
+      "date": "2026-10-13",
+      "mainNumbers": [
+        11,
+        17,
+        20,
+        22,
+        35
+      ],
+      "euroNumbers": [
+        4,
+        8
+      ]
+    },
+    {
+      "date": "2026-10-09",
+      "mainNumbers": [
+        18,
+        38,
+        41,
+        43,
+        46
+      ],
+      "euroNumbers": [
+        7,
+        10
+      ]
+    },
+    {
+      "date": "2026-10-06",
+      "mainNumbers": [
+        7,
+        12,
+        19,
+        28,
+        50
+      ],
+      "euroNumbers": [
+        1,
+        6
+      ]
+    },
+    {
+      "date": "2026-10-02",
+      "mainNumbers": [
+        4,
+        6,
+        7,
+        17,
+        45
+      ],
+      "euroNumbers": [
+        7,
+        12
+      ]
+    },
+    {
+      "date": "2026-09-29",
+      "mainNumbers": [
+        21,
+        30,
+        36,
+        43,
+        48
+      ],
+      "euroNumbers": [
+        1,
+        5
+      ]
+    },
+    {
+      "date": "2026-09-25",
+      "mainNumbers": [
+        2,
+        7,
+        10,
+        29,
+        30
+      ],
+      "euroNumbers": [
+        5,
+        10
+      ]
+    },
+    {
+      "date": "2026-09-22",
+      "mainNumbers": [
+        17,
+        23,
+        33,
+        46,
+        47
+      ],
+      "euroNumbers": [
+        4,
+        5
+      ]
+    },
+    {
+      "date": "2026-09-18",
+      "mainNumbers": [
+        4,
+        25,
+        30,
+        32,
+        33
+      ],
+      "euroNumbers": [
+        4,
+        5
+      ]
+    },
+    {
+      "date": "2026-09-15",
+      "mainNumbers": [
+        5,
+        6,
+        10,
+        27,
+        42
+      ],
+      "euroNumbers": [
+        1,
+        8
+      ]
+    },
+    {
+      "date": "2026-09-11",
+      "mainNumbers": [
+        14,
+        21,
+        35,
+        37,
+        49
+      ],
+      "euroNumbers": [
+        1,
+        12
+      ]
+    },
+    {
+      "date": "2026-09-08",
+      "mainNumbers": [
+        14,
+        27,
+        34,
+        36,
+        47
+      ],
+      "euroNumbers": [
+        3,
+        4
+      ]
+    },
+    {
+      "date": "2026-09-04",
+      "mainNumbers": [
+        5,
+        14,
+        31,
+        33,
+        43
+      ],
+      "euroNumbers": [
+        3,
+        4
+      ]
+    },
+    {
+      "date": "2026-09-01",
+      "mainNumbers": [
+        9,
+        14,
+        35,
+        43,
+        50
+      ],
+      "euroNumbers": [
+        3,
+        7
+      ]
+    },
+    {
+      "date": "2026-08-28",
+      "mainNumbers": [
+        23,
+        34,
+        39,
+        45,
+        49
+      ],
+      "euroNumbers": [
+        1,
+        4
+      ]
+    },
+    {
+      "date": "2026-08-25",
+      "mainNumbers": [
+        4,
+        5,
+        7,
+        48,
+        50
+      ],
+      "euroNumbers": [
+        4,
+        5
+      ]
+    },
+    {
+      "date": "2026-08-21",
+      "mainNumbers": [
+        25,
+        35,
+        45,
+        46,
+        50
+      ],
+      "euroNumbers": [
+        4,
+        8
+      ]
+    },
+    {
+      "date": "2026-08-18",
+      "mainNumbers": [
+        15,
+        22,
+        24,
+        34,
+        42
+      ],
+      "euroNumbers": [
+        4,
+        7
+      ]
+    },
+    {
+      "date": "2026-08-14",
+      "mainNumbers": [
+        5,
+        26,
+        28,
+        30,
+        40
+      ],
+      "euroNumbers": [
+        3,
+        6
+      ]
+    },
+    {
+      "date": "2026-08-11",
+      "mainNumbers": [
+        4,
+        11,
+        12,
+        16,
+        30
+      ],
+      "euroNumbers": [
+        8,
+        9
+      ]
+    },
+    {
+      "date": "2026-08-07",
+      "mainNumbers": [
+        1,
+        3,
+        6,
+        13,
+        23
+      ],
+      "euroNumbers": [
+        5,
+        7
+      ]
+    },
+    {
+      "date": "2026-08-04",
+      "mainNumbers": [
+        3,
+        17,
+        30,
+        35,
+        43
+      ],
+      "euroNumbers": [
+        1,
+        12
+      ]
+    },
+    {
+      "date": "2026-07-31",
+      "mainNumbers": [
+        4,
+        10,
+        20,
+        40,
+        41
+      ],
+      "euroNumbers": [
+        4,
+        6
+      ]
+    },
+    {
+      "date": "2026-07-28",
+      "mainNumbers": [
+        11,
+        25,
+        40,
+        41,
+        45
+      ],
+      "euroNumbers": [
+        1,
+        5
+      ]
+    },
+    {
+      "date": "2026-07-24",
+      "mainNumbers": [
+        4,
+        6,
+        8,
+        17,
+        22
+      ],
+      "euroNumbers": [
+        7,
+        10
+      ]
+    },
+    {
+      "date": "2026-07-21",
+      "mainNumbers": [
+        4,
+        8,
+        10,
+        17,
+        37
+      ],
+      "euroNumbers": [
+        5,
+        7
+      ]
+    },
+    {
+      "date": "2026-07-17",
+      "mainNumbers": [
+        6,
+        21,
+        31,
+        47,
+        48
+      ],
+      "euroNumbers": [
+        2,
+        9
+      ]
+    },
+    {
+      "date": "2026-07-14",
+      "mainNumbers": [
+        5,
+        6,
+        17,
+        34,
+        36
+      ],
+      "euroNumbers": [
+        3,
+        11
+      ]
+    },
+    {
+      "date": "2026-07-10",
+      "mainNumbers": [
+        13,
+        25,
+        28,
+        42,
+        45
+      ],
+      "euroNumbers": [
+        5,
+        12
+      ]
+    },
+    {
+      "date": "2026-07-07",
+      "mainNumbers": [
+        6,
+        16,
+        24,
+        41,
+        46
+      ],
+      "euroNumbers": [
+        2,
+        3
+      ]
+    },
+    {
+      "date": "2026-07-03",
+      "mainNumbers": [
+        4,
+        9,
+        20,
+        25,
+        28
+      ],
+      "euroNumbers": [
+        1,
+        3
+      ]
+    },
+    {
+      "date": "2026-06-30",
+      "mainNumbers": [
+        12,
+        19,
+        34,
+        44,
+        50
+      ],
+      "euroNumbers": [
+        3,
+        8
+      ]
+    },
+    {
+      "date": "2026-06-26",
+      "mainNumbers": [
+        17,
+        25,
+        35,
+        39,
+        41
+      ],
+      "euroNumbers": [
+        5,
+        9
+      ]
+    },
+    {
+      "date": "2026-06-23",
+      "mainNumbers": [
+        24,
+        27,
+        43,
+        48,
+        50
+      ],
+      "euroNumbers": [
+        4,
+        12
+      ]
+    },
+    {
+      "date": "2026-06-19",
+      "mainNumbers": [
+        16,
+        27,
+        37,
+        42,
+        45
+      ],
+      "euroNumbers": [
+        5,
+        12
+      ]
+    },
+    {
+      "date": "2026-06-16",
+      "mainNumbers": [
+        9,
+        26,
+        29,
+        37,
+        42
+      ],
+      "euroNumbers": [
+        1,
+        7
+      ]
+    },
+    {
+      "date": "2026-06-12",
+      "mainNumbers": [
+        2,
+        4,
+        14,
+        18,
+        28
+      ],
+      "euroNumbers": [
+        9,
+        11
+      ]
+    },
+    {
+      "date": "2026-06-09",
+      "mainNumbers": [
+        1,
+        14,
+        22,
+        39,
+        48
+      ],
+      "euroNumbers": [
+        8,
+        11
+      ]
+    },
+    {
+      "date": "2026-06-05",
+      "mainNumbers": [
+        21,
+        23,
+        44,
+        47,
+        50
+      ],
+      "euroNumbers": [
+        1,
+        7
+      ]
+    },
+    {
+      "date": "2026-06-02",
+      "mainNumbers": [
+        2,
+        36,
+        38,
+        40,
+        46
+      ],
+      "euroNumbers": [
+        7,
+        8
+      ]
+    },
+    {
+      "date": "2026-05-29",
+      "mainNumbers": [
+        3,
+        20,
+        21,
+        42,
+        49
+      ],
+      "euroNumbers": [
+        5,
+        6
+      ]
+    },
+    {
+      "date": "2026-05-26",
+      "mainNumbers": [
+        5,
+        11,
+        23,
+        33,
+        42
+      ],
+      "euroNumbers": [
+        10,
+        12
+      ]
+    },
+    {
+      "date": "2026-05-22",
+      "mainNumbers": [
+        5,
+        34,
+        35,
+        42,
+        46
+      ],
+      "euroNumbers": [
+        3,
+        5
+      ]
+    },
+    {
+      "date": "2026-05-19",
+      "mainNumbers": [
+        10,
+        36,
+        37,
+        39,
+        47
+      ],
+      "euroNumbers": [
+        5,
+        6
+      ]
+    },
+    {
+      "date": "2026-05-15",
+      "mainNumbers": [
+        1,
+        32,
+        33,
+        36,
+        37
+      ],
+      "euroNumbers": [
+        7,
+        12
+      ]
+    },
+    {
+      "date": "2026-05-12",
+      "mainNumbers": [
+        7,
+        15,
+        19,
+        28,
+        35
+      ],
+      "euroNumbers": [
+        3,
+        11
+      ]
+    },
+    {
+      "date": "2026-05-08",
+      "mainNumbers": [
+        3,
+        17,
+        18,
+        31,
+        41
+      ],
+      "euroNumbers": [
+        6,
+        12
+      ]
+    },
+    {
+      "date": "2026-05-05",
+      "mainNumbers": [
+        1,
+        30,
+        33,
+        34,
+        43
+      ],
+      "euroNumbers": [
+        5,
+        10
+      ]
+    },
+    {
+      "date": "2026-05-01",
+      "mainNumbers": [
+        10,
+        11,
+        13,
+        16,
+        27
+      ],
+      "euroNumbers": [
+        5,
+        7
+      ]
+    },
+    {
+      "date": "2026-04-28",
+      "mainNumbers": [
+        19,
+        20,
+        41,
+        43,
+        46
+      ],
+      "euroNumbers": [
+        5,
+        7
+      ]
+    },
+    {
+      "date": "2026-04-24",
+      "mainNumbers": [
+        6,
+        21,
+        29,
+        39,
+        44
+      ],
+      "euroNumbers": [
+        1,
+        5
+      ]
+    },
+    {
+      "date": "2026-04-21",
+      "mainNumbers": [
+        31,
+        32,
+        36,
+        39,
+        47
+      ],
+      "euroNumbers": [
+        7,
+        8
+      ]
+    },
+    {
+      "date": "2026-04-17",
+      "mainNumbers": [
+        16,
+        31,
+        35,
+        43,
+        44
+      ],
+      "euroNumbers": [
+        2,
+        9
+      ]
+    },
+    {
+      "date": "2026-04-14",
+      "mainNumbers": [
+        13,
+        22,
+        32,
+        46,
+        47
+      ],
+      "euroNumbers": [
+        6,
+        7
+      ]
+    },
+    {
+      "date": "2026-04-10",
+      "mainNumbers": [
+        1,
+        6,
+        11,
+        18,
+        48
+      ],
+      "euroNumbers": [
+        10,
+        12
+      ]
+    },
+    {
+      "date": "2026-04-07",
+      "mainNumbers": [
+        2,
+        4,
+        16,
+        23,
+        27
+      ],
+      "euroNumbers": [
+        5,
+        8
+      ]
+    },
+    {
+      "date": "2026-04-03",
+      "mainNumbers": [
+        9,
+        10,
+        18,
+        22,
+        37
+      ],
+      "euroNumbers": [
+        1,
+        11
+      ]
+    },
+    {
+      "date": "2026-03-31",
+      "mainNumbers": [
+        5,
+        15,
+        18,
+        20,
+        35
+      ],
+      "euroNumbers": [
+        7,
+        8
+      ]
+    },
+    {
+      "date": "2026-03-27",
+      "mainNumbers": [
+        21,
+        23,
+        25,
+        38,
+        40
+      ],
+      "euroNumbers": [
+        7,
+        11
+      ]
+    },
+    {
+      "date": "2026-03-24",
+      "mainNumbers": [
+        9,
+        15,
+        23,
+        43,
+        48
+      ],
+      "euroNumbers": [
+        3,
+        5
+      ]
+    },
+    {
+      "date": "2026-03-20",
+      "mainNumbers": [
+        2,
+        17,
+        21,
+        25,
+        30
+      ],
+      "euroNumbers": [
+        2,
+        6
+      ]
+    },
+    {
+      "date": "2026-03-17",
+      "mainNumbers": [
+        12,
+        13,
+        16,
+        17,
+        37
+      ],
+      "euroNumbers": [
+        4,
+        11
+      ]
+    },
+    {
+      "date": "2026-03-13",
+      "mainNumbers": [
+        7,
+        23,
+        37,
+        44,
+        47
+      ],
+      "euroNumbers": [
+        2,
+        6
+      ]
+    },
+    {
+      "date": "2026-03-10",
+      "mainNumbers": [
+        2,
+        3,
+        17,
+        18,
+        28
+      ],
+      "euroNumbers": [
+        4,
+        10
+      ]
+    },
+    {
+      "date": "2026-03-06",
+      "mainNumbers": [
+        8,
+        17,
+        26,
+        31,
+        47
+      ],
+      "euroNumbers": [
+        1,
+        6
+      ]
+    },
+    {
+      "date": "2026-03-03",
+      "mainNumbers": [
+        1,
+        9,
+        14,
+        35,
+        49
+      ],
+      "euroNumbers": [
+        2,
+        10
+      ]
+    },
+    {
+      "date": "2026-02-27",
+      "mainNumbers": [
+        7,
+        17,
+        19,
+        28,
+        47
+      ],
+      "euroNumbers": [
+        2,
+        7
+      ]
+    },
+    {
+      "date": "2026-02-24",
+      "mainNumbers": [
+        4,
+        5,
+        26,
+        38,
+        48
+      ],
+      "euroNumbers": [
+        2,
+        9
+      ]
+    },
+    {
+      "date": "2026-02-20",
+      "mainNumbers": [
+        11,
+        17,
+        23,
+        36,
+        40
+      ],
+      "euroNumbers": [
+        5,
+        6
+      ]
+    },
+    {
+      "date": "2026-02-17",
+      "mainNumbers": [
+        8,
+        23,
+        39,
+        40,
+        44
+      ],
+      "euroNumbers": [
+        6,
+        7
+      ]
+    },
+    {
+      "date": "2026-02-13",
+      "mainNumbers": [
+        1,
+        21,
+        44,
+        45,
+        46
+      ],
+      "euroNumbers": [
+        2,
+        7
+      ]
+    },
+    {
+      "date": "2026-02-10",
+      "mainNumbers": [
+        12,
+        19,
+        34,
+        39,
+        47
+      ],
+      "euroNumbers": [
+        4,
+        5
+      ]
+    },
+    {
+      "date": "2026-02-06",
+      "mainNumbers": [
+        8,
+        14,
+        38,
+        41,
+        48
+      ],
+      "euroNumbers": [
+        1,
+        11
+      ]
+    },
+    {
+      "date": "2026-02-03",
+      "mainNumbers": [
+        3,
+        20,
+        27,
+        37,
+        44
+      ],
+      "euroNumbers": [
+        1,
+        2
+      ]
+    },
+    {
+      "date": "2026-01-30",
+      "mainNumbers": [
+        8,
+        13,
+        15,
+        17,
+        37
+      ],
+      "euroNumbers": [
+        3,
+        7
+      ]
+    },
+    {
+      "date": "2026-01-27",
+      "mainNumbers": [
+        13,
+        18,
+        19,
+        29,
+        32
+      ],
+      "euroNumbers": [
+        8,
+        9
+      ]
+    },
+    {
+      "date": "2026-01-23",
+      "mainNumbers": [
+        18,
+        36,
+        39,
+        45,
+        50
+      ],
+      "euroNumbers": [
+        6,
+        9
+      ]
+    },
+    {
+      "date": "2026-01-20",
+      "mainNumbers": [
+        16,
+        26,
+        32,
+        37,
+        45
+      ],
+      "euroNumbers": [
+        2,
+        3
+      ]
+    },
+    {
+      "date": "2026-01-16",
+      "mainNumbers": [
+        8,
+        16,
+        37,
+        39,
+        48
+      ],
+      "euroNumbers": [
+        5,
+        11
+      ]
+    },
+    {
+      "date": "2026-01-13",
+      "mainNumbers": [
+        2,
+        16,
+        27,
+        33,
+        47
+      ],
+      "euroNumbers": [
+        6,
+        12
+      ]
+    },
+    {
+      "date": "2026-01-09",
+      "mainNumbers": [
+        1,
+        17,
+        19,
+        25,
+        41
+      ],
+      "euroNumbers": [
+        6,
+        12
+      ]
+    },
+    {
+      "date": "2026-01-06",
+      "mainNumbers": [
+        21,
+        23,
+        30,
+        33,
+        38
+      ],
+      "euroNumbers": [
+        8,
+        12
+      ]
+    },
+    {
+      "date": "2026-01-02",
+      "mainNumbers": [
+        10,
+        15,
+        29,
+        34,
+        38
+      ],
+      "euroNumbers": [
+        2,
+        9
+      ]
+    },
+    {
+      "date": "2025-12-30",
+      "mainNumbers": [
+        10,
+        18,
+        20,
+        23,
+        27
+      ],
+      "euroNumbers": [
+        1,
+        6
+      ]
+    },
+    {
+      "date": "2025-12-26",
+      "mainNumbers": [
+        15,
+        21,
+        26,
+        29,
+        42
+      ],
+      "euroNumbers": [
+        4,
+        12
+      ]
+    },
+    {
+      "date": "2025-12-23",
+      "mainNumbers": [
+        24,
+        29,
+        35,
+        40,
+        41
+      ],
+      "euroNumbers": [
+        6,
+        7
+      ]
+    },
+    {
+      "date": "2025-12-19",
+      "mainNumbers": [
+        8,
+        9,
+        15,
+        35,
+        45
+      ],
+      "euroNumbers": [
+        2,
+        5
+      ]
+    },
+    {
+      "date": "2025-12-16",
+      "mainNumbers": [
+        12,
+        22,
+        28,
+        30,
+        31
+      ],
+      "euroNumbers": [
+        4,
+        11
+      ]
+    },
+    {
+      "date": "2025-12-12",
+      "mainNumbers": [
+        2,
+        25,
+        27,
+        37,
+        50
+      ],
+      "euroNumbers": [
+        2,
+        11
+      ]
+    },
+    {
+      "date": "2025-12-09",
+      "mainNumbers": [
+        2,
+        30,
+        32,
+        33,
+        37
+      ],
+      "euroNumbers": [
+        2,
+        9
+      ]
+    },
+    {
+      "date": "2025-12-05",
+      "mainNumbers": [
+        1,
+        4,
+        18,
+        22,
+        24
+      ],
+      "euroNumbers": [
+        6,
+        10
+      ]
+    },
+    {
+      "date": "2025-12-02",
+      "mainNumbers": [
+        14,
+        30,
+        34,
+        35,
+        40
+      ],
+      "euroNumbers": [
+        4,
+        6
+      ]
+    },
+    {
+      "date": "2025-11-28",
+      "mainNumbers": [
+        12,
+        16,
+        35,
+        46,
+        50
+      ],
+      "euroNumbers": [
+        3,
+        5
+      ]
+    },
+    {
+      "date": "2025-11-25",
+      "mainNumbers": [
+        1,
+        23,
+        30,
+        35,
+        46
+      ],
+      "euroNumbers": [
+        4,
+        8
+      ]
+    },
+    {
+      "date": "2025-11-21",
+      "mainNumbers": [
+        15,
+        24,
+        30,
+        45,
+        50
+      ],
+      "euroNumbers": [
+        5,
+        6
+      ]
+    },
+    {
+      "date": "2025-11-18",
+      "mainNumbers": [
+        19,
+        25,
+        27,
+        41,
+        49
+      ],
+      "euroNumbers": [
+        3,
+        9
+      ]
+    },
+    {
+      "date": "2025-11-14",
+      "mainNumbers": [
+        3,
+        5,
+        20,
+        30,
+        37
+      ],
+      "euroNumbers": [
+        6,
+        12
+      ]
+    },
+    {
+      "date": "2025-11-11",
+      "mainNumbers": [
+        8,
+        24,
+        25,
+        41,
+        50
+      ],
+      "euroNumbers": [
+        8,
+        9
+      ]
+    },
+    {
+      "date": "2025-11-07",
+      "mainNumbers": [
+        13,
+        19,
+        22,
+        35,
+        40
+      ],
+      "euroNumbers": [
+        2,
+        8
+      ]
+    },
+    {
+      "date": "2025-11-04",
+      "mainNumbers": [
+        3,
+        21,
+        22,
+        33,
+        39
+      ],
+      "euroNumbers": [
+        1,
+        9
+      ]
+    },
+    {
+      "date": "2025-10-31",
+      "mainNumbers": [
+        5,
+        11,
+        40,
+        41,
+        47
+      ],
+      "euroNumbers": [
+        1,
+        5
+      ]
+    },
+    {
+      "date": "2025-10-28",
+      "mainNumbers": [
+        3,
+        4,
+        22,
+        45,
+        50
+      ],
+      "euroNumbers": [
+        9,
+        12
+      ]
+    },
+    {
+      "date": "2025-10-24",
+      "mainNumbers": [
+        12,
+        13,
+        27,
+        42,
+        43
+      ],
+      "euroNumbers": [
+        3,
+        4
+      ]
+    },
+    {
+      "date": "2025-10-21",
+      "mainNumbers": [
+        6,
+        21,
+        30,
+        40,
+        46
+      ],
+      "euroNumbers": [
+        3,
+        4
+      ]
+    },
+    {
+      "date": "2025-10-17",
+      "mainNumbers": [
+        18,
+        21,
+        34,
+        35,
+        46
+      ],
+      "euroNumbers": [
+        2,
+        3
+      ]
+    },
+    {
+      "date": "2025-10-14",
+      "mainNumbers": [
+        8,
+        12,
+        13,
+        49,
+        50
+      ],
+      "euroNumbers": [
+        2,
+        4
+      ]
+    },
+    {
+      "date": "2025-10-10",
+      "mainNumbers": [
+        4,
+        5,
+        24,
+        31,
+        41
+      ],
+      "euroNumbers": [
+        3,
+        12
+      ]
+    },
+    {
+      "date": "2025-10-07",
+      "mainNumbers": [
+        10,
+        22,
+        38,
+        42,
+        48
+      ],
+      "euroNumbers": [
+        2,
+        9
+      ]
+    },
+    {
+      "date": "2025-10-03",
+      "mainNumbers": [
+        1,
+        2,
+        7,
+        21,
+        27
+      ],
+      "euroNumbers": [
+        8,
+        12
+      ]
+    },
+    {
+      "date": "2025-09-30",
+      "mainNumbers": [
+        8,
+        11,
+        13,
+        24,
+        27
+      ],
+      "euroNumbers": [
+        3,
+        7
+      ]
+    },
+    {
+      "date": "2025-09-26",
+      "mainNumbers": [
+        12,
+        24,
+        26,
+        35,
+        48
+      ],
+      "euroNumbers": [
+        1,
+        2
+      ]
+    },
+    {
+      "date": "2025-09-23",
+      "mainNumbers": [
+        7,
+        18,
+        31,
+        32,
+        33
+      ],
+      "euroNumbers": [
+        10,
+        11
+      ]
+    },
+    {
+      "date": "2025-09-19",
+      "mainNumbers": [
+        9,
+        37,
+        40,
+        41,
+        46
+      ],
+      "euroNumbers": [
+        1,
+        12
+      ]
+    },
+    {
+      "date": "2025-09-16",
+      "mainNumbers": [
+        8,
+        9,
+        14,
+        37,
+        39
+      ],
+      "euroNumbers": [
+        1,
+        9
+      ]
+    },
+    {
+      "date": "2025-09-12",
+      "mainNumbers": [
+        7,
+        22,
+        24,
+        33,
+        45
+      ],
+      "euroNumbers": [
+        4,
+        12
+      ]
+    },
+    {
+      "date": "2025-09-09",
+      "mainNumbers": [
+        14,
+        18,
+        24,
+        27,
+        50
+      ],
+      "euroNumbers": [
+        8,
+        9
+      ]
+    },
+    {
+      "date": "2025-09-05",
+      "mainNumbers": [
+        6,
+        14,
+        25,
+        29,
+        46
+      ],
+      "euroNumbers": [
+        7,
+        11
+      ]
+    },
+    {
+      "date": "2025-09-02",
+      "mainNumbers": [
+        1,
+        5,
+        12,
+        38,
+        47
+      ],
+      "euroNumbers": [
+        7,
+        8
+      ]
+    },
+    {
+      "date": "2025-08-29",
+      "mainNumbers": [
+        3,
+        5,
+        19,
+        23,
+        48
+      ],
+      "euroNumbers": [
+        1,
+        5
+      ]
+    },
+    {
+      "date": "2025-08-26",
+      "mainNumbers": [
+        8,
+        14,
+        21,
+        26,
+        35
+      ],
+      "euroNumbers": [
+        4,
+        8
+      ]
+    },
+    {
+      "date": "2025-08-22",
+      "mainNumbers": [
+        3,
+        14,
+        16,
+        22,
+        34
+      ],
+      "euroNumbers": [
+        7,
+        10
+      ]
+    },
+    {
+      "date": "2025-08-19",
+      "mainNumbers": [
+        3,
+        4,
+        11,
+        33,
+        47
+      ],
+      "euroNumbers": [
+        6,
+        9
+      ]
+    },
+    {
+      "date": "2025-08-15",
+      "mainNumbers": [
+        5,
+        11,
+        20,
+        33,
+        43
+      ],
+      "euroNumbers": [
+        6,
+        12
+      ]
+    },
+    {
+      "date": "2025-08-12",
+      "mainNumbers": [
+        11,
+        16,
+        29,
+        37,
+        42
+      ],
+      "euroNumbers": [
+        1,
+        11
+      ]
+    },
+    {
+      "date": "2025-08-08",
+      "mainNumbers": [
+        7,
+        16,
+        23,
+        41,
+        42
+      ],
+      "euroNumbers": [
+        1,
+        4
+      ]
+    },
+    {
+      "date": "2025-08-05",
+      "mainNumbers": [
+        1,
+        18,
+        21,
+        22,
+        34
+      ],
+      "euroNumbers": [
+        1,
+        6
+      ]
+    },
+    {
+      "date": "2025-08-01",
+      "mainNumbers": [
+        4,
+        11,
+        12,
+        20,
+        33
+      ],
+      "euroNumbers": [
+        3,
+        5
+      ]
+    },
+    {
+      "date": "2025-07-29",
+      "mainNumbers": [
+        20,
+        21,
+        38,
+        43,
+        49
+      ],
+      "euroNumbers": [
+        6,
+        11
+      ]
+    },
+    {
+      "date": "2025-07-25",
+      "mainNumbers": [
+        7,
+        8,
+        13,
+        29,
+        36
+      ],
+      "euroNumbers": [
+        4,
+        8
+      ]
+    },
+    {
+      "date": "2025-07-22",
+      "mainNumbers": [
+        5,
+        20,
+        42,
+        46,
+        48
+      ],
+      "euroNumbers": [
+        7,
+        8
+      ]
+    },
+    {
+      "date": "2025-07-18",
+      "mainNumbers": [
+        10,
+        12,
+        21,
+        25,
+        39
+      ],
+      "euroNumbers": [
+        2,
+        4
+      ]
+    },
+    {
+      "date": "2025-07-15",
+      "mainNumbers": [
+        13,
+        28,
+        33,
+        37,
+        45
+      ],
+      "euroNumbers": [
+        6,
+        11
+      ]
+    },
+    {
+      "date": "2025-07-11",
+      "mainNumbers": [
+        6,
+        12,
+        13,
+        43,
+        46
+      ],
+      "euroNumbers": [
+        6,
+        11
+      ]
+    },
+    {
+      "date": "2025-07-08",
+      "mainNumbers": [
+        21,
+        27,
+        29,
+        34,
+        43
+      ],
+      "euroNumbers": [
+        6,
+        10
+      ]
+    },
+    {
+      "date": "2025-07-04",
+      "mainNumbers": [
+        14,
+        23,
+        34,
+        41,
+        44
+      ],
+      "euroNumbers": [
+        5,
+        10
+      ]
+    },
+    {
+      "date": "2025-07-01",
+      "mainNumbers": [
+        1,
+        9,
+        10,
+        12,
+        14
+      ],
+      "euroNumbers": [
+        6,
+        8
+      ]
+    },
+    {
+      "date": "2025-06-27",
+      "mainNumbers": [
+        4,
+        14,
+        26,
+        29,
+        50
+      ],
+      "euroNumbers": [
+        3,
+        12
+      ]
+    },
+    {
+      "date": "2025-06-24",
+      "mainNumbers": [
+        20,
+        31,
+        35,
+        40,
+        44
+      ],
+      "euroNumbers": [
+        3,
+        4
+      ]
+    },
+    {
+      "date": "2025-06-20",
+      "mainNumbers": [
+        6,
+        12,
+        18,
+        37,
+        46
+      ],
+      "euroNumbers": [
+        7,
+        9
+      ]
+    },
+    {
+      "date": "2025-06-17",
+      "mainNumbers": [
+        10,
+        13,
+        15,
+        33,
+        35
+      ],
+      "euroNumbers": [
+        7,
+        12
+      ]
+    },
+    {
+      "date": "2025-06-13",
+      "mainNumbers": [
+        1,
+        15,
+        18,
+        27,
+        46
+      ],
+      "euroNumbers": [
+        5,
+        9
+      ]
+    },
+    {
+      "date": "2025-06-10",
+      "mainNumbers": [
+        1,
+        17,
+        20,
+        28,
+        42
+      ],
+      "euroNumbers": [
+        2,
+        12
+      ]
+    },
+    {
+      "date": "2025-06-06",
+      "mainNumbers": [
+        7,
+        8,
+        11,
+        23,
+        39
+      ],
+      "euroNumbers": [
+        5,
+        11
+      ]
+    },
+    {
+      "date": "2025-06-03",
+      "mainNumbers": [
+        6,
+        8,
+        19,
+        26,
+        30
+      ],
+      "euroNumbers": [
+        1,
+        12
+      ]
+    },
+    {
+      "date": "2025-05-30",
+      "mainNumbers": [
+        4,
+        5,
+        26,
+        29,
+        43
+      ],
+      "euroNumbers": [
+        5,
+        9
+      ]
+    },
+    {
+      "date": "2025-05-27",
+      "mainNumbers": [
+        6,
+        9,
+        17,
+        25,
+        41
+      ],
+      "euroNumbers": [
+        4,
+        10
+      ]
+    },
+    {
+      "date": "2025-05-23",
+      "mainNumbers": [
+        11,
+        17,
+        19,
+        33,
+        40
+      ],
+      "euroNumbers": [
+        7,
+        12
+      ]
+    },
+    {
+      "date": "2025-05-20",
+      "mainNumbers": [
+        8,
+        19,
+        20,
+        21,
+        28
+      ],
+      "euroNumbers": [
+        7,
+        10
+      ]
+    },
+    {
+      "date": "2025-05-16",
+      "mainNumbers": [
+        6,
+        8,
+        15,
+        27,
+        39
+      ],
+      "euroNumbers": [
+        6,
+        12
+      ]
+    },
+    {
+      "date": "2025-05-13",
+      "mainNumbers": [
+        14,
+        16,
+        19,
+        33,
+        34
+      ],
+      "euroNumbers": [
+        5,
+        12
+      ]
+    },
+    {
+      "date": "2025-05-09",
+      "mainNumbers": [
+        1,
+        5,
+        27,
+        36,
+        43
+      ],
+      "euroNumbers": [
+        5,
+        9
+      ]
+    },
+    {
+      "date": "2025-05-06",
+      "mainNumbers": [
+        1,
+        21,
+        22,
+        46,
+        49
+      ],
+      "euroNumbers": [
+        9,
+        10
+      ]
+    },
+    {
+      "date": "2025-05-02",
+      "mainNumbers": [
+        3,
+        15,
+        22,
+        33,
+        35
+      ],
+      "euroNumbers": [
+        1,
+        7
+      ]
+    },
+    {
+      "date": "2025-04-29",
+      "mainNumbers": [
+        17,
+        21,
+        27,
+        30,
+        34
+      ],
+      "euroNumbers": [
+        8,
+        11
+      ]
+    },
+    {
+      "date": "2025-04-25",
+      "mainNumbers": [
+        13,
+        14,
+        40,
+        43,
+        45
+      ],
+      "euroNumbers": [
+        5,
+        8
+      ]
+    },
+    {
+      "date": "2025-04-22",
+      "mainNumbers": [
+        10,
+        16,
+        23,
+        29,
+        38
+      ],
+      "euroNumbers": [
+        3,
+        5
+      ]
+    },
+    {
+      "date": "2025-04-18",
+      "mainNumbers": [
+        7,
+        8,
+        12,
+        29,
+        44
+      ],
+      "euroNumbers": [
+        3,
+        12
+      ]
+    },
+    {
+      "date": "2025-04-15",
+      "mainNumbers": [
+        8,
+        11,
+        13,
+        33,
+        35
+      ],
+      "euroNumbers": [
+        1,
+        10
+      ]
+    },
+    {
+      "date": "2025-04-11",
+      "mainNumbers": [
+        2,
+        26,
+        27,
+        28,
+        49
+      ],
+      "euroNumbers": [
+        1,
+        10
+      ]
+    },
+    {
+      "date": "2025-04-08",
+      "mainNumbers": [
+        17,
+        39,
+        40,
+        41,
+        47
+      ],
+      "euroNumbers": [
+        5,
+        8
+      ]
+    },
+    {
+      "date": "2025-04-04",
+      "mainNumbers": [
+        19,
+        23,
+        29,
+        37,
+        38
+      ],
+      "euroNumbers": [
+        2,
+        8
+      ]
+    },
+    {
+      "date": "2025-04-01",
+      "mainNumbers": [
+        12,
+        17,
+        39,
+        41,
+        50
+      ],
+      "euroNumbers": [
+        9,
+        12
+      ]
+    },
+    {
+      "date": "2025-03-28",
+      "mainNumbers": [
+        2,
+        15,
+        19,
+        34,
+        49
+      ],
+      "euroNumbers": [
+        2,
+        6
+      ]
+    },
+    {
+      "date": "2025-03-25",
+      "mainNumbers": [
+        3,
+        11,
+        30,
+        35,
+        50
+      ],
+      "euroNumbers": [
+        4,
+        5
+      ]
+    },
+    {
+      "date": "2025-03-21",
+      "mainNumbers": [
+        8,
+        9,
+        12,
+        14,
+        16
+      ],
+      "euroNumbers": [
+        6,
+        12
+      ]
+    },
+    {
+      "date": "2025-03-18",
+      "mainNumbers": [
+        1,
+        7,
+        14,
+        47,
+        50
+      ],
+      "euroNumbers": [
+        3,
+        7
+      ]
+    },
+    {
+      "date": "2025-03-14",
+      "mainNumbers": [
+        6,
+        13,
+        28,
+        37,
+        45
+      ],
+      "euroNumbers": [
+        5,
+        10
+      ]
+    },
+    {
+      "date": "2025-03-11",
+      "mainNumbers": [
+        15,
+        18,
+        22,
+        23,
+        44
+      ],
+      "euroNumbers": [
+        1,
+        11
+      ]
+    },
+    {
+      "date": "2025-03-07",
+      "mainNumbers": [
+        7,
+        11,
+        12,
+        32,
+        42
+      ],
+      "euroNumbers": [
+        1,
+        4
+      ]
+    },
+    {
+      "date": "2025-03-04",
+      "mainNumbers": [
+        4,
+        12,
+        35,
+        37,
+        48
+      ],
+      "euroNumbers": [
+        4,
+        10
+      ]
+    },
+    {
+      "date": "2025-02-28",
+      "mainNumbers": [
+        3,
+        4,
+        13,
+        20,
+        21
+      ],
+      "euroNumbers": [
+        8,
+        12
+      ]
+    },
+    {
+      "date": "2025-02-25",
+      "mainNumbers": [
+        28,
+        31,
+        38,
+        42,
+        48
+      ],
+      "euroNumbers": [
+        3,
+        10
+      ]
+    },
+    {
+      "date": "2025-02-21",
+      "mainNumbers": [
+        18,
+        26,
+        29,
+        35,
+        36
+      ],
+      "euroNumbers": [
+        11,
+        12
+      ]
+    },
+    {
+      "date": "2025-02-18",
+      "mainNumbers": [
+        1,
+        9,
+        14,
+        19,
+        44
+      ],
+      "euroNumbers": [
+        2,
+        3
+      ]
+    },
+    {
+      "date": "2025-02-14",
+      "mainNumbers": [
+        12,
+        14,
+        18,
+        45,
+        50
+      ],
+      "euroNumbers": [
+        2,
+        10
+      ]
+    },
+    {
+      "date": "2025-02-11",
+      "mainNumbers": [
+        3,
+        12,
+        22,
+        28,
+        47
+      ],
+      "euroNumbers": [
+        1,
+        12
+      ]
+    },
+    {
+      "date": "2025-02-07",
+      "mainNumbers": [
+        15,
+        17,
+        27,
+        33,
+        45
+      ],
+      "euroNumbers": [
+        5,
+        9
+      ]
+    },
+    {
+      "date": "2025-02-04",
+      "mainNumbers": [
+        10,
+        18,
+        21,
+        41,
+        42
+      ],
+      "euroNumbers": [
+        3,
+        9
+      ]
+    },
+    {
+      "date": "2025-01-31",
+      "mainNumbers": [
+        1,
+        23,
+        32,
+        42,
+        47
+      ],
+      "euroNumbers": [
+        4,
+        11
+      ]
+    },
+    {
+      "date": "2025-01-28",
+      "mainNumbers": [
+        2,
+        7,
+        28,
+        43,
+        46
+      ],
+      "euroNumbers": [
+        5,
+        12
+      ]
+    },
+    {
+      "date": "2025-01-24",
+      "mainNumbers": [
+        2,
+        9,
+        16,
+        46,
+        47
+      ],
+      "euroNumbers": [
+        3,
+        9
+      ]
+    },
+    {
+      "date": "2025-01-21",
+      "mainNumbers": [
+        3,
+        17,
+        22,
+        28,
+        40
+      ],
+      "euroNumbers": [
+        4,
+        9
+      ]
+    },
+    {
+      "date": "2025-01-17",
+      "mainNumbers": [
+        7,
+        9,
+        14,
+        18,
+        31
+      ],
+      "euroNumbers": [
+        7,
+        8
+      ]
+    },
+    {
+      "date": "2025-01-14",
+      "mainNumbers": [
+        10,
+        11,
+        17,
+        20,
+        30
+      ],
+      "euroNumbers": [
+        2,
+        6
+      ]
+    },
+    {
+      "date": "2025-01-10",
+      "mainNumbers": [
+        17,
+        34,
+        38,
+        42,
+        48
+      ],
+      "euroNumbers": [
+        2,
+        11
+      ]
+    },
+    {
+      "date": "2025-01-07",
+      "mainNumbers": [
+        1,
+        16,
+        20,
+        23,
+        44
+      ],
+      "euroNumbers": [
+        5,
+        9
+      ]
+    },
+    {
+      "date": "2025-01-03",
+      "mainNumbers": [
+        1,
+        20,
+        21,
+        27,
+        29
+      ],
+      "euroNumbers": [
+        8,
+        10
+      ]
+    }
+  ]
 }
