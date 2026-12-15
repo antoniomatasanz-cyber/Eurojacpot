@@ -8,6 +8,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
@@ -92,11 +94,11 @@ fun GeneratorScreen(viewModel: EurojackpotViewModel) {
             modifier = Modifier
                 .fillMaxSize()
                 .padding(padding)
-                .padding(12.dp),
+                .padding(10.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(10.dp)
+            verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            // Hot / Cold / Neutral Legend Card
+            // Hot / Cold / Neutral Legend Card with Larger Clear Badges
             Card(
                 modifier = Modifier.fillMaxWidth(),
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
@@ -104,21 +106,21 @@ fun GeneratorScreen(viewModel: EurojackpotViewModel) {
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(vertical = 6.dp, horizontal = 8.dp),
+                        .padding(vertical = 8.dp, horizontal = 10.dp),
                     horizontalArrangement = Arrangement.SpaceAround,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                        Box(modifier = Modifier.size(10.dp).background(Color(0xFFFF3D00), CircleShape))
-                        Text("🔥 Caliente", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
+                        Box(modifier = Modifier.size(12.dp).background(Color(0xFFFF3D00), CircleShape))
+                        Text("🔥 Caliente", style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.ExtraBold, fontSize = 13.sp)
                     }
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                        Box(modifier = Modifier.size(10.dp).background(Color(0xFF00E5FF), CircleShape))
-                        Text("❄️ Frío", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
+                        Box(modifier = Modifier.size(12.dp).background(Color(0xFF00E5FF), CircleShape))
+                        Text("❄️ Frío", style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.ExtraBold, fontSize = 13.sp)
                     }
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                        Box(modifier = Modifier.size(10.dp).background(MaterialTheme.colorScheme.outline, CircleShape))
-                        Text("⚪ Neutro / Medio", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
+                        Box(modifier = Modifier.size(12.dp).background(MaterialTheme.colorScheme.outline, CircleShape))
+                        Text("⚪ Neutro", style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.ExtraBold, fontSize = 13.sp)
                     }
                 }
             }
@@ -470,219 +472,231 @@ fun GeneratorScreen(viewModel: EurojackpotViewModel) {
                     }
                 }
             } else {
-                // INTERACTIVE MANUAL TICKET MODE (REFILL BOLETO MANUAL)
-                Card(
-                    modifier = Modifier.fillMaxWidth(),
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
-                    elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+                // INTERACTIVE MANUAL TICKET MODE (COMPACT BOLETO MANUAL)
+                Column(
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxWidth()
+                        .verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    Column(
-                        modifier = Modifier.padding(10.dp),
-                        verticalArrangement = Arrangement.spacedBy(6.dp)
+                    Card(
+                        modifier = Modifier.fillMaxWidth(),
+                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
+                        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
                     ) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically
+                        Column(
+                            modifier = Modifier.padding(10.dp),
+                            verticalArrangement = Arrangement.spacedBy(6.dp)
                         ) {
-                            Text(
-                                text = "Principales (Elige 5): ${manualMains.size}/5",
-                                style = MaterialTheme.typography.labelMedium,
-                                fontWeight = FontWeight.Bold,
-                                color = if (manualMains.size == 5) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                            Text(
-                                text = "Soles (Elige 2): ${manualEuros.size}/2",
-                                style = MaterialTheme.typography.labelMedium,
-                                fontWeight = FontWeight.Bold,
-                                color = if (manualEuros.size == 2) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        }
-
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp)
-                        ) {
-                            Button(
-                                onClick = {
-                                    manualMains = emptySet()
-                                    manualEuros = emptySet()
-                                },
-                                modifier = Modifier.weight(1f).height(34.dp),
-                                colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.errorContainer, contentColor = MaterialTheme.colorScheme.onErrorContainer)
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
                             ) {
-                                Text("Limpiar", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
+                                Text(
+                                    text = "Principales (Elige 5): ${manualMains.size}/5",
+                                    style = MaterialTheme.typography.labelMedium,
+                                    fontWeight = FontWeight.ExtraBold,
+                                    color = if (manualMains.size == 5) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                                Text(
+                                    text = "Soles (Elige 2): ${manualEuros.size}/2",
+                                    style = MaterialTheme.typography.labelMedium,
+                                    fontWeight = FontWeight.ExtraBold,
+                                    color = if (manualEuros.size == 2) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.onSurfaceVariant
+                                )
                             }
 
-                            Button(
-                                onClick = {
-                                    manualMains = (1..50).shuffled().take(5).toSet()
-                                    manualEuros = (1..12).shuffled().take(2).toSet()
-                                },
-                                modifier = Modifier.weight(1f).height(34.dp),
-                                colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.secondaryContainer, contentColor = MaterialTheme.colorScheme.onSecondaryContainer)
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(8.dp)
                             ) {
-                                Text("Aleatorio", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
+                                Button(
+                                    onClick = {
+                                        manualMains = emptySet()
+                                        manualEuros = emptySet()
+                                    },
+                                    modifier = Modifier.weight(1f).height(34.dp),
+                                    colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.errorContainer, contentColor = MaterialTheme.colorScheme.onErrorContainer)
+                                ) {
+                                    Text("Limpiar", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
+                                }
+
+                                Button(
+                                    onClick = {
+                                        manualMains = (1..50).shuffled().take(5).toSet()
+                                        manualEuros = (1..12).shuffled().take(2).toSet()
+                                    },
+                                    modifier = Modifier.weight(1f).height(34.dp),
+                                    colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.secondaryContainer, contentColor = MaterialTheme.colorScheme.onSecondaryContainer)
+                                ) {
+                                    Text("Aleatorio", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
+                                }
                             }
                         }
                     }
-                }
 
-                // Main Numbers Grid (1-50)
-                Text(
-                    text = "Números Principales (1 - 50):",
-                    style = MaterialTheme.typography.labelMedium,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.primary
-                )
-
-                LazyVerticalGrid(
-                    columns = GridCells.Fixed(7),
-                    modifier = Modifier.fillMaxWidth().weight(1.2f),
-                    horizontalArrangement = Arrangement.spacedBy(4.dp),
-                    verticalArrangement = Arrangement.spacedBy(4.dp)
-                ) {
-                    items((1..50).toList()) { number ->
-                        val isSelected = manualMains.contains(number)
-                        val freqInfo = viewModel.getMainFrequencyInfo(number)
-                        val isHot = freqInfo?.isHot == true
-                        val isCold = freqInfo?.isCold == true
-
-                        Box(
-                            modifier = Modifier
-                                .aspectRatio(1f)
-                                .clip(CircleShape)
-                                .background(
-                                    when {
-                                        isSelected -> Brush.radialGradient(listOf(Color(0xFFFFD700), Color(0xFFFFA000)))
-                                        isHot -> Brush.radialGradient(listOf(Color(0xFFFF5722), Color(0xFFC62828)))
-                                        isCold -> Brush.radialGradient(listOf(Color(0xFF00E5FF), Color(0xFF0277BD)))
-                                        else -> Brush.radialGradient(listOf(Color(0xFF42A5F5), Color(0xFF1565C0)))
-                                    }
-                                )
-                                .border(
-                                    width = if (isSelected) 3.dp else 1.dp,
-                                    color = if (isSelected) Color(0xFFFF3D00) else Color.White.copy(alpha = 0.4f),
-                                    shape = CircleShape
-                                )
-                                .clickable {
-                                    manualMains = if (isSelected) {
-                                        manualMains - number
-                                    } else {
-                                        if (manualMains.size < 5) manualMains + number else manualMains
-                                    }
-                                },
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                Text(
-                                    text = number.toString().padStart(2, '0'),
-                                    color = if (isSelected) Color(0xFF111111) else Color.White,
-                                    fontWeight = FontWeight.Bold,
-                                    fontSize = 12.sp
-                                )
-                                Text(
-                                    text = if (isHot) "🔥" else if (isCold) "❄️" else "⚪",
-                                    fontSize = 7.sp
-                                )
-                            }
-                        }
-                    }
-                }
-
-                // Euro / Soles Numbers Grid (1-12)
-                Text(
-                    text = "Soles / Estrellas (1 - 12):",
-                    style = MaterialTheme.typography.labelMedium,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.tertiary
-                )
-
-                LazyVerticalGrid(
-                    columns = GridCells.Fixed(6),
-                    modifier = Modifier.fillMaxWidth().weight(0.6f),
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
-                    verticalArrangement = Arrangement.spacedBy(6.dp)
-                ) {
-                    items((1..12).toList()) { number ->
-                        val isSelected = manualEuros.contains(number)
-                        val freqInfo = viewModel.getEuroFrequencyInfo(number)
-                        val isHot = freqInfo?.isHot == true
-                        val isCold = freqInfo?.isCold == true
-
-                        Box(
-                            modifier = Modifier
-                                .aspectRatio(1f)
-                                .clip(CircleShape)
-                                .background(
-                                    when {
-                                        isSelected -> Brush.radialGradient(listOf(Color(0xFFFFD700), Color(0xFFFF8F00)))
-                                        isHot -> Brush.radialGradient(listOf(Color(0xFFFF5722), Color(0xFFC62828)))
-                                        isCold -> Brush.radialGradient(listOf(Color(0xFF00E5FF), Color(0xFF0277BD)))
-                                        else -> Brush.radialGradient(listOf(Color(0xFF9C27B0), Color(0xFF4A148C)))
-                                    }
-                                )
-                                .border(
-                                    width = if (isSelected) 3.dp else 1.dp,
-                                    color = if (isSelected) Color(0xFFFF3D00) else Color.White.copy(alpha = 0.4f),
-                                    shape = CircleShape
-                                )
-                                .clickable {
-                                    manualEuros = if (isSelected) {
-                                        manualEuros - number
-                                    } else {
-                                        if (manualEuros.size < 2) manualEuros + number else manualEuros
-                                    }
-                                },
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                Text(
-                                    text = number.toString().padStart(2, '0'),
-                                    color = if (isSelected) Color(0xFF111111) else Color.White,
-                                    fontWeight = FontWeight.Bold,
-                                    fontSize = 13.sp
-                                )
-                                Text(
-                                    text = if (isHot) "🔥" else if (isCold) "❄️" else "⚪",
-                                    fontSize = 7.sp
-                                )
-                            }
-                        }
-                    }
-                }
-
-                // Save Manual Bet Button
-                val canSave = manualMains.size == 5 && manualEuros.size == 2
-                Button(
-                    onClick = {
-                        if (canSave) {
-                            val bet = GeneratedBet(
-                                mainNumbers = manualMains.sorted(),
-                                euroNumbers = manualEuros.sorted(),
-                                mode = GenerationMode.MIXED
-                            )
-                            viewModel.saveBet(bet)
-                            scope.launch {
-                                snackbarHostState.showSnackbar("¡Apuesta manual guardada con éxito en Mis Apuestas!")
-                            }
-                            manualMains = emptySet()
-                            manualEuros = emptySet()
-                        }
-                    },
-                    enabled = canSave,
-                    modifier = Modifier.fillMaxWidth().height(46.dp),
-                    shape = RoundedCornerShape(12.dp),
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = MaterialTheme.colorScheme.primary,
-                        disabledContainerColor = MaterialTheme.colorScheme.surfaceVariant
-                    )
-                ) {
+                    // Main Numbers Grid (1-50): 10 columns x 5 compact rows
                     Text(
-                        text = if (canSave) "💾 Guardar Boleto Manual" else "Selecciona 5 principales y 2 soles",
-                        style = MaterialTheme.typography.titleSmall,
-                        fontWeight = FontWeight.ExtraBold
+                        text = "Números Principales (1 - 50):",
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.ExtraBold,
+                        color = MaterialTheme.colorScheme.primary
                     )
+
+                    LazyVerticalGrid(
+                        columns = GridCells.Fixed(10),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(235.dp),
+                        horizontalArrangement = Arrangement.spacedBy(3.dp),
+                        verticalArrangement = Arrangement.spacedBy(3.dp)
+                    ) {
+                        items((1..50).toList()) { number ->
+                            val isSelected = manualMains.contains(number)
+                            val freqInfo = viewModel.getMainFrequencyInfo(number)
+                            val isHot = freqInfo?.isHot == true
+                            val isCold = freqInfo?.isCold == true
+
+                            Box(
+                                modifier = Modifier
+                                    .aspectRatio(1f)
+                                    .clip(CircleShape)
+                                    .background(
+                                        when {
+                                            isSelected -> Brush.radialGradient(listOf(Color(0xFFFFD700), Color(0xFFFFA000)))
+                                            isHot -> Brush.radialGradient(listOf(Color(0xFFFF5722), Color(0xFFC62828)))
+                                            isCold -> Brush.radialGradient(listOf(Color(0xFF00E5FF), Color(0xFF0277BD)))
+                                            else -> Brush.radialGradient(listOf(Color(0xFF42A5F5), Color(0xFF1565C0)))
+                                        }
+                                    )
+                                    .border(
+                                        width = if (isSelected) 2.5.dp else 1.dp,
+                                        color = if (isSelected) Color(0xFFFF3D00) else Color.White.copy(alpha = 0.5f),
+                                        shape = CircleShape
+                                    )
+                                    .clickable {
+                                        manualMains = if (isSelected) {
+                                            manualMains - number
+                                        } else {
+                                            if (manualMains.size < 5) manualMains + number else manualMains
+                                        }
+                                    },
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                    Text(
+                                        text = number.toString().padStart(2, '0'),
+                                        color = if (isSelected) Color(0xFF111111) else Color.White,
+                                        fontWeight = FontWeight.Bold,
+                                        fontSize = 11.5.sp
+                                    )
+                                    Text(
+                                        text = if (isHot) "🔥" else if (isCold) "❄️" else "⚪",
+                                        fontSize = 9.5.sp
+                                    )
+                                }
+                            }
+                        }
+                    }
+
+                    // Euro / Soles Numbers Grid (1-12): 6 columns x 2 compact rows
+                    Text(
+                        text = "Soles / Estrellas (1 - 12):",
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.ExtraBold,
+                        color = MaterialTheme.colorScheme.tertiary
+                    )
+
+                    LazyVerticalGrid(
+                        columns = GridCells.Fixed(6),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(95.dp),
+                        horizontalArrangement = Arrangement.spacedBy(4.dp),
+                        verticalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        items((1..12).toList()) { number ->
+                            val isSelected = manualEuros.contains(number)
+                            val freqInfo = viewModel.getEuroFrequencyInfo(number)
+                            val isHot = freqInfo?.isHot == true
+                            val isCold = freqInfo?.isCold == true
+
+                            Box(
+                                modifier = Modifier
+                                    .aspectRatio(1f)
+                                    .clip(CircleShape)
+                                    .background(
+                                        when {
+                                            isSelected -> Brush.radialGradient(listOf(Color(0xFFFFD700), Color(0xFFFF8F00)))
+                                            isHot -> Brush.radialGradient(listOf(Color(0xFFFF5722), Color(0xFFC62828)))
+                                            isCold -> Brush.radialGradient(listOf(Color(0xFF00E5FF), Color(0xFF0277BD)))
+                                            else -> Brush.radialGradient(listOf(Color(0xFF9C27B0), Color(0xFF4A148C)))
+                                        }
+                                    )
+                                    .border(
+                                        width = if (isSelected) 2.5.dp else 1.dp,
+                                        color = if (isSelected) Color(0xFFFF3D00) else Color.White.copy(alpha = 0.5f),
+                                        shape = CircleShape
+                                    )
+                                    .clickable {
+                                        manualEuros = if (isSelected) {
+                                            manualEuros - number
+                                        } else {
+                                            if (manualEuros.size < 2) manualEuros + number else manualEuros
+                                        }
+                                    },
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                    Text(
+                                        text = number.toString().padStart(2, '0'),
+                                        color = if (isSelected) Color(0xFF111111) else Color.White,
+                                        fontWeight = FontWeight.Bold,
+                                        fontSize = 12.sp
+                                    )
+                                    Text(
+                                        text = if (isHot) "🔥" else if (isCold) "❄️" else "⚪",
+                                        fontSize = 9.5.sp
+                                    )
+                                }
+                            }
+                        }
+                    }
+
+                    // Save Manual Bet Button
+                    val canSave = manualMains.size == 5 && manualEuros.size == 2
+                    Button(
+                        onClick = {
+                            if (canSave) {
+                                val bet = GeneratedBet(
+                                    mainNumbers = manualMains.sorted(),
+                                    euroNumbers = manualEuros.sorted(),
+                                    mode = GenerationMode.MIXED
+                                )
+                                viewModel.saveBet(bet)
+                                scope.launch {
+                                    snackbarHostState.showSnackbar("¡Apuesta manual guardada con éxito en Mis Apuestas!")
+                                }
+                                manualMains = emptySet()
+                                manualEuros = emptySet()
+                            }
+                        },
+                        enabled = canSave,
+                        modifier = Modifier.fillMaxWidth().height(46.dp),
+                        shape = RoundedCornerShape(12.dp),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = MaterialTheme.colorScheme.primary,
+                            disabledContainerColor = MaterialTheme.colorScheme.surfaceVariant
+                        )
+                    ) {
+                        Text(
+                            text = if (canSave) "💾 Guardar Boleto Manual" else "Selecciona 5 principales y 2 soles",
+                            style = MaterialTheme.typography.titleSmall,
+                            fontWeight = FontWeight.ExtraBold
+                        )
+                    }
                 }
             }
         }

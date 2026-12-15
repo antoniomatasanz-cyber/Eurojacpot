@@ -89,24 +89,24 @@ fun NumberBall(
 
         if (badgeText.isNotEmpty()) {
             Surface(
-                shape = RoundedCornerShape(4.dp),
+                shape = RoundedCornerShape(6.dp),
                 color = when {
                     isHot -> Color(0xFFFFEBEE)
                     isCold -> Color(0xFFE0F7FA)
                     else -> MaterialTheme.colorScheme.surfaceVariant
                 },
-                tonalElevation = 1.dp
+                tonalElevation = 2.dp
             ) {
                 Text(
                     text = badgeText,
-                    fontSize = 10.sp,
-                    fontWeight = FontWeight.Bold,
+                    fontSize = 11.5.sp,
+                    fontWeight = FontWeight.ExtraBold,
                     color = when {
                         isHot -> Color(0xFFC62828)
                         isCold -> Color(0xFF01579B)
                         else -> MaterialTheme.colorScheme.onSurfaceVariant
                     },
-                    modifier = Modifier.padding(horizontal = 4.dp, vertical = 1.dp)
+                    modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
                 )
             }
         }
