@@ -508,6 +508,84 @@ fun GeneratorScreen(viewModel: EurojackpotViewModel) {
                                 )
                             }
 
+                            if (manualMains.isNotEmpty() || manualEuros.isNotEmpty()) {
+                                Text(
+                                    text = "Bolas elegidas · frecuencia en sorteos",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+
+                                if (manualMains.isNotEmpty()) {
+                                    Row(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        horizontalArrangement = Arrangement.spacedBy(2.dp)
+                                    ) {
+                                        manualMains.sorted().forEach { number ->
+                                            val info = viewModel.getMainFrequencyInfo(number)
+                                            Column(
+                                                modifier = Modifier.weight(1f),
+                                                horizontalAlignment = Alignment.CenterHorizontally
+                                            ) {
+                                                NumberBall(
+                                                    number = number,
+                                                    size = 32.dp,
+                                                    isHot = info?.isHot == true,
+                                                    isCold = info?.isCold == true,
+                                                    frequency = info?.count
+                                                )
+                                                if (info != null) {
+                                                    val percentage = if (info.totalDraws > 0) {
+                                                        info.count * 100 / info.totalDraws
+                                                    } else 0
+                                                    Text(
+                                                        text = "$percentage% · ${info.count}/${info.totalDraws}",
+                                                        fontSize = 8.sp,
+                                                        fontWeight = FontWeight.Medium,
+                                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                                    )
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+
+                                if (manualEuros.isNotEmpty()) {
+                                    Row(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        horizontalArrangement = Arrangement.spacedBy(2.dp)
+                                    ) {
+                                        manualEuros.sorted().forEach { number ->
+                                            val info = viewModel.getEuroFrequencyInfo(number)
+                                            Column(
+                                                modifier = Modifier.weight(1f),
+                                                horizontalAlignment = Alignment.CenterHorizontally
+                                            ) {
+                                                NumberBall(
+                                                    number = number,
+                                                    isEuro = true,
+                                                    size = 32.dp,
+                                                    isHot = info?.isHot == true,
+                                                    isCold = info?.isCold == true,
+                                                    frequency = info?.count
+                                                )
+                                                if (info != null) {
+                                                    val percentage = if (info.totalDraws > 0) {
+                                                        info.count * 100 / info.totalDraws
+                                                    } else 0
+                                                    Text(
+                                                        text = "$percentage% · ${info.count}/${info.totalDraws}",
+                                                        fontSize = 8.sp,
+                                                        fontWeight = FontWeight.Medium,
+                                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                                    )
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+
                             Row(
                                 modifier = Modifier.fillMaxWidth(),
                                 horizontalArrangement = Arrangement.spacedBy(8.dp)
