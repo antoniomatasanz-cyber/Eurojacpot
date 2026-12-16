@@ -91,8 +91,8 @@ fun ManualBetScreen(viewModel: EurojackpotViewModel) {
                 elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
             ) {
                 Column(
-                    modifier = Modifier.padding(12.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                    modifier = Modifier.padding(10.dp),
+                    verticalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
                     ProgressRow(
                         label = "Principales",
@@ -118,7 +118,7 @@ fun ManualBetScreen(viewModel: EurojackpotViewModel) {
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .horizontalScroll(rememberScrollState()),
-                                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                horizontalArrangement = Arrangement.spacedBy(4.dp),
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 selectedMains.sorted().forEach { number ->
@@ -365,42 +365,32 @@ private fun SelectedChip(
     val chipColor = if (isEuro) Color(0xFF9C27B0) else Color(0xFF1565C0)
 
     Surface(
-        shape = RoundedCornerShape(16.dp),
+        shape = RoundedCornerShape(12.dp),
         color = MaterialTheme.colorScheme.surface,
-        tonalElevation = 3.dp,
+        tonalElevation = 2.dp,
         border = BorderStroke(1.dp, chipColor.copy(alpha = 0.5f)),
         modifier = Modifier.clickable {
             haptic.performHapticFeedback(HapticFeedbackType.LongPress)
             onRemove()
         }
     ) {
-        Row(
-            modifier = Modifier.padding(start = 4.dp, end = 10.dp, top = 3.dp, bottom = 3.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(5.dp)
+        Box(
+            modifier = Modifier
+                .padding(2.dp)
+                .size(18.dp)
+                .clip(CircleShape)
+                .background(
+                    Brush.radialGradient(
+                        listOf(chipColor.copy(alpha = 0.9f), chipColor)
+                    )
+                ),
+            contentAlignment = Alignment.Center
         ) {
-            Box(
-                modifier = Modifier
-                    .size(22.dp)
-                    .clip(CircleShape)
-                    .background(
-                        Brush.radialGradient(
-                            listOf(chipColor.copy(alpha = 0.9f), chipColor)
-                        )
-                    ),
-                contentAlignment = Alignment.Center
-            ) {
-                Text(
-                    text = number.toString().padStart(2, '0'),
-                    color = Color.White,
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 10.sp
-                )
-            }
             Text(
-                text = if (isEuro) "Sol" else "Main",
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+                text = number.toString().padStart(2, '0'),
+                color = Color.White,
+                fontWeight = FontWeight.Bold,
+                fontSize = 9.sp
             )
         }
     }
