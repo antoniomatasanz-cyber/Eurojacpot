@@ -1,35 +1,56 @@
 <?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Blue Main Lottery Ball -->
-    <path
-        android:fillColor="#1E88E5"
-        android:pathData="M38,42 A18,18 0 1,0 38,78 A18,18 0 1,0 38,42 Z" />
-    <path
-        android:fillColor="#1565C0"
-        android:pathData="M38,45 A15,15 0 0,0 23,60 A18,18 0 0,0 38,78 A18,18 0 0,0 56,60 A15,15 0 0,0 38,45 Z" />
 
-    <!-- Golden Euro Star Ball -->
-    <path
-        android:fillColor="#FFC107"
-        android:pathData="M70,30 A16,16 0 1,0 70,62 A16,16 0 1,0 70,30 Z" />
-    <path
-        android:fillColor="#FFA000"
-        android:pathData="M70,33 A13,13 0 0,0 57,46 A16,16 0 0,0 70,62 A16,16 0 0,0 86,46 A13,13 0 0,0 70,33 Z" />
+    <!-- Deep space background -->
+    <path android:pathData="M0,0 L108,0 L108,108 L0,108 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="radial"
+                android:centerX="54" android:centerY="46"
+                android:gradientRadius="62">
+                <item android:offset="0.0" android:color="#FF1B2456" />
+                <item android:offset="1.0" android:color="#FF070B1E" />
+            </gradient>
+        </aapt:attr>
+    </path>
 
-    <!-- Central Gold Star on Euro Ball -->
-    <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M70,38 L71.8,42.4 L76.5,42.7 L72.9,45.8 L74,50.4 L70,47.9 L66,50.4 L67.1,45.8 L63.5,42.7 L68.2,42.4 Z" />
+    <!-- Orbit -->
+    <group
+        android:rotation="-22"
+        android:pivotX="54"
+        android:pivotY="54">
+        <path
+            android:pathData="M16,54 A38,13 0 1,0 92,54 A38,13 0 1,0 16,54 Z"
+            android:strokeColor="#4DE1FF"
+            android:strokeAlpha="0.5"
+            android:strokeWidth="1.6" />
+    </group>
 
-    <!-- Jackpot Text Indicator / Euro symbol -->
+    <!-- Gold ball -->
+    <path android:pathData="M54,26 A28,28 0 1,0 54,82 A28,28 0 1,0 54,26 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="30" android:startY="30"
+                android:endX="78" android:endY="78">
+                <item android:offset="0.0" android:color="#FFFFE082" />
+                <item android:offset="1.0" android:color="#FFFF8F00" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Star -->
     <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M34,54 C31,54 30,56 30,58 C30,60 31,62 34,62 M28,57 L37,57 M28,59 L37,59"
-        android:strokeWidth="2"
-        android:strokeColor="#FFFFFF"
-        android:strokeLineCap="round" />
+        android:fillColor="#070B1E"
+        android:pathData="M54,34 L57.8,44 L68.4,44.6 L60.1,51.3 L62.9,61.5 L54,55.5 L45.1,61.5 L47.9,51.3 L39.6,44.6 L50.2,44 Z" />
+
+    <!-- Cyan node -->
+    <path
+        android:fillColor="#4DE1FF"
+        android:pathData="M84,62 A7,7 0 1,0 84,76 A7,7 0 1,0 84,62 Z" />
 </vector>

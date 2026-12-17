@@ -1,57 +1,46 @@
 package com.example.eurojacpot.ui.theme
 
-import android.app.Activity
-import android.os.Build
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.dynamicDarkColorScheme
-import androidx.compose.material3.dynamicLightColorScheme
-import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.graphics.Color
 
-private val DarkColorScheme = darkColorScheme(
-    primary = Purple80,
-    secondary = PurpleGrey80,
-    tertiary = Pink80
+private val FuturisticLotteryScheme = darkColorScheme(
+    primary = GoldPrimary,
+    onPrimary = OnGold,
+    primaryContainer = GoldContainer,
+    onPrimaryContainer = OnGoldContainer,
+    secondary = CyanTertiary,
+    onSecondary = OnCyan,
+    secondaryContainer = CyanContainer,
+    onSecondaryContainer = OnCyanContainer,
+    tertiary = CyanTertiary,
+    onTertiary = OnCyan,
+    tertiaryContainer = CyanContainer,
+    onTertiaryContainer = OnCyanContainer,
+    background = NightBackground,
+    onBackground = IceText,
+    surface = NightSurface,
+    onSurface = IceText,
+    surfaceVariant = NightSurfaceVariant,
+    onSurfaceVariant = MutedText,
+    outline = NightOutline,
+    outlineVariant = NightOutline.copy(alpha = 0.5f),
+    error = Color(0xFFFF5370),
+    onError = Color(0xFF1A0005),
+    errorContainer = Color(0xFF4A1024),
+    onErrorContainer = Color(0xFFFFB4C0)
 )
 
-private val LightColorScheme = lightColorScheme(
-    primary = Purple40,
-    secondary = PurpleGrey40,
-    tertiary = Pink40
-
-    /* Other default colors to override
-    background = Color(0xFFFFFBFE),
-    surface = Color(0xFFFFFBFE),
-    onPrimary = Color.White,
-    onSecondary = Color.White,
-    onTertiary = Color.White,
-    onBackground = Color(0xFF1C1B1F),
-    onSurface = Color(0xFF1C1B1F),
-    */
-)
-
+/**
+ * Fixed dark, futuristic lottery theme (gold + cyan over deep navy).
+ * Intentionally ignores the system light/dark setting so the app keeps
+ * its own identity across devices (dynamic color is not used).
+ */
 @Composable
-fun EurojacpotTheme(
-    darkTheme: Boolean = isSystemInDarkTheme(),
-    // Dynamic color is available on Android 12+
-    dynamicColor: Boolean = true,
-    content: @Composable () -> Unit
-) {
-    val colorScheme = when {
-        dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
-            val context = LocalContext.current
-            if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-        }
-
-        darkTheme -> DarkColorScheme
-        else -> LightColorScheme
-    }
-
+fun EurojacpotTheme(content: @Composable () -> Unit) {
     MaterialTheme(
-        colorScheme = colorScheme,
+        colorScheme = FuturisticLotteryScheme,
         typography = Typography,
         content = content
     )

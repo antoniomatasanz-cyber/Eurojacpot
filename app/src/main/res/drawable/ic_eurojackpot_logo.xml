@@ -1,36 +1,91 @@
 <?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
     android:width="120dp"
     android:height="120dp"
     android:viewportWidth="120"
     android:viewportHeight="120">
-    <!-- Outer Golden Ring -->
-    <path
-        android:fillColor="#FFC107"
-        android:pathData="M60,10 A50,50 0 1,0 60,110 A50,50 0 1,0 60,10 Z" />
-    <path
-        android:fillColor="#0B132B"
-        android:pathData="M60,16 A44,44 0 1,0 60,104 A44,44 0 1,0 60,16 Z" />
 
-    <!-- Blue Ball -->
+    <!-- Outer gold ring -->
     <path
-        android:fillColor="#1E88E5"
-        android:pathData="M44,46 A20,20 0 1,0 44,86 A20,20 0 1,0 44,46 Z" />
-    <!-- Gold Euro Ball -->
-    <path
-        android:fillColor="#FFC107"
-        android:pathData="M78,34 A18,18 0 1,0 78,70 A18,18 0 1,0 78,34 Z" />
+        android:pathData="M60,8 A52,52 0 1,0 60,112 A52,52 0 1,0 60,8 Z"
+        android:strokeWidth="3">
+        <aapt:attr name="android:strokeColor">
+            <gradient
+                android:type="linear"
+                android:startX="10" android:startY="10"
+                android:endX="110" android:endY="110">
+                <item android:offset="0.0" android:color="#FFFFE082" />
+                <item android:offset="0.5" android:color="#FFFFC94D" />
+                <item android:offset="1.0" android:color="#FFFF8F00" />
+            </gradient>
+        </aapt:attr>
+    </path>
 
-    <!-- White Star inside Gold Ball -->
+    <!-- Deep space disc -->
+    <path android:pathData="M60,13 A47,47 0 1,0 60,107 A47,47 0 1,0 60,13 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="radial"
+                android:centerX="60" android:centerY="52"
+                android:gradientRadius="52">
+                <item android:offset="0.0" android:color="#FF1B2456" />
+                <item android:offset="1.0" android:color="#FF070B1E" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Futuristic orbit (cyan) -->
+    <group
+        android:rotation="-22"
+        android:pivotX="60"
+        android:pivotY="60">
+        <path
+            android:pathData="M10,60 A50,17 0 1,0 110,60 A50,17 0 1,0 10,60 Z"
+            android:strokeColor="#4DE1FF"
+            android:strokeAlpha="0.55"
+            android:strokeWidth="2" />
+    </group>
+
+    <!-- Orbit node -->
+    <path
+        android:fillColor="#4DE1FF"
+        android:pathData="M96,38 A6,6 0 1,0 96,50 A6,6 0 1,0 96,38 Z" />
+
+    <!-- Main gold ball -->
+    <path android:pathData="M50,40 A24,24 0 1,0 50,88 A24,24 0 1,0 50,40 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="30" android:startY="44"
+                android:endX="72" android:endY="86">
+                <item android:offset="0.0" android:color="#FFFFE082" />
+                <item android:offset="1.0" android:color="#FFFF8F00" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- White star inside gold ball -->
     <path
         android:fillColor="#FFFFFF"
-        android:pathData="M78,42 L80,47 L85,47.5 L81,51 L82.5,56 L78,53 L73.5,56 L75,51 L71,47.5 L76,47 Z" />
+        android:pathData="M50,47 L53.2,55.5 L62.4,56 L55.2,61.7 L57.6,70.5 L50,65.5 L42.4,70.5 L44.8,61.7 L37.6,56 L46.8,55.5 Z" />
 
-    <!-- Euro Symbol Text inside Blue Ball -->
+    <!-- Small cyan ball -->
     <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M42,58 C38,58 36,61 36,66 C36,71 38,74 42,74"
-        android:strokeWidth="3"
-        android:strokeColor="#FFFFFF"
-        android:strokeLineCap="round" />
+        android:fillColor="#4DE1FF"
+        android:pathData="M86,70 A11,11 0 1,0 86,92 A11,11 0 1,0 86,70 Z" />
+    <path
+        android:fillColor="#070B1E"
+        android:pathData="M86,76 L87.8,80.8 L92.9,81 L88.9,84.2 L90.3,89.1 L86,86.2 L81.7,89.1 L83.1,84.2 L79.1,81 L84.2,80.8 Z" />
+
+    <!-- Sparkles -->
+    <path
+        android:fillColor="#FFE082"
+        android:pathData="M28,28 L30,33 L35,35 L30,37 L28,42 L26,37 L21,35 L26,33 Z" />
+    <path
+        android:fillColor="#B3ECFF"
+        android:pathData="M92,22 L93.5,26 L97.5,27.5 L93.5,29 L92,33 L90.5,29 L86.5,27.5 L90.5,26 Z" />
+    <path
+        android:fillColor="#FFE082"
+        android:pathData="M30,84 L31.5,88 L35.5,89.5 L31.5,91 L30,95 L28.5,91 L24.5,89.5 L28.5,88 Z" />
 </vector>

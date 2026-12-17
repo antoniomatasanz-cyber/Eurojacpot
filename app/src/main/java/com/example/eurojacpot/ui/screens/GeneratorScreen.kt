@@ -46,6 +46,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.eurojacpot.R
 import com.example.eurojacpot.ui.components.NumberBall
+import com.example.eurojacpot.ui.components.TicketCard
 import com.example.eurojacpot.ui.viewmodel.EurojackpotViewModel
 import com.example.eurojacpot.ui.viewmodel.GeneratedBet
 import com.example.eurojacpot.ui.viewmodel.GenerationMode
@@ -390,17 +391,11 @@ fun GeneratorScreen(viewModel: EurojackpotViewModel) {
                         items(generatedBets) { bet ->
                             var isSaved by remember { mutableStateOf(false) }
 
-                            Card(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .shadow(2.dp, RoundedCornerShape(14.dp)),
-                                shape = RoundedCornerShape(14.dp),
-                                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
-                            ) {
-                                Column(
-                                    modifier = Modifier.fillMaxWidth().padding(12.dp),
-                                    verticalArrangement = Arrangement.spacedBy(8.dp)
-                                ) {
+                            TicketCard(
+                                modifier = Modifier.fillMaxWidth(),
+                                showBarcode = true,
+                                barcodeSeed = bet.mainNumbers.hashCode() + bet.euroNumbers.hashCode() * 31,
+                                header = {
                                     Row(
                                         modifier = Modifier.fillMaxWidth(),
                                         horizontalArrangement = Arrangement.SpaceBetween,
@@ -444,51 +439,51 @@ fun GeneratorScreen(viewModel: EurojackpotViewModel) {
                                             )
                                         }
                                     }
+                                }
+                            ) {
+                                Text(
+                                    text = "Principales (1-50):",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.outline
+                                )
 
-                                    Text(
-                                        text = "Principales (1-50):",
-                                        style = MaterialTheme.typography.labelSmall,
-                                        color = MaterialTheme.colorScheme.outline
-                                    )
-
-                                    Row(
-                                        modifier = Modifier.fillMaxWidth(),
-                                        horizontalArrangement = Arrangement.spacedBy(6.dp)
-                                    ) {
-                                        bet.mainNumbers.forEach { num ->
-                                            val info = viewModel.getMainFrequencyInfo(num)
-                                            NumberBall(
-                                                number = num,
-                                                isEuro = false,
-                                                size = 36.dp,
-                                                isHot = info?.isHot == true,
-                                                isCold = info?.isCold == true,
-                                                frequency = info?.count
-                                            )
-                                        }
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                                ) {
+                                    bet.mainNumbers.forEach { num ->
+                                        val info = viewModel.getMainFrequencyInfo(num)
+                                        NumberBall(
+                                            number = num,
+                                            isEuro = false,
+                                            size = 36.dp,
+                                            isHot = info?.isHot == true,
+                                            isCold = info?.isCold == true,
+                                            frequency = info?.count
+                                        )
                                     }
+                                }
 
-                                    Text(
-                                        text = "Soles / Estrellas (1-12):",
-                                        style = MaterialTheme.typography.labelSmall,
-                                        color = MaterialTheme.colorScheme.outline
-                                    )
+                                Text(
+                                    text = "Soles / Estrellas (1-12):",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.outline
+                                )
 
-                                    Row(
-                                        modifier = Modifier.fillMaxWidth(),
-                                        horizontalArrangement = Arrangement.spacedBy(6.dp)
-                                    ) {
-                                        bet.euroNumbers.forEach { num ->
-                                            val info = viewModel.getEuroFrequencyInfo(num)
-                                            NumberBall(
-                                                number = num,
-                                                isEuro = true,
-                                                size = 36.dp,
-                                                isHot = info?.isHot == true,
-                                                isCold = info?.isCold == true,
-                                                frequency = info?.count
-                                            )
-                                        }
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                                ) {
+                                    bet.euroNumbers.forEach { num ->
+                                        val info = viewModel.getEuroFrequencyInfo(num)
+                                        NumberBall(
+                                            number = num,
+                                            isEuro = true,
+                                            size = 36.dp,
+                                            isHot = info?.isHot == true,
+                                            isCold = info?.isCold == true,
+                                            frequency = info?.count
+                                        )
                                     }
                                 }
                             }
@@ -504,17 +499,12 @@ fun GeneratorScreen(viewModel: EurojackpotViewModel) {
                         .verticalScroll(rememberScrollState()),
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    Card(
-                        modifier = Modifier.fillMaxWidth(),
-                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
-                        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
-                    ) {
-                        Column(
-                            modifier = Modifier
-                                .padding(10.dp)
-                                .animateContentSize(),
-                            verticalArrangement = Arrangement.spacedBy(6.dp)
-                        ) {
+                    TicketCard(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .animateContentSize(),
+                        contentSpacing = Arrangement.spacedBy(6.dp),
+                        header = {
                             Row(
                                 modifier = Modifier.fillMaxWidth(),
                                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -533,6 +523,8 @@ fun GeneratorScreen(viewModel: EurojackpotViewModel) {
                                     color = if (manualEuros.size == 2) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                             }
+                        }
+                    ) {
 
                             if (manualMains.isNotEmpty() || manualEuros.isNotEmpty()) {
                                 Text(
@@ -638,8 +630,7 @@ fun GeneratorScreen(viewModel: EurojackpotViewModel) {
                                     Text("Aleatorio", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
                                 }
                             }
-                        }
-                    }
+                            }
 
                     // Main Numbers Grid (1-50): 10 columns x 5 compact rows
                     Text(
