@@ -1,8 +1,11 @@
 package com.example.eurojacpot.ui.screens
 
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
+import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -33,8 +36,12 @@ import androidx.compose.ui.draw.scale
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.eurojacpot.R
@@ -63,6 +70,7 @@ fun GeneratorScreen(viewModel: EurojackpotViewModel) {
 
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
+    val haptic = LocalHapticFeedback.current
 
     Scaffold(
         snackbarHost = { SnackbarHost(snackbarHostState) },
@@ -207,7 +215,7 @@ fun GeneratorScreen(viewModel: EurojackpotViewModel) {
 
                                 val scale by animateFloatAsState(
                                     targetValue = if (isSelected) 1.03f else 1.0f,
-                                    animationSpec = spring(),
+                                    animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessMedium),
                                     label = "scale"
                                 )
 
@@ -230,7 +238,10 @@ fun GeneratorScreen(viewModel: EurojackpotViewModel) {
                                                     )
                                             }
                                         )
-                                        .clickable { selectedMode = mode },
+                                        .clickable {
+                                            haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                                            selectedMode = mode
+                                        },
                                     contentAlignment = Alignment.Center
                                 ) {
                                     Column(
@@ -499,7 +510,9 @@ fun GeneratorScreen(viewModel: EurojackpotViewModel) {
                         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
                     ) {
                         Column(
-                            modifier = Modifier.padding(10.dp),
+                            modifier = Modifier
+                                .padding(10.dp)
+                                .animateContentSize(),
                             verticalArrangement = Arrangement.spacedBy(6.dp)
                         ) {
                             Row(
@@ -647,48 +660,33 @@ fun GeneratorScreen(viewModel: EurojackpotViewModel) {
                         items((1..50).toList()) { number ->
                             val isSelected = manualMains.contains(number)
                             val freqInfo = viewModel.getMainFrequencyInfo(number)
-                            val isHot = freqInfo?.isHot == true
-                            val isCold = freqInfo?.isCold == true
 
-                            Box(
-                                modifier = Modifier
-                                    .aspectRatio(1f)
-                                    .clip(CircleShape)
-                                    .background(
-                                        when {
-                                            isSelected -> Brush.radialGradient(listOf(Color(0xFFFFD700), Color(0xFFFFA000)))
-                                            isHot -> Brush.radialGradient(listOf(Color(0xFFFF5722), Color(0xFFC62828)))
-                                            isCold -> Brush.radialGradient(listOf(Color(0xFF00E5FF), Color(0xFF0277BD)))
-                                            else -> Brush.radialGradient(listOf(Color(0xFF42A5F5), Color(0xFF1565C0)))
+                            ManualBall(
+                                number = number,
+                                isSelected = isSelected,
+                                isHot = freqInfo?.isHot == true,
+                                isCold = freqInfo?.isCold == true,
+                                locked = manualMains.size >= 5 && !isSelected,
+                                baseColors = Color(0xFF42A5F5) to Color(0xFF1565C0),
+                                selectedColors = Color(0xFFFFD700) to Color(0xFFFFA000),
+                                normalTextColor = Color.White,
+                                fontSize = 11.5.sp,
+                                badgeFontSize = 9.5.sp,
+                                modifier = Modifier.aspectRatio(1f),
+                                onTap = { wasSelected ->
+                                    manualMains = if (wasSelected) {
+                                        manualMains - number
+                                    } else if (manualMains.size < 5) {
+                                        manualMains + number
+                                    } else {
+                                        manualMains.also {
+                                            scope.launch {
+                                                snackbarHostState.showSnackbar("Máximo 5 números principales: desmarca uno primero")
+                                            }
                                         }
-                                    )
-                                    .border(
-                                        width = if (isSelected) 2.5.dp else 1.dp,
-                                        color = if (isSelected) Color(0xFFFF3D00) else Color.White.copy(alpha = 0.5f),
-                                        shape = CircleShape
-                                    )
-                                    .clickable {
-                                        manualMains = if (isSelected) {
-                                            manualMains - number
-                                        } else {
-                                            if (manualMains.size < 5) manualMains + number else manualMains
-                                        }
-                                    },
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                    Text(
-                                        text = number.toString().padStart(2, '0'),
-                                        color = if (isSelected) Color(0xFF111111) else Color.White,
-                                        fontWeight = FontWeight.Bold,
-                                        fontSize = 11.5.sp
-                                    )
-                                    Text(
-                                        text = if (isHot) "🔥" else if (isCold) "❄️" else "⚪",
-                                        fontSize = 9.5.sp
-                                    )
+                                    }
                                 }
-                            }
+                            )
                         }
                     }
 
@@ -711,53 +709,33 @@ fun GeneratorScreen(viewModel: EurojackpotViewModel) {
                         items((1..12).toList()) { number ->
                             val isSelected = manualEuros.contains(number)
                             val freqInfo = viewModel.getEuroFrequencyInfo(number)
-                            val isHot = freqInfo?.isHot == true
-                            val isCold = freqInfo?.isCold == true
 
-                            Box(
-                                modifier = Modifier.fillMaxWidth(),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Box(
-                                    modifier = Modifier
-                                        .size(36.dp)
-                                        .clip(CircleShape)
-                                        .background(
-                                            when {
-                                                isSelected -> Brush.radialGradient(listOf(Color(0xFFFFD700), Color(0xFFFF8F00)))
-                                                isHot -> Brush.radialGradient(listOf(Color(0xFFFF5722), Color(0xFFC62828)))
-                                                isCold -> Brush.radialGradient(listOf(Color(0xFF00E5FF), Color(0xFF0277BD)))
-                                                else -> Brush.radialGradient(listOf(Color(0xFFFFEE58), Color(0xFFFF8F00)))
+                            ManualBall(
+                                number = number,
+                                isSelected = isSelected,
+                                isHot = freqInfo?.isHot == true,
+                                isCold = freqInfo?.isCold == true,
+                                locked = manualEuros.size >= 2 && !isSelected,
+                                baseColors = Color(0xFFFFEE58) to Color(0xFFFF8F00),
+                                selectedColors = Color(0xFFFFD700) to Color(0xFFFF8F00),
+                                normalTextColor = Color(0xFF1A237E),
+                                fontSize = 11.5.sp,
+                                badgeFontSize = 8.5.sp,
+                                modifier = Modifier.size(36.dp),
+                                onTap = { wasSelected ->
+                                    manualEuros = if (wasSelected) {
+                                        manualEuros - number
+                                    } else if (manualEuros.size < 2) {
+                                        manualEuros + number
+                                    } else {
+                                        manualEuros.also {
+                                            scope.launch {
+                                                snackbarHostState.showSnackbar("Máximo 2 soles: desmarca uno primero")
                                             }
-                                        )
-                                        .border(
-                                            width = if (isSelected) 2.5.dp else 1.dp,
-                                            color = if (isSelected) Color(0xFFFF3D00) else Color.White.copy(alpha = 0.5f),
-                                            shape = CircleShape
-                                        )
-                                        .clickable {
-                                            manualEuros = if (isSelected) {
-                                                manualEuros - number
-                                            } else {
-                                                if (manualEuros.size < 2) manualEuros + number else manualEuros
-                                            }
-                                        },
-                                    contentAlignment = Alignment.Center
-                                ) {
-                                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                        Text(
-                                            text = number.toString().padStart(2, '0'),
-                                            color = if (isSelected || (!isHot && !isCold)) Color(0xFF1A237E) else Color.White,
-                                            fontWeight = FontWeight.Bold,
-                                            fontSize = 11.5.sp
-                                        )
-                                        Text(
-                                            text = if (isHot) "🔥" else if (isCold) "❄️" else "⚪",
-                                            fontSize = 8.5.sp
-                                        )
+                                        }
                                     }
                                 }
-                            }
+                            )
                         }
                     }
 
@@ -795,6 +773,98 @@ fun GeneratorScreen(viewModel: EurojackpotViewModel) {
                     }
                 }
             }
+        }
+    }
+}
+
+@Composable
+private fun ManualBall(
+    number: Int,
+    isSelected: Boolean,
+    isHot: Boolean,
+    isCold: Boolean,
+    locked: Boolean,
+    baseColors: Pair<Color, Color>,
+    selectedColors: Pair<Color, Color>,
+    normalTextColor: Color,
+    fontSize: TextUnit,
+    badgeFontSize: TextUnit,
+    modifier: Modifier = Modifier,
+    onTap: (wasSelected: Boolean) -> Unit
+) {
+    val haptic = LocalHapticFeedback.current
+
+    val scale by animateFloatAsState(
+        targetValue = if (isSelected) 1.1f else 1f,
+        animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessMedium),
+        label = "manualBallScale"
+    )
+    val alpha by animateFloatAsState(
+        targetValue = if (locked) 0.4f else 1f,
+        label = "manualBallAlpha"
+    )
+    val topColor by animateColorAsState(
+        targetValue = when {
+            isSelected -> selectedColors.first
+            isHot -> Color(0xFFFF5722)
+            isCold -> Color(0xFF00E5FF)
+            else -> baseColors.first
+        },
+        label = "manualBallTop"
+    )
+    val bottomColor by animateColorAsState(
+        targetValue = when {
+            isSelected -> selectedColors.second
+            isHot -> Color(0xFFC62828)
+            isCold -> Color(0xFF0277BD)
+            else -> baseColors.second
+        },
+        label = "manualBallBottom"
+    )
+    val borderWidth by animateDpAsState(
+        targetValue = if (isSelected) 2.5.dp else 1.dp,
+        label = "manualBallBorder"
+    )
+    val borderColor by animateColorAsState(
+        targetValue = if (isSelected) Color(0xFFFF3D00) else Color.White.copy(alpha = 0.5f),
+        label = "manualBallBorderColor"
+    )
+    val textColor by animateColorAsState(
+        targetValue = when {
+            isSelected -> Color(0xFF111111)
+            isHot || isCold -> Color.White
+            else -> normalTextColor
+        },
+        label = "manualBallText"
+    )
+
+    Box(
+        modifier = modifier
+            .graphicsLayer {
+                scaleX = scale
+                scaleY = scale
+                this.alpha = alpha
+            }
+            .clip(CircleShape)
+            .background(Brush.radialGradient(listOf(topColor, bottomColor)))
+            .border(width = borderWidth, color = borderColor, shape = CircleShape)
+            .clickable {
+                haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                onTap(isSelected)
+            },
+        contentAlignment = Alignment.Center
+    ) {
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Text(
+                text = number.toString().padStart(2, '0'),
+                color = textColor,
+                fontWeight = FontWeight.Bold,
+                fontSize = fontSize
+            )
+            Text(
+                text = if (isHot) "🔥" else if (isCold) "❄️" else "⚪",
+                fontSize = badgeFontSize
+            )
         }
     }
 }

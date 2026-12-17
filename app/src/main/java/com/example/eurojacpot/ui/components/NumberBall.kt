@@ -12,6 +12,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
@@ -60,6 +61,7 @@ fun NumberBall(
         Box(
             modifier = Modifier
                 .size(size)
+                .shadow(elevation = 2.dp, shape = CircleShape, clip = false)
                 .clip(CircleShape)
                 .background(backgroundBrush)
                 .border(
