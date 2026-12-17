@@ -14,6 +14,7 @@ import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
@@ -22,6 +23,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import com.example.eurojacpot.data.SecurityPrefs
 import com.example.eurojacpot.ui.screens.*
 import com.example.eurojacpot.ui.theme.EurojacpotTheme
 import com.example.eurojacpot.ui.viewmodel.EurojackpotViewModel
@@ -42,11 +44,19 @@ class MainActivity : ComponentActivity() {
         setContent {
             EurojacpotTheme {
                 val isUnlocked by viewModel.isUnlocked.collectAsState()
+                val securityPrefs = remember { SecurityPrefs(this) }
+                val introPending = remember { !securityPrefs.isIntroShown() }
+                var introFinished by rememberSaveable { mutableStateOf(false) }
 
-                if (!isUnlocked) {
-                    PinLockScreen(viewModel = viewModel)
-                } else {
-                    MainAppScreen(viewModel = viewModel)
+                when {
+                    !isUnlocked -> PinLockScreen(viewModel = viewModel)
+                    introPending && !introFinished -> IntroScreen(
+                        onFinish = {
+                            securityPrefs.setIntroShown()
+                            introFinished = true
+                        }
+                    )
+                    else -> MainAppScreen(viewModel = viewModel)
                 }
             }
         }

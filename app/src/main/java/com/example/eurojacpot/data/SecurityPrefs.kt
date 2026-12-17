@@ -21,4 +21,12 @@ class SecurityPrefs(context: Context) {
     fun clearPin() {
         prefs.edit().remove("user_pin").apply()
     }
+
+    fun isIntroShown(): Boolean {
+        return prefs.getBoolean("intro_shown", false)
+    }
+
+    fun setIntroShown() {
+        prefs.edit().putBoolean("intro_shown", true).apply()
+    }
 }
