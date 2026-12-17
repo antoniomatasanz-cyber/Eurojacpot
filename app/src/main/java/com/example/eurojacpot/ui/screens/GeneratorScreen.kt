@@ -24,6 +24,8 @@ import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.Saver
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -42,17 +44,22 @@ import com.example.eurojacpot.ui.viewmodel.GeneratedBet
 import com.example.eurojacpot.ui.viewmodel.GenerationMode
 import kotlinx.coroutines.launch
 
+private val IntSetSaver = Saver<Set<Int>, List<Int>>(
+    save = { it.toList() },
+    restore = { it.toSet() }
+)
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun GeneratorScreen(viewModel: EurojackpotViewModel) {
     val generatedBets by viewModel.generatedBets.collectAsState()
     var betCount by remember { mutableIntStateOf(1) }
     var selectedMode by remember { mutableStateOf(GenerationMode.RANDOM) }
-    var activeTab by remember { mutableIntStateOf(0) } // 0: Auto Generator, 1: Manual Ticket
+    var activeTab by rememberSaveable { mutableIntStateOf(0) } // 0: Auto Generator, 1: Manual Ticket
 
-    // Manual Ticket selection state
-    var manualMains by remember { mutableStateOf(setOf<Int>()) }
-    var manualEuros by remember { mutableStateOf(setOf<Int>()) }
+    // Manual Ticket selection state (survives navigation to other tabs)
+    var manualMains by rememberSaveable(stateSaver = IntSetSaver) { mutableStateOf(setOf<Int>()) }
+    var manualEuros by rememberSaveable(stateSaver = IntSetSaver) { mutableStateOf(setOf<Int>()) }
 
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
