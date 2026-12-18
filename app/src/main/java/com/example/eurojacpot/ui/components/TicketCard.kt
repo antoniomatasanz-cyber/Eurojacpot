@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -16,24 +15,20 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.DrawScope
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
 /**
- * A lottery-ticket styled card: gradient border, tinted header strip,
- * perforated divider with side notches and optional barcode footer.
+ * A lottery-ticket styled card: gradient border, tinted header strip and
+ * perforated divider with side notches.
  */
 @Composable
 fun TicketCard(
     modifier: Modifier = Modifier,
     header: (@Composable () -> Unit)? = null,
-    showBarcode: Boolean = false,
-    barcodeSeed: Int = 0,
     contentSpacing: Arrangement.Vertical = Arrangement.spacedBy(8.dp),
     content: @Composable ColumnScope.() -> Unit
 ) {
@@ -76,15 +71,6 @@ fun TicketCard(
             verticalArrangement = contentSpacing,
             content = content
         )
-
-        if (showBarcode) {
-            TicketBarcode(
-                seed = barcodeSeed,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(start = 16.dp, end = 16.dp, bottom = 10.dp)
-            )
-        }
     }
 }
 
@@ -119,44 +105,4 @@ private fun DrawScope.drawPerforation(notchColor: Color, dashColor: Color) {
     val notchRadius = 6.dp.toPx()
     drawCircle(color = notchColor, radius = notchRadius, center = Offset(0f, centerY))
     drawCircle(color = notchColor, radius = notchRadius, center = Offset(size.width, centerY))
-}
-
-@Composable
-fun TicketBarcode(
-    seed: Int,
-    modifier: Modifier = Modifier,
-    height: Dp = 22.dp
-) {
-    val barColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.8f)
-
-    Canvas(
-        modifier = modifier
-            .fillMaxWidth()
-            .height(height)
-    ) {
-        drawBarcode(seed, barColor)
-    }
-}
-
-private fun DrawScope.drawBarcode(seed: Int, color: Color) {
-    val gap = 2.4.dp.toPx()
-    var x = 0f
-    var i = 0
-    val limit = size.width
-
-    while (x < limit) {
-        val widthFactor = ((seed * (i + 13) + i * i * 7 + 5) % 4) + 1
-        val barWidth = widthFactor * 1.3.dp.toPx()
-        val remaining = limit - x
-        val clamped = if (barWidth > remaining) remaining else barWidth
-        if (clamped <= 0f) break
-
-        drawRect(
-            color = color,
-            topLeft = Offset(x, 0f),
-            size = Size(clamped, size.height)
-        )
-        x += clamped + gap * (((seed + i * 29) % 2) + 1)
-        i++
-    }
 }

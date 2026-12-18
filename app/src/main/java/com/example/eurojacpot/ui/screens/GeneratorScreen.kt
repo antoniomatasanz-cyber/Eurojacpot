@@ -393,8 +393,6 @@ fun GeneratorScreen(viewModel: EurojackpotViewModel) {
 
                             TicketCard(
                                 modifier = Modifier.fillMaxWidth(),
-                                showBarcode = true,
-                                barcodeSeed = bet.mainNumbers.hashCode() + bet.euroNumbers.hashCode() * 31,
                                 header = {
                                     Row(
                                         modifier = Modifier.fillMaxWidth(),
