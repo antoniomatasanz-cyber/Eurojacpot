@@ -52,6 +52,7 @@ fun BiometricLockScreen(viewModel: EurojackpotViewModel) {
         BiometricPrompt.PromptInfo.Builder()
             .setTitle("Eurojacpot bloqueado")
             .setSubtitle("Verifica tu identidad con tu huella dactilar")
+            .setNegativeButtonText("Cancelar")
             .setAllowedAuthenticators(BiometricManager.Authenticators.BIOMETRIC_STRONG)
             .build()
     }
