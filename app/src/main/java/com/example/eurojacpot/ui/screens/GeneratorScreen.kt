@@ -451,7 +451,9 @@ fun GeneratorScreen(viewModel: EurojackpotViewModel) {
                                             isEuro = false,
                                             size = 30.dp,
                                             isHot = info?.isHot == true,
-                                            isCold = info?.isCold == true
+                                            isCold = info?.isCold == true,
+                                            frequency = info?.count,
+                                            compactFrequency = true
                                         )
                                     }
                                     Text(
@@ -466,7 +468,9 @@ fun GeneratorScreen(viewModel: EurojackpotViewModel) {
                                             isEuro = true,
                                             size = 30.dp,
                                             isHot = info?.isHot == true,
-                                            isCold = info?.isCold == true
+                                            isCold = info?.isCold == true,
+                                            frequency = info?.count,
+                                            compactFrequency = true
                                         )
                                     }
                                 }

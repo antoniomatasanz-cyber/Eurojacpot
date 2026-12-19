@@ -27,7 +27,8 @@ fun NumberBall(
     size: Dp = 44.dp,
     isHot: Boolean = false,
     isCold: Boolean = false,
-    frequency: Int? = null
+    frequency: Int? = null,
+    compactFrequency: Boolean = false
 ) {
     // Distinct background colors so the number is 100% clean and unobstructed
     val backgroundBrush = when {
@@ -89,7 +90,24 @@ fun NumberBall(
             else -> ""
         }
 
-        if (badgeText.isNotEmpty()) {
+        if (compactFrequency) {
+            // Tiny frequency label that keeps uniform height across balls in a row
+            Text(
+                text = when {
+                    frequency == null -> "–"
+                    isHot -> "🔥$frequency"
+                    isCold -> "❄️$frequency"
+                    else -> "${frequency}x"
+                },
+                fontSize = 8.sp,
+                fontWeight = FontWeight.Bold,
+                color = when {
+                    isHot -> Color(0xFFFF8A80)
+                    isCold -> Color(0xFF80DEEA)
+                    else -> MaterialTheme.colorScheme.onSurfaceVariant
+                }
+            )
+        } else if (badgeText.isNotEmpty()) {
             Surface(
                 shape = RoundedCornerShape(6.dp),
                 color = when {
