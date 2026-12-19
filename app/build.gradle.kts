@@ -53,6 +53,8 @@ dependencies {
     implementation(libs.androidx.room.ktx)
     ksp(libs.androidx.room.compiler)
     implementation(libs.androidx.navigation.compose)
+    implementation("androidx.biometric:biometric-ktx:1.2.0-alpha05")
+    implementation("androidx.fragment:fragment-ktx:1.8.5")
     
     // Firebase BoM & Firestore for Cloud Sorteos Database Sync
     implementation(platform("com.google.firebase:firebase-bom:33.8.0"))

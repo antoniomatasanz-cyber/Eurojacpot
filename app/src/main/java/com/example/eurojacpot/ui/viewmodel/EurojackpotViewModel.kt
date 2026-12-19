@@ -9,7 +9,6 @@ import com.example.eurojacpot.data.EurojackpotRemoteDataSource
 import com.example.eurojacpot.data.EurojackpotRepository
 import com.example.eurojacpot.data.RemoteDraw
 import com.example.eurojacpot.data.SavedBetEntity
-import com.example.eurojacpot.data.SecurityPrefs
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -35,15 +34,6 @@ enum class UpdateSource(val label: String, val url: String, val sourceName: Stri
     AUTO("Todas las fuentes (Auto)", "https://www.euro-jackpot.net/es/resultados", "Multifuente")
 }
 
-enum class PinState {
-    CREATE_INITIAL,
-    CONFIRM_INITIAL,
-    ENTER_UNLOCK,
-    CHANGE_OLD,
-    CHANGE_NEW,
-    CHANGE_CONFIRM
-}
-
 data class GeneratedBet(
     val mainNumbers: List<Int>,
     val euroNumbers: List<Int>,
@@ -63,29 +53,9 @@ data class NumberFrequency(
 class EurojackpotViewModel(application: Application) : AndroidViewModel(application) {
     private val database = EurojackpotDatabase.getDatabase(application)
     private val repository = EurojackpotRepository(database.savedBetDao(), database.drawDao())
-    private val securityPrefs = SecurityPrefs(application)
 
     private val _isUnlocked = MutableStateFlow(false)
     val isUnlocked: StateFlow<Boolean> = _isUnlocked.asStateFlow()
-
-    private val _isPinConfigured = MutableStateFlow(securityPrefs.isPinConfigured())
-    val isPinConfigured: StateFlow<Boolean> = _isPinConfigured.asStateFlow()
-
-    private val _pinState = MutableStateFlow(
-        if (securityPrefs.isPinConfigured()) PinState.ENTER_UNLOCK else PinState.CREATE_INITIAL
-    )
-    val pinState: StateFlow<PinState> = _pinState.asStateFlow()
-
-    private val _pinMessage = MutableStateFlow(
-        if (securityPrefs.isPinConfigured()) "Introduce tu PIN de seguridad" else "Crea tu PIN de seguridad (4 dígitos)"
-    )
-    val pinMessage: StateFlow<String> = _pinMessage.asStateFlow()
-
-    private val _pinError = MutableStateFlow(false)
-    val pinError: StateFlow<Boolean> = _pinError.asStateFlow()
-
-    private var tempPinBuffer: String = ""
-    private var oldPinBuffer: String = ""
 
     private val _generatedBets = MutableStateFlow<List<GeneratedBet>>(emptyList())
     val generatedBets: StateFlow<List<GeneratedBet>> = _generatedBets.asStateFlow()
@@ -246,101 +216,12 @@ class EurojackpotViewModel(application: Application) : AndroidViewModel(applicat
         calculateFrequencies(updatedList)
     }
 
-    fun submitPin(pin: String) {
-        when (_pinState.value) {
-            PinState.CREATE_INITIAL -> {
-                if (pin.length == 4) {
-                    tempPinBuffer = pin
-                    _pinState.value = PinState.CONFIRM_INITIAL
-                    _pinMessage.value = "Confirma tu PIN de seguridad"
-                    _pinError.value = false
-                }
-            }
-            PinState.CONFIRM_INITIAL -> {
-                if (pin == tempPinBuffer) {
-                    securityPrefs.setPin(pin)
-                    _isPinConfigured.value = true
-                    _isUnlocked.value = true
-                    _pinError.value = false
-                    _pinState.value = PinState.ENTER_UNLOCK
-                    _pinMessage.value = "Introduce tu PIN"
-                } else {
-                    _pinError.value = true
-                    _pinMessage.value = "Los PINs no coinciden. Vuelve a crearlo."
-                    _pinState.value = PinState.CREATE_INITIAL
-                    tempPinBuffer = ""
-                }
-            }
-            PinState.ENTER_UNLOCK -> {
-                val correctPin = securityPrefs.getPin()
-                if (pin == correctPin) {
-                    _isUnlocked.value = true
-                    _pinError.value = false
-                } else {
-                    _pinError.value = true
-                    _pinMessage.value = "PIN incorrecto. Inténtalo de nuevo."
-                }
-            }
-            PinState.CHANGE_OLD -> {
-                val correctPin = securityPrefs.getPin()
-                if (pin == correctPin) {
-                    oldPinBuffer = pin
-                    _pinState.value = PinState.CHANGE_NEW
-                    _pinMessage.value = "Introduce el nuevo PIN (4 dígitos)"
-                    _pinError.value = false
-                } else {
-                    _pinError.value = true
-                    _pinMessage.value = "PIN actual incorrecto"
-                }
-            }
-            PinState.CHANGE_NEW -> {
-                if (pin.length == 4) {
-                    tempPinBuffer = pin
-                    _pinState.value = PinState.CHANGE_CONFIRM
-                    _pinMessage.value = "Confirma el nuevo PIN"
-                    _pinError.value = false
-                }
-            }
-            PinState.CHANGE_CONFIRM -> {
-                if (pin == tempPinBuffer) {
-                    securityPrefs.setPin(pin)
-                    _pinError.value = false
-                    _pinState.value = PinState.ENTER_UNLOCK
-                    _pinMessage.value = "¡PIN cambiado con éxito! Introduce tu PIN"
-                } else {
-                    _pinError.value = true
-                    _pinMessage.value = "No coinciden. Introduce nuevo PIN"
-                    _pinState.value = PinState.CHANGE_NEW
-                }
-            }
-        }
-    }
-
-    fun startChangePin() {
-        _pinState.value = PinState.CHANGE_OLD
-        _pinMessage.value = "Introduce tu PIN actual"
-        _pinError.value = false
-        _isUnlocked.value = false
-    }
-
-    fun cancelChangePin() {
-        if (_isPinConfigured.value) {
-            _pinState.value = PinState.ENTER_UNLOCK
-            _pinMessage.value = "Introduce tu PIN"
-            _isUnlocked.value = true
-        }
+    fun unlockWithBiometric() {
+        _isUnlocked.value = true
     }
 
     fun lockApp() {
-        if (_isPinConfigured.value) {
-            _pinState.value = PinState.ENTER_UNLOCK
-            _pinMessage.value = "Introduce tu PIN"
-        } else {
-            _pinState.value = PinState.CREATE_INITIAL
-            _pinMessage.value = "Crea tu PIN de seguridad (4 dígitos)"
-        }
         _isUnlocked.value = false
-        _pinError.value = false
     }
 
     fun getMainFrequencyInfo(number: Int): NumberFrequency? {
