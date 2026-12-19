@@ -386,7 +386,7 @@ fun GeneratorScreen(viewModel: EurojackpotViewModel) {
 
                     LazyColumn(
                         modifier = Modifier.weight(1f).fillMaxWidth(),
-                        verticalArrangement = Arrangement.spacedBy(10.dp)
+                        verticalArrangement = Arrangement.spacedBy(6.dp)
                     ) {
                         items(generatedBets) { bet ->
                             var isSaved by remember { mutableStateOf(false) }
@@ -439,48 +439,34 @@ fun GeneratorScreen(viewModel: EurojackpotViewModel) {
                                     }
                                 }
                             ) {
-                                Text(
-                                    text = "Principales (1-50):",
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = MaterialTheme.colorScheme.outline
-                                )
-
                                 Row(
                                     modifier = Modifier.fillMaxWidth(),
-                                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                                    verticalAlignment = Alignment.CenterVertically
                                 ) {
                                     bet.mainNumbers.forEach { num ->
                                         val info = viewModel.getMainFrequencyInfo(num)
                                         NumberBall(
                                             number = num,
                                             isEuro = false,
-                                            size = 36.dp,
+                                            size = 30.dp,
                                             isHot = info?.isHot == true,
-                                            isCold = info?.isCold == true,
-                                            frequency = info?.count
+                                            isCold = info?.isCold == true
                                         )
                                     }
-                                }
-
-                                Text(
-                                    text = "Soles / Estrellas (1-12):",
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = MaterialTheme.colorScheme.outline
-                                )
-
-                                Row(
-                                    modifier = Modifier.fillMaxWidth(),
-                                    horizontalArrangement = Arrangement.spacedBy(6.dp)
-                                ) {
+                                    Text(
+                                        text = "+",
+                                        fontWeight = FontWeight.ExtraBold,
+                                        color = MaterialTheme.colorScheme.primary
+                                    )
                                     bet.euroNumbers.forEach { num ->
                                         val info = viewModel.getEuroFrequencyInfo(num)
                                         NumberBall(
                                             number = num,
                                             isEuro = true,
-                                            size = 36.dp,
+                                            size = 30.dp,
                                             isHot = info?.isHot == true,
-                                            isCold = info?.isCold == true,
-                                            frequency = info?.count
+                                            isCold = info?.isCold == true
                                         )
                                     }
                                 }
