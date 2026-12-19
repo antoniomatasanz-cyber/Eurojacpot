@@ -59,11 +59,11 @@ fun VerifyBetsScreen(viewModel: EurojackpotViewModel) {
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
             ) {
                 Text(
-                    text = "Comparamos cada apuesta guardada con todos los sorteos y te mostramos " +
-                        "sus mejores coincidencias: 5 principales + 2 soles es el premio mayor.",
+                    text = "Solo comparamos cada apuesta con los sorteos celebrados desde que la " +
+                        "guardaste. 5 principales + 2 soles es el premio mayor.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(12.dp)
+                    modifier = Modifier.padding(8.dp)
                 )
             }
 
@@ -117,12 +117,17 @@ private fun BetVerificationCard(
         bet.euroNumbers.split(",").mapNotNull { it.trim().toIntOrNull() }.toSet()
     }
 
-    val best = remember(bet, parsedDraws) {
+    // Only draws held since the bet was saved count towards verification
+    val futureDraws = remember(bet, parsedDraws) {
+        parsedDraws.filter { it.first >= bet.timestamp }
+    }
+
+    val best = remember(bet, futureDraws) {
         var bestScore = -1
         var m = 0
         var e = 0
         var date: Long? = null
-        parsedDraws.forEach { (drawDate, drawMains, drawEuros) ->
+        futureDraws.forEach { (drawDate, drawMains, drawEuros) ->
             val mainMatches = mains.intersect(drawMains).size
             val euroMatches = euros.intersect(drawEuros).size
             val score = mainMatches * 100 + euroMatches
@@ -145,6 +150,7 @@ private fun BetVerificationCard(
 
     TicketCard(
         modifier = Modifier.fillMaxWidth(),
+        contentSpacing = Arrangement.spacedBy(4.dp),
         header = {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -163,7 +169,7 @@ private fun BetVerificationCard(
                     else MaterialTheme.colorScheme.secondaryContainer
                 ) {
                     Text(
-                        text = if (jackpot) "JACKPOT" else "$bestMain/5 + $bestEuro/2",
+                        text = if (jackpot) "JACKPOT" else if (bestDate == null) "Pendiente" else "$bestMain/5 + $bestEuro/2",
                         style = MaterialTheme.typography.labelSmall,
                         fontWeight = FontWeight.ExtraBold,
                         modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
@@ -179,7 +185,7 @@ private fun BetVerificationCard(
             horizontalArrangement = Arrangement.spacedBy(6.dp)
         ) {
             mains.forEach { num ->
-                NumberBall(number = num, isEuro = false, size = 30.dp)
+                NumberBall(number = num, isEuro = false, size = 26.dp)
             }
         }
         Row(
@@ -187,11 +193,9 @@ private fun BetVerificationCard(
             horizontalArrangement = Arrangement.spacedBy(6.dp)
         ) {
             euros.forEach { num ->
-                NumberBall(number = num, isEuro = true, size = 30.dp)
+                NumberBall(number = num, isEuro = true, size = 26.dp)
             }
         }
-
-        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
 
         if (jackpot) {
             Text(
@@ -205,10 +209,9 @@ private fun BetVerificationCard(
         }
         Text(
             text = if (bestDate != null) {
-                "Mejor coincidencia: $bestMain principales + $bestEuro soles\n" +
-                    "Sorteo del ${dateFormat.format(Date(bestDate))}"
+                "Mejor: $bestMain principales + $bestEuro soles · ${dateFormat.format(Date(bestDate))}"
             } else {
-                "Sin sorteos disponibles para comparar"
+                "Aún no hay sorteos desde que guardaste esta apuesta"
             },
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
