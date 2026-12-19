@@ -24,18 +24,23 @@ import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.FragmentActivity
 import com.example.eurojacpot.R
+import com.example.eurojacpot.data.KeystoreAuth
 import com.example.eurojacpot.ui.theme.GoldBright
 import com.example.eurojacpot.ui.theme.GoldPrimary
 import com.example.eurojacpot.ui.viewmodel.EurojackpotViewModel
 
 /**
- * Lock screen that protects the app with the device's fingerprint
- * (or face) biometrics instead of a custom PIN.
+ * Lock screen protected by biometrics bound to an Android Keystore key.
+ * First run configures the key and encrypts the unlock token; afterwards
+ * unlocking requires decrypting that token through a BiometricPrompt
+ * CryptoObject, which the Keystore only releases after fresh biometrics.
  */
 @Composable
 fun BiometricLockScreen(viewModel: EurojackpotViewModel) {
     val context = LocalContext.current
+    val keystoreAuth = remember { KeystoreAuth(context) }
     var errorMessage by remember { mutableStateOf<String?>(null) }
+    var isSetup by remember { mutableStateOf(!keystoreAuth.isConfigured()) }
 
     val canUseBiometric = remember {
         BiometricManager.from(context)
@@ -60,7 +65,22 @@ fun BiometricLockScreen(viewModel: EurojackpotViewModel) {
             ContextCompat.getMainExecutor(context),
             object : BiometricPrompt.AuthenticationCallback() {
                 override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult) {
-                    viewModel.unlockWithBiometric()
+                    try {
+                        val cipher = result.cryptoObject?.cipher
+                        when {
+                            isSetup && cipher != null -> {
+                                keystoreAuth.saveEncryptedToken(cipher)
+                                isSetup = false
+                                viewModel.unlockWithBiometric()
+                            }
+                            cipher != null && keystoreAuth.verifyUnlocked(cipher) -> {
+                                viewModel.unlockWithBiometric()
+                            }
+                            else -> errorMessage = "No se pudo verificar la identidad."
+                        }
+                    } catch (e: Exception) {
+                        errorMessage = "Error de seguridad: ${e.message}"
+                    }
                 }
 
                 override fun onAuthenticationError(errorCode: Int, errString: CharSequence) {
@@ -74,9 +94,28 @@ fun BiometricLockScreen(viewModel: EurojackpotViewModel) {
         )
     }
 
+    fun startAuthentication() {
+        errorMessage = null
+        try {
+            keystoreAuth.ensureKey()
+            val cipher = if (isSetup) {
+                keystoreAuth.newEncryptCipher()
+            } else {
+                keystoreAuth.newDecryptCipher()
+            }
+            if (cipher == null) {
+                errorMessage = "La configuración de seguridad no es válida. Reinstala la app."
+                return
+            }
+            biometricPrompt.authenticate(promptInfo, BiometricPrompt.CryptoObject(cipher))
+        } catch (e: Exception) {
+            errorMessage = "No se pudo iniciar la verificación: ${e.message}"
+        }
+    }
+
     LaunchedEffect(canUseBiometric) {
         if (canUseBiometric) {
-            biometricPrompt.authenticate(promptInfo)
+            startAuthentication()
         }
     }
 
@@ -110,9 +149,10 @@ fun BiometricLockScreen(viewModel: EurojackpotViewModel) {
                 )
             )
             Text(
-                text = "Aplicación protegida",
+                text = if (isSetup) "Configurando protección con Android Keystore" else "Aplicación protegida",
                 style = MaterialTheme.typography.bodyMedium,
-                color = Color(0xFF9AA5D1)
+                color = Color(0xFF9AA5D1),
+                textAlign = TextAlign.Center
             )
 
             if (canUseBiometric) {
@@ -125,7 +165,7 @@ fun BiometricLockScreen(viewModel: EurojackpotViewModel) {
                     )
                 }
                 Button(
-                    onClick = { biometricPrompt.authenticate(promptInfo) },
+                    onClick = { startAuthentication() },
                     modifier = Modifier.fillMaxWidth().height(50.dp),
                     shape = MaterialTheme.shapes.medium
                 ) {
@@ -135,7 +175,10 @@ fun BiometricLockScreen(viewModel: EurojackpotViewModel) {
                         modifier = Modifier.size(18.dp)
                     )
                     Spacer(modifier = Modifier.width(8.dp))
-                    Text("Desbloquear con huella", fontWeight = FontWeight.ExtraBold)
+                    Text(
+                        text = if (isSetup) "Activar huella segura" else "Desbloquear con huella",
+                        fontWeight = FontWeight.ExtraBold
+                    )
                 }
             } else {
                 Text(
