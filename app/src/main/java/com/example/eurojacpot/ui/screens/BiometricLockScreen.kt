@@ -80,12 +80,12 @@ fun BiometricLockScreen(viewModel: EurojackpotViewModel) {
                             else -> errorMessage = "No se pudo verificar la identidad."
                         }
                     } catch (e: Exception) {
-                        errorMessage = "Error de seguridad: ${e.message}"
+                        errorMessage = "Error de seguridad: ${e.message ?: "error desconocido"}"
                     }
                 }
 
                 override fun onAuthenticationError(errorCode: Int, errString: CharSequence) {
-                    errorMessage = errString.toString()
+                    errorMessage = errString?.toString() ?: "Error al verificar la huella"
                 }
 
                 override fun onAuthenticationFailed() {
@@ -110,7 +110,14 @@ fun BiometricLockScreen(viewModel: EurojackpotViewModel) {
             }
             biometricPrompt.authenticate(promptInfo, BiometricPrompt.CryptoObject(cipher))
         } catch (e: Exception) {
-            errorMessage = "No se pudo iniciar la verificación: ${e.message}"
+            val detail = e.message ?: "error desconocido"
+            errorMessage = if (isSetup) {
+                "No se pudo preparar la seguridad: $detail. " +
+                    "Si la app está en una Carpeta Segura de Samsung, la huella debe registrarse " +
+                    "dentro de esa carpeta, o usa la app fuera de ella."
+            } else {
+                "No se pudo iniciar la verificación: $detail"
+            }
         }
     }
 
@@ -184,7 +191,8 @@ fun BiometricLockScreen(viewModel: EurojackpotViewModel) {
             } else {
                 Text(
                     text = "No hay una huella dactilar configurada en este teléfono. " +
-                        "Añade una desde los ajustes del sistema para proteger la app.",
+                        "Añade una desde los ajustes del sistema para proteger la app. " +
+                        "Si usas Carpeta Segura de Samsung, regístrala también dentro de esa carpeta.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.error,
                     textAlign = TextAlign.Center
