@@ -5,6 +5,7 @@ import android.os.Build
 import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyProperties
 import android.util.Base64
+import android.util.Log
 import java.security.KeyStore
 import javax.crypto.Cipher
 import javax.crypto.KeyGenerator
@@ -53,6 +54,7 @@ class KeystoreAuth(context: Context) {
                 generateKey(strongBox, authType)
                 return
             } catch (e: Exception) {
+                Log.w("Eurojacpot", "Fallo generar clave strongBox=$strongBox authType=$authType", e)
                 lastError = e
             }
         }

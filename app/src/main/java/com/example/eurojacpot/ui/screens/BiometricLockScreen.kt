@@ -2,6 +2,7 @@ package com.example.eurojacpot.ui.screens
 
 import android.content.Context
 import android.content.ContextWrapper
+import android.util.Log
 import androidx.biometric.BiometricManager
 import androidx.biometric.BiometricPrompt
 import androidx.compose.foundation.Image
@@ -80,7 +81,8 @@ fun BiometricLockScreen(viewModel: EurojackpotViewModel) {
                             else -> errorMessage = "No se pudo verificar la identidad."
                         }
                     } catch (e: Exception) {
-                        errorMessage = "Error de seguridad: ${e.message ?: "error desconocido"}"
+                        Log.e("Eurojacpot", "Error en callback biometrico", e)
+                        errorMessage = "Error de seguridad: ${e.javaClass.simpleName}: ${e.message ?: "sin mensaje"}"
                     }
                 }
 
@@ -110,7 +112,8 @@ fun BiometricLockScreen(viewModel: EurojackpotViewModel) {
             }
             biometricPrompt.authenticate(promptInfo, BiometricPrompt.CryptoObject(cipher))
         } catch (e: Exception) {
-            val detail = e.message ?: "error desconocido"
+            Log.e("Eurojacpot", "Error al iniciar autenticacion", e)
+            val detail = "${e.javaClass.simpleName}: ${e.message ?: "sin mensaje"}"
             errorMessage = if (isSetup) {
                 "No se pudo preparar la seguridad: $detail. " +
                     "Si la app está en una Carpeta Segura de Samsung, la huella debe registrarse " +
