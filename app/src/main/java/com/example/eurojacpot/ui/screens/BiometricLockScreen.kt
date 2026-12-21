@@ -2,6 +2,8 @@ package com.example.eurojacpot.ui.screens
 
 import android.content.Context
 import android.content.ContextWrapper
+import android.os.Process
+import android.security.KeyStoreException
 import android.util.Log
 import androidx.biometric.BiometricManager
 import androidx.biometric.BiometricPrompt
@@ -29,6 +31,7 @@ import com.example.eurojacpot.data.KeystoreAuth
 import com.example.eurojacpot.ui.theme.GoldBright
 import com.example.eurojacpot.ui.theme.GoldPrimary
 import com.example.eurojacpot.ui.viewmodel.EurojackpotViewModel
+import javax.crypto.IllegalBlockSizeException
 
 /**
  * Lock screen protected by biometrics bound to an Android Keystore key.
@@ -42,6 +45,11 @@ fun BiometricLockScreen(viewModel: EurojackpotViewModel) {
     val keystoreAuth = remember { KeystoreAuth(context) }
     var errorMessage by remember { mutableStateOf<String?>(null) }
     var isSetup by remember { mutableStateOf(!keystoreAuth.isConfigured()) }
+
+    // Secure Folder and other secondary users restrict biometric-bound Keystore
+    // operations, so there we use a plain biometric prompt instead.
+    val isSecondaryUser = remember { Process.myUid() / 100000 != 0 }
+    var plainMode by remember { mutableStateOf(isSecondaryUser) }
 
     val canUseBiometric = remember {
         BiometricManager.from(context)
@@ -67,6 +75,11 @@ fun BiometricLockScreen(viewModel: EurojackpotViewModel) {
             ContextCompat.getMainExecutor(context),
             object : BiometricPrompt.AuthenticationCallback() {
                 override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult) {
+                    if (plainMode) {
+                        Log.i("Eurojacpot", "Desbloqueo biometrico simple exitoso")
+                        viewModel.unlockWithBiometric()
+                        return
+                    }
                     try {
                         val cipher = result.cryptoObject?.cipher
                         when {
@@ -82,7 +95,14 @@ fun BiometricLockScreen(viewModel: EurojackpotViewModel) {
                         }
                     } catch (e: Exception) {
                         Log.e("Eurojacpot", "Error en callback biometrico", e)
-                        errorMessage = "Error de seguridad: ${e.javaClass.simpleName}: ${e.message ?: "sin mensaje"}"
+                        if (e is IllegalBlockSizeException || e is KeyStoreException) {
+                            // Keystore rejected the auth-bound operation (e.g. Secure Folder)
+                            plainMode = true
+                            errorMessage = "Keystore no disponible en este espacio. " +
+                                "Verificación biométrica simple activada: pulsa 'Desbloquear con huella' de nuevo."
+                        } else {
+                            errorMessage = "Error de seguridad: ${e.javaClass.simpleName}: ${e.message ?: "sin mensaje"}"
+                        }
                     }
                 }
 
@@ -99,6 +119,15 @@ fun BiometricLockScreen(viewModel: EurojackpotViewModel) {
 
     fun startAuthentication() {
         errorMessage = null
+        if (plainMode) {
+            try {
+                biometricPrompt.authenticate(promptInfo)
+            } catch (e: Exception) {
+                Log.e("Eurojacpot", "Error al iniciar autenticacion simple", e)
+                errorMessage = "No se pudo abrir la verificación de huella: ${e.message ?: "sin mensaje"}"
+            }
+            return
+        }
         try {
             keystoreAuth.ensureKey()
             val cipher = if (isSetup) {
@@ -113,13 +142,13 @@ fun BiometricLockScreen(viewModel: EurojackpotViewModel) {
             biometricPrompt.authenticate(promptInfo, BiometricPrompt.CryptoObject(cipher))
         } catch (e: Exception) {
             Log.e("Eurojacpot", "Error al iniciar autenticacion", e)
-            val detail = "${e.javaClass.simpleName}: ${e.message ?: "sin mensaje"}"
-            errorMessage = if (isSetup) {
-                "No se pudo preparar la seguridad: $detail. " +
-                    "Si la app está en una Carpeta Segura de Samsung, la huella debe registrarse " +
-                    "dentro de esa carpeta, o usa la app fuera de ella."
+            if (isSetup) {
+                plainMode = true
+                errorMessage = "Keystore no disponible en este espacio. " +
+                    "Verificación biométrica simple activada: pulsa 'Desbloquear con huella' de nuevo."
             } else {
-                "No se pudo iniciar la verificación: $detail"
+                val detail = "${e.javaClass.simpleName}: ${e.message ?: "sin mensaje"}"
+                errorMessage = "No se pudo iniciar la verificación: $detail"
             }
         }
     }
@@ -160,7 +189,11 @@ fun BiometricLockScreen(viewModel: EurojackpotViewModel) {
                 )
             )
             Text(
-                text = if (isSetup) "Configurando protección con Android Keystore" else "Aplicación protegida",
+                text = when {
+                    plainMode -> "Verificación biométrica simple (modo compatible)"
+                    isSetup -> "Configurando protección con Android Keystore"
+                    else -> "Aplicación protegida"
+                },
                 style = MaterialTheme.typography.bodyMedium,
                 color = Color(0xFF9AA5D1),
                 textAlign = TextAlign.Center
@@ -187,7 +220,7 @@ fun BiometricLockScreen(viewModel: EurojackpotViewModel) {
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
-                        text = if (isSetup) "Activar huella segura" else "Desbloquear con huella",
+                        text = if (!plainMode && isSetup) "Activar huella segura" else "Desbloquear con huella",
                         fontWeight = FontWeight.ExtraBold
                     )
                 }
