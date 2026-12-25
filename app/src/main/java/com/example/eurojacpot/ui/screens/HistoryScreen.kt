@@ -235,19 +235,6 @@ fun HistoryScreen(viewModel: EurojackpotViewModel) {
                 )
             }
 
-            // Button to open manual entry / correction dialog
-            Button(
-                onClick = { showAddDialog = true },
-                modifier = Modifier.fillMaxWidth().height(38.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.secondaryContainer, contentColor = MaterialTheme.colorScheme.onSecondaryContainer)
-            ) {
-                Text(
-                    text = "✏️ Introducir / Corregir Sorteo Manualmente",
-                    style = MaterialTheme.typography.labelSmall,
-                    fontWeight = FontWeight.Bold
-                )
-            }
-
             // Legend for Hot/Cold balls
             Card(
                 modifier = Modifier.fillMaxWidth(),
