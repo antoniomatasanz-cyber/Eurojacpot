@@ -2,6 +2,9 @@ package com.example.eurojacpot.data
 
 import android.content.Context
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
 import java.net.HttpURLConnection
@@ -36,30 +39,39 @@ object EurojackpotRemoteDataSource {
 
     private val utcTimeZone: TimeZone = TimeZone.getTimeZone("UTC")
 
+    private val isoDateParser = object : ThreadLocal<SimpleDateFormat>() {
+        override fun initialValue(): SimpleDateFormat = SimpleDateFormat("yyyy-MM-dd", Locale.US).apply {
+            timeZone = utcTimeZone
+            isLenient = false
+        }
+    }
+
+    private val isoDateFormatter = object : ThreadLocal<SimpleDateFormat>() {
+        override fun initialValue(): SimpleDateFormat = SimpleDateFormat("yyyy-MM-dd", Locale.US).apply {
+            timeZone = utcTimeZone
+        }
+    }
+
+    private val displayDateFormatter = object : ThreadLocal<SimpleDateFormat>() {
+        override fun initialValue(): SimpleDateFormat = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault()).apply {
+            timeZone = utcTimeZone
+        }
+    }
+
     fun parseIsoDateToUtcMillis(isoDate: String): Long? {
         return try {
-            val sdf = SimpleDateFormat("yyyy-MM-dd", Locale.US).apply {
-                timeZone = utcTimeZone
-                isLenient = false
-            }
-            sdf.parse(isoDate.trim())?.time
+            isoDateParser.get()?.parse(isoDate.trim())?.time
         } catch (_: Exception) {
             null
         }
     }
 
     fun formatUtcMillisToIso(millis: Long): String {
-        val sdf = SimpleDateFormat("yyyy-MM-dd", Locale.US).apply {
-            timeZone = utcTimeZone
-        }
-        return sdf.format(millis)
+        return isoDateFormatter.get()?.format(millis) ?: ""
     }
 
     fun formatUtcMillisToDisplay(millis: Long): String {
-        val sdf = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault()).apply {
-            timeZone = utcTimeZone
-        }
-        return sdf.format(millis)
+        return displayDateFormatter.get()?.format(millis) ?: ""
     }
 
     suspend fun loadBundledDraws(context: Context): List<RemoteDraw> = withContext(Dispatchers.IO) {
@@ -77,26 +89,21 @@ object EurojackpotRemoteDataSource {
         fetchOnce: Boolean = true,
         includeArchiveYears: Boolean = false
     ): SyncFetchResult = withContext(Dispatchers.IO) {
-        val merged = linkedMapOf<String, RemoteDraw>()
-        val succeeded = mutableListOf<String>()
-        val errors = mutableListOf<String>()
+        coroutineScope {
+            val errors = mutableListOf<String>()
 
-        if (fetchGitHub) {
-            try {
-                val url = "$GITHUB_RAW_DRAWS_URL?t=${System.currentTimeMillis()}"
-                val json = httpGet(url)
-                val parsed = parseGitHubJson(json)
-                if (parsed.isNotEmpty()) {
-                    parsed.forEach { merged[it.isoDate] = it }
-                    succeeded.add("GitHub")
+            val githubDeferred = if (fetchGitHub) {
+                async {
+                    try {
+                        val url = "$GITHUB_RAW_DRAWS_URL?t=${System.currentTimeMillis()}"
+                        parseGitHubJson(httpGet(url)) to null
+                    } catch (e: Exception) {
+                        emptyList<RemoteDraw>() to "GitHub: ${e.localizedMessage ?: e.javaClass.simpleName}"
+                    }
                 }
-            } catch (e: Exception) {
-                errors.add("GitHub: ${e.localizedMessage ?: e.javaClass.simpleName}")
-            }
-        }
+            } else null
 
-        if (fetchEuroJackpotNet) {
-            try {
+            val euroNetDeferreds = if (fetchEuroJackpotNet) {
                 val currentYear = Calendar.getInstance(utcTimeZone).get(Calendar.YEAR)
                 val urls = buildList {
                     add(EURO_JACKPOT_NET_RESULTS_URL)
@@ -105,47 +112,68 @@ object EurojackpotRemoteDataSource {
                         add("$EURO_JACKPOT_NET_ARCHIVE_URL_PREFIX${currentYear - 1}")
                     }
                 }
-                var anyParsed = false
-                for (url in urls) {
-                    try {
-                        val html = httpGet(url)
-                        val parsed = parseEuroJackpotNetHtml(html)
-                        if (parsed.isNotEmpty()) {
-                            anyParsed = true
-                            parsed.forEach { merged.putIfAbsent(it.isoDate, it) }
+                urls.map { url ->
+                    async {
+                        try {
+                            parseEuroJackpotNetHtml(httpGet(url)) to null
+                        } catch (e: Exception) {
+                            emptyList<RemoteDraw>() to "Euro-Jackpot.net ($url): ${e.localizedMessage ?: e.javaClass.simpleName}"
                         }
-                    } catch (inner: Exception) {
-                        errors.add("Euro-Jackpot.net ($url): ${inner.localizedMessage ?: inner.javaClass.simpleName}")
                     }
                 }
-                if (anyParsed) {
-                    succeeded.add("Euro-Jackpot.net")
-                }
-            } catch (e: Exception) {
-                errors.add("Euro-Jackpot.net: ${e.localizedMessage ?: e.javaClass.simpleName}")
-            }
-        }
+            } else emptyList()
 
-        if (fetchOnce) {
-            try {
-                val html = httpGet(JUEGOS_ONCE_URL)
-                val parsed = parseJuegosOnceHtml(html)
+            val onceDeferred = if (fetchOnce) {
+                async {
+                    try {
+                        parseJuegosOnceHtml(httpGet(JUEGOS_ONCE_URL)) to null
+                    } catch (e: Exception) {
+                        emptyList<RemoteDraw>() to "ONCE: ${e.localizedMessage ?: e.javaClass.simpleName}"
+                    }
+                }
+            } else null
+
+            val githubResult = githubDeferred?.await()
+            val euroNetResults = euroNetDeferreds.awaitAll()
+            val onceResult = onceDeferred?.await()
+
+            val merged = linkedMapOf<String, RemoteDraw>()
+            val succeeded = mutableListOf<String>()
+
+            var euroNetAnyParsed = false
+            euroNetResults.forEach { (parsed, err) ->
+                if (err != null) errors.add(err)
+                if (parsed.isNotEmpty()) {
+                    euroNetAnyParsed = true
+                    parsed.forEach { merged.putIfAbsent(it.isoDate, it) }
+                }
+            }
+            if (euroNetAnyParsed) succeeded.add("Euro-Jackpot.net")
+
+            githubResult?.let { (parsed, err) ->
+                if (err != null) errors.add(err)
+                if (parsed.isNotEmpty()) {
+                    parsed.forEach { merged[it.isoDate] = it }
+                    succeeded.add("GitHub")
+                }
+            }
+
+            onceResult?.let { (parsed, err) ->
+                if (err != null) errors.add(err)
                 if (parsed.isNotEmpty()) {
                     // Prefer official ONCE latest result if present
                     parsed.forEach { merged[it.isoDate] = it }
                     succeeded.add("ONCE")
                 }
-            } catch (e: Exception) {
-                errors.add("ONCE: ${e.localizedMessage ?: e.javaClass.simpleName}")
             }
-        }
 
-        val sorted = merged.values.sortedByDescending { it.isoDate }
-        SyncFetchResult(
-            draws = sorted,
-            onlineSourcesSucceeded = succeeded,
-            errors = errors
-        )
+            val sorted = merged.values.sortedByDescending { it.isoDate }
+            SyncFetchResult(
+                draws = sorted,
+                onlineSourcesSucceeded = succeeded,
+                errors = errors
+            )
+        }
     }
 
     private fun httpGet(urlString: String): String {

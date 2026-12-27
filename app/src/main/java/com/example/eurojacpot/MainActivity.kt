@@ -5,6 +5,9 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
@@ -35,6 +38,13 @@ sealed class Screen(val route: String, val title: String, val icon: ImageVector)
     object Verify : Screen("verify", "Verificar", Icons.Default.CheckCircle)
     object SavedBets : Screen("saved_bets", "Mis Apuestas", Icons.Default.Favorite)
 }
+
+private val NavScreens = listOf(
+    Screen.Generator,
+    Screen.History,
+    Screen.Verify,
+    Screen.SavedBets
+)
 
 class MainActivity : FragmentActivity() {
     private val viewModel: EurojackpotViewModel by viewModels()
@@ -68,12 +78,6 @@ class MainActivity : FragmentActivity() {
 @Composable
 fun MainAppScreen(viewModel: EurojackpotViewModel) {
     val navController = rememberNavController()
-    val items = listOf(
-        Screen.Generator,
-        Screen.History,
-        Screen.Verify,
-        Screen.SavedBets
-    )
 
     Scaffold(
         modifier = Modifier.fillMaxSize(),
@@ -82,7 +86,7 @@ fun MainAppScreen(viewModel: EurojackpotViewModel) {
                 val navBackStackEntry by navController.currentBackStackEntryAsState()
                 val currentRoute = navBackStackEntry?.destination?.route
 
-                items.forEach { screen ->
+                NavScreens.forEach { screen ->
                     val isSelected = currentRoute == screen.route
                     NavigationBarItem(
                         icon = { Icon(screen.icon, contentDescription = screen.title) },
@@ -112,7 +116,11 @@ fun MainAppScreen(viewModel: EurojackpotViewModel) {
         NavHost(
             navController = navController,
             startDestination = Screen.Generator.route,
-            modifier = Modifier.padding(innerPadding)
+            modifier = Modifier.padding(innerPadding),
+            enterTransition = { fadeIn(animationSpec = tween(140)) },
+            exitTransition = { fadeOut(animationSpec = tween(140)) },
+            popEnterTransition = { fadeIn(animationSpec = tween(140)) },
+            popExitTransition = { fadeOut(animationSpec = tween(140)) }
         ) {
             composable(Screen.Generator.route) {
                 GeneratorScreen(viewModel = viewModel)

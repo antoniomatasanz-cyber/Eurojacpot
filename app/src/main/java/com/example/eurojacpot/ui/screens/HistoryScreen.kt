@@ -28,6 +28,10 @@ import java.util.Locale
 fun HistoryScreen(viewModel: EurojackpotViewModel) {
     val filteredDraws by viewModel.filteredDraws.collectAsState()
     val filterMonths by viewModel.historyFilterMonths.collectAsState()
+    val mainFrequencies by viewModel.mainFrequencies.collectAsState()
+    val euroFrequencies by viewModel.euroFrequencies.collectAsState()
+    val mainFrequencyByNumber = remember(mainFrequencies) { mainFrequencies.associateBy { it.number } }
+    val euroFrequencyByNumber = remember(euroFrequencies) { euroFrequencies.associateBy { it.number } }
     val dateFormatter = remember { SimpleDateFormat("dd/MM/yyyy", Locale.getDefault()) }
     val context = LocalContext.current
 
@@ -197,7 +201,7 @@ fun HistoryScreen(viewModel: EurojackpotViewModel) {
                 )
             }
 
-            // Time Filter Row (3 Meses, 6 Meses, Todos)
+            // Time Filter Row (3 Meses, 6 Meses)
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -205,11 +209,6 @@ fun HistoryScreen(viewModel: EurojackpotViewModel) {
             ) {
                 Text("Filtro:", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
 
-                FilterChip(
-                    selected = filterMonths == 0,
-                    onClick = { viewModel.setHistoryFilterMonths(0) },
-                    label = { Text("Todos", style = MaterialTheme.typography.labelSmall) }
-                )
                 FilterChip(
                     selected = filterMonths == 3,
                     onClick = { viewModel.setHistoryFilterMonths(3) },
@@ -272,31 +271,36 @@ fun HistoryScreen(viewModel: EurojackpotViewModel) {
             } else {
                 LazyColumn(
                     modifier = Modifier.weight(1f).fillMaxWidth(),
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                    verticalArrangement = Arrangement.spacedBy(6.dp),
+                    contentPadding = PaddingValues(bottom = 8.dp)
                 ) {
-                    items(filteredDraws) { draw ->
+                    items(
+                        items = filteredDraws,
+                        key = { it.id },
+                        contentType = { "official_draw" }
+                    ) { draw ->
                         Card(
                             modifier = Modifier.fillMaxWidth(),
-                            elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+                            elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
                             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
                         ) {
                             Column(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .padding(12.dp),
-                                verticalArrangement = Arrangement.spacedBy(6.dp)
+                                    .padding(horizontal = 8.dp, vertical = 6.dp),
+                                verticalArrangement = Arrangement.spacedBy(4.dp)
                             ) {
-                                // Header: Date and Source
                                 Row(
                                     modifier = Modifier.fillMaxWidth(),
                                     horizontalArrangement = Arrangement.SpaceBetween,
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
                                     Text(
-                                        text = "📅 Sorteo ONCE: ${dateFormatter.format(Date(draw.drawDate))}",
-                                        style = MaterialTheme.typography.titleSmall,
+                                        text = "Sorteo ONCE • ${dateFormatter.format(Date(draw.drawDate))}",
+                                        style = MaterialTheme.typography.labelMedium,
                                         fontWeight = FontWeight.Bold,
-                                        color = MaterialTheme.colorScheme.primary
+                                        color = MaterialTheme.colorScheme.primary,
+                                        maxLines = 1
                                     )
 
                                     Surface(
@@ -307,58 +311,78 @@ fun HistoryScreen(viewModel: EurojackpotViewModel) {
                                             text = "ONCE",
                                             style = MaterialTheme.typography.labelSmall,
                                             fontWeight = FontWeight.Bold,
-                                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
+                                            modifier = Modifier.padding(horizontal = 6.dp, vertical = 1.dp),
                                             color = MaterialTheme.colorScheme.onPrimaryContainer
                                         )
                                     }
                                 }
 
-                                val mains = draw.mainNumbers.split(",").mapNotNull { it.trim().toIntOrNull() }
-                                val euros = draw.euroNumbers.split(",").mapNotNull { it.trim().toIntOrNull() }
+                                val mains = remember(draw.mainNumbers) {
+                                    draw.mainNumbers.split(",").mapNotNull { it.trim().toIntOrNull() }
+                                }
+                                val euros = remember(draw.euroNumbers) {
+                                    draw.euroNumbers.split(",").mapNotNull { it.trim().toIntOrNull() }
+                                }
 
-                                // Main Numbers row
-                                Text(
-                                    text = "Números Principales (1-50):",
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = MaterialTheme.colorScheme.outline
-                                )
                                 Row(
                                     modifier = Modifier.fillMaxWidth(),
-                                    horizontalArrangement = Arrangement.SpaceBetween
+                                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                    verticalAlignment = Alignment.CenterVertically
                                 ) {
-                                    mains.forEach { num ->
-                                        val info = viewModel.getMainFrequencyInfo(num)
-                                        NumberBall(
-                                            number = num,
-                                            isEuro = false,
-                                            size = 34.dp,
-                                            isHot = info?.isHot == true,
-                                            isCold = info?.isCold == true,
-                                            frequency = info?.count
-                                        )
+                                    Text(
+                                        text = "Principales",
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = MaterialTheme.colorScheme.outline,
+                                        modifier = Modifier.width(68.dp),
+                                        maxLines = 1
+                                    )
+                                    Row(
+                                        modifier = Modifier.weight(1f),
+                                        horizontalArrangement = Arrangement.spacedBy(4.dp)
+                                    ) {
+                                        mains.forEach { num ->
+                                            val info = mainFrequencyByNumber[num]
+                                            NumberBall(
+                                                number = num,
+                                                isEuro = false,
+                                                size = 28.dp,
+                                                isHot = info?.isHot == true,
+                                                isCold = info?.isCold == true,
+                                                frequency = info?.count,
+                                                compactFrequency = info != null
+                                            )
+                                        }
                                     }
                                 }
 
-                                // Soles / Euro numbers row
-                                Text(
-                                    text = "Soles / Estrellas (1-12):",
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = MaterialTheme.colorScheme.outline
-                                )
                                 Row(
                                     modifier = Modifier.fillMaxWidth(),
-                                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                    verticalAlignment = Alignment.CenterVertically
                                 ) {
-                                    euros.forEach { num ->
-                                        val info = viewModel.getEuroFrequencyInfo(num)
-                                        NumberBall(
-                                            number = num,
-                                            isEuro = true,
-                                            size = 34.dp,
-                                            isHot = info?.isHot == true,
-                                            isCold = info?.isCold == true,
-                                            frequency = info?.count
-                                        )
+                                    Text(
+                                        text = "Estrellas",
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = MaterialTheme.colorScheme.outline,
+                                        modifier = Modifier.width(68.dp),
+                                        maxLines = 1
+                                    )
+                                    Row(
+                                        modifier = Modifier.weight(1f),
+                                        horizontalArrangement = Arrangement.spacedBy(4.dp)
+                                    ) {
+                                        euros.forEach { num ->
+                                            val info = euroFrequencyByNumber[num]
+                                            NumberBall(
+                                                number = num,
+                                                isEuro = true,
+                                                size = 28.dp,
+                                                isHot = info?.isHot == true,
+                                                isCold = info?.isCold == true,
+                                                frequency = info?.count,
+                                                compactFrequency = info != null
+                                            )
+                                        }
                                     }
                                 }
                             }

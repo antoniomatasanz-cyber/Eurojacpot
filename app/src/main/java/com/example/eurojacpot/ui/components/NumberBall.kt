@@ -12,13 +12,30 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+
+private val HotBrush = Brush.radialGradient(colors = listOf(Color(0xFFFF5722), Color(0xFFC62828)))
+private val ColdBrush = Brush.radialGradient(colors = listOf(Color(0xFF00E5FF), Color(0xFF0277BD)))
+private val EuroBrush = Brush.radialGradient(colors = listOf(Color(0xFFFFEE58), Color(0xFFFF8F00)))
+private val MainBrush = Brush.radialGradient(colors = listOf(Color(0xFF42A5F5), Color(0xFF1565C0)))
+
+private val HotBorderColor = Color(0xFFFFD700)
+private val ColdBorderColor = Color(0xFFE0F7FA)
+private val NormalBorderColor = Color.White.copy(alpha = 0.5f)
+private val EuroTextColor = Color(0xFF1A237E)
+
+private val HotBadgeBg = Color(0xFFFFEBEE)
+private val ColdBadgeBg = Color(0xFFE0F7FA)
+private val HotBadgeText = Color(0xFFC62828)
+private val ColdBadgeText = Color(0xFF01579B)
+private val HotCompactText = Color(0xFFFF8A80)
+private val ColdCompactText = Color(0xFF80DEEA)
+private val BadgeShape = RoundedCornerShape(6.dp)
 
 @Composable
 fun NumberBall(
@@ -30,68 +47,50 @@ fun NumberBall(
     frequency: Int? = null,
     compactFrequency: Boolean = false
 ) {
-    // Distinct background colors so the number is 100% clean and unobstructed
     val backgroundBrush = when {
-        isHot -> Brush.radialGradient(
-            colors = listOf(Color(0xFFFF5722), Color(0xFFC62828)) // Fiery Red/Orange for Hot
-        )
-        isCold -> Brush.radialGradient(
-            colors = listOf(Color(0xFF00E5FF), Color(0xFF0277BD)) // Icy Blue/Cyan for Cold
-        )
-        isEuro -> Brush.radialGradient(
-            colors = listOf(Color(0xFFFFEE58), Color(0xFFFF8F00)) // Golden for Soles/Euros
-        )
-        else -> Brush.radialGradient(
-            colors = listOf(Color(0xFF42A5F5), Color(0xFF1565C0)) // Blue for Main
-        )
+        isHot -> HotBrush
+        isCold -> ColdBrush
+        isEuro -> EuroBrush
+        else -> MainBrush
     }
 
     val borderColor = when {
-        isHot -> Color(0xFFFFD700) // Golden border for hot
-        isCold -> Color(0xFFE0F7FA) // Light ice border for cold
-        else -> Color.White.copy(alpha = 0.5f)
+        isHot -> HotBorderColor
+        isCold -> ColdBorderColor
+        else -> NormalBorderColor
     }
 
-    val textColor = if (isEuro && !isHot && !isCold) Color(0xFF1A237E) else Color.White
+    val textColor = if (isEuro && !isHot && !isCold) EuroTextColor else Color.White
+    val numberText = if (number < 10) "0$number" else number.toString()
+
+    if (!compactFrequency && frequency == null) {
+        BallCircle(
+            numberText = numberText,
+            size = size,
+            backgroundBrush = backgroundBrush,
+            borderWidth = if (isHot || isCold) 2.dp else 1.dp,
+            borderColor = borderColor,
+            textColor = textColor
+        )
+        return
+    }
 
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        // Clean ball with zero overlapping elements on top of the number
-        Box(
-            modifier = Modifier
-                .size(size)
-                .shadow(elevation = 2.dp, shape = CircleShape, clip = false)
-                .clip(CircleShape)
-                .background(backgroundBrush)
-                .border(
-                    width = if (isHot || isCold) 2.5.dp else 1.5.dp,
-                    color = borderColor,
-                    shape = CircleShape
-                ),
-            contentAlignment = Alignment.Center
-        ) {
-            Text(
-                text = number.toString().padStart(2, '0'),
-                color = textColor,
-                fontWeight = FontWeight.Bold,
-                fontSize = (size.value * 0.38f).sp
-            )
-        }
+        BallCircle(
+            numberText = numberText,
+            size = size,
+            backgroundBrush = backgroundBrush,
+            borderWidth = if (isHot || isCold) 2.dp else 1.dp,
+            borderColor = borderColor,
+            textColor = textColor
+        )
 
-        Spacer(modifier = Modifier.height(3.dp))
-
-        // Clear status and frequency badge underneath the ball
-        val badgeText = when {
-            isHot -> "🔥 ${frequency ?: 0}x"
-            isCold -> "❄️ ${frequency ?: 0}x"
-            frequency != null -> "⚪ ${frequency}x"
-            else -> ""
-        }
+        Spacer(modifier = Modifier.height(2.dp))
 
         if (compactFrequency) {
-            // Tiny frequency label that keeps uniform height across balls in a row
             Text(
                 text = when {
                     frequency == null -> "–"
@@ -100,35 +99,71 @@ fun NumberBall(
                     else -> "${frequency}x"
                 },
                 fontSize = 8.sp,
+                lineHeight = 9.sp,
                 fontWeight = FontWeight.Bold,
+                maxLines = 1,
+                softWrap = false,
                 color = when {
-                    isHot -> Color(0xFFFF8A80)
-                    isCold -> Color(0xFF80DEEA)
+                    isHot -> HotCompactText
+                    isCold -> ColdCompactText
                     else -> MaterialTheme.colorScheme.onSurfaceVariant
                 }
             )
-        } else if (badgeText.isNotEmpty()) {
+        } else {
+            val badgeText = when {
+                isHot -> "🔥 ${frequency ?: 0}x"
+                isCold -> "❄️ ${frequency ?: 0}x"
+                else -> "⚪ ${frequency}x"
+            }
             Surface(
-                shape = RoundedCornerShape(6.dp),
+                shape = BadgeShape,
                 color = when {
-                    isHot -> Color(0xFFFFEBEE)
-                    isCold -> Color(0xFFE0F7FA)
+                    isHot -> HotBadgeBg
+                    isCold -> ColdBadgeBg
                     else -> MaterialTheme.colorScheme.surfaceVariant
                 },
-                tonalElevation = 2.dp
+                tonalElevation = 1.dp
             ) {
                 Text(
                     text = badgeText,
-                    fontSize = 11.5.sp,
+                    fontSize = 11.sp,
                     fontWeight = FontWeight.ExtraBold,
                     color = when {
-                        isHot -> Color(0xFFC62828)
-                        isCold -> Color(0xFF01579B)
+                        isHot -> HotBadgeText
+                        isCold -> ColdBadgeText
                         else -> MaterialTheme.colorScheme.onSurfaceVariant
                     },
                     modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
                 )
             }
         }
+    }
+}
+
+@Composable
+private fun BallCircle(
+    numberText: String,
+    size: Dp,
+    backgroundBrush: Brush,
+    borderWidth: Dp,
+    borderColor: Color,
+    textColor: Color
+) {
+    Box(
+        modifier = Modifier
+            .size(size)
+            .clip(CircleShape)
+            .background(backgroundBrush)
+            .border(width = borderWidth, color = borderColor, shape = CircleShape),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            text = numberText,
+            color = textColor,
+            fontWeight = FontWeight.Bold,
+            fontSize = (size.value * 0.39f).sp,
+            maxLines = 1,
+            softWrap = false
+        )
     }
 }
