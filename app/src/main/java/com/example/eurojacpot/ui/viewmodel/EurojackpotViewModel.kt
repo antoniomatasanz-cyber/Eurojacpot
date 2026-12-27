@@ -104,13 +104,17 @@ class EurojackpotViewModel(application: Application) : AndroidViewModel(applicat
 
     init {
         viewModelScope.launch {
+            filteredDraws.collect { draws ->
+                calculateFrequencies(draws)
+            }
+        }
+
+        viewModelScope.launch {
             val currentDraws = repository.getAllDrawsList()
             val bundledDraws = EurojackpotRemoteDataSource.loadBundledDraws(getApplication())
 
             if (currentDraws.size < bundledDraws.size) {
                 populateInitialBundledDraws(bundledDraws)
-            } else {
-                calculateFrequencies(currentDraws)
             }
 
             syncOnlineDraws(showResultMessages = false)
@@ -212,8 +216,6 @@ class EurojackpotViewModel(application: Application) : AndroidViewModel(applicat
         if (entities.isNotEmpty()) {
             database.drawDao().insertDraws(entities)
         }
-        val updatedList = repository.getAllDrawsList()
-        calculateFrequencies(updatedList)
     }
 
     fun unlockWithBiometric() {
@@ -345,6 +347,12 @@ class EurojackpotViewModel(application: Application) : AndroidViewModel(applicat
     }
 
     private fun calculateFrequencies(draws: List<DrawEntity>) {
+        if (draws.isEmpty()) {
+            _mainFrequencies.value = emptyList()
+            _euroFrequencies.value = emptyList()
+            return
+        }
+
         val totalDraws = draws.size.coerceAtLeast(1)
         val mainCounts = (1..50).associateWith { 0 }.toMutableMap()
         val euroCounts = (1..12).associateWith { 0 }.toMutableMap()
@@ -445,7 +453,6 @@ class EurojackpotViewModel(application: Application) : AndroidViewModel(applicat
         val beforeCount = database.drawDao().getDrawCount()
         database.drawDao().insertDraws(entities)
         val updatedList = repository.getAllDrawsList()
-        calculateFrequencies(updatedList)
         val afterCount = updatedList.size
         val newCount = (afterCount - beforeCount).coerceAtLeast(0)
 
@@ -475,8 +482,6 @@ class EurojackpotViewModel(application: Application) : AndroidViewModel(applicat
                     )
                 )
             )
-            val updatedList = repository.getAllDrawsList()
-            calculateFrequencies(updatedList)
             _updateMessage.value = "✅ Sorteo oficial corregido y guardado con éxito."
         }
     }

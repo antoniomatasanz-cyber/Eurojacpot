@@ -26,7 +26,7 @@ import java.util.Locale
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HistoryScreen(viewModel: EurojackpotViewModel) {
-    val filteredDraws by viewModel.filteredDraws.collectAsState()
+    val historyDraws by viewModel.allDraws.collectAsState()
     val filterMonths by viewModel.historyFilterMonths.collectAsState()
     val mainFrequencies by viewModel.mainFrequencies.collectAsState()
     val euroFrequencies by viewModel.euroFrequencies.collectAsState()
@@ -165,7 +165,7 @@ fun HistoryScreen(viewModel: EurojackpotViewModel) {
         snackbarHost = { SnackbarHost(snackbarHostState) },
         topBar = {
             TopAppBar(
-                title = { Text("Historial Oficial • ${filteredDraws.size} Sorteos", style = MaterialTheme.typography.titleMedium) },
+                title = { Text("Historial Oficial • ${historyDraws.size} Sorteos", style = MaterialTheme.typography.titleMedium) },
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = MaterialTheme.colorScheme.primaryContainer,
                     titleContentColor = MaterialTheme.colorScheme.onPrimaryContainer
@@ -207,7 +207,7 @@ fun HistoryScreen(viewModel: EurojackpotViewModel) {
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text("Filtro:", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
+                Text("Frecuencias:", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
 
                 FilterChip(
                     selected = filterMonths == 3,
@@ -257,13 +257,13 @@ fun HistoryScreen(viewModel: EurojackpotViewModel) {
                 }
             }
 
-            if (filteredDraws.isEmpty()) {
+            if (historyDraws.isEmpty()) {
                 Box(
                     modifier = Modifier.weight(1f).fillMaxWidth(),
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
-                        text = "No hay sorteos registrados en el filtro seleccionado.",
+                        text = "No hay sorteos registrados.",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -275,7 +275,7 @@ fun HistoryScreen(viewModel: EurojackpotViewModel) {
                     contentPadding = PaddingValues(bottom = 8.dp)
                 ) {
                     items(
-                        items = filteredDraws,
+                        items = historyDraws,
                         key = { it.id },
                         contentType = { "official_draw" }
                     ) { draw ->
