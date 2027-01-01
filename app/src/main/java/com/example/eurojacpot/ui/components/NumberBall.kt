@@ -90,14 +90,16 @@ fun NumberBall(
 
         Spacer(modifier = Modifier.height(2.dp))
 
+        val frequencyText = when {
+            frequency == null -> "–"
+            isHot -> "🔥 ${frequency}x"
+            isCold -> "❄️ ${frequency}x"
+            else -> "⚪ ${frequency}x"
+        }
+
         if (compactFrequency) {
             Text(
-                text = when {
-                    frequency == null -> "–"
-                    isHot -> "🔥$frequency"
-                    isCold -> "❄️$frequency"
-                    else -> "${frequency}x"
-                },
+                text = frequencyText,
                 fontSize = 8.sp,
                 lineHeight = 9.sp,
                 fontWeight = FontWeight.Bold,
@@ -110,11 +112,6 @@ fun NumberBall(
                 }
             )
         } else {
-            val badgeText = when {
-                isHot -> "🔥 ${frequency ?: 0}x"
-                isCold -> "❄️ ${frequency ?: 0}x"
-                else -> "⚪ ${frequency}x"
-            }
             Surface(
                 shape = BadgeShape,
                 color = when {
@@ -125,7 +122,7 @@ fun NumberBall(
                 tonalElevation = 1.dp
             ) {
                 Text(
-                    text = badgeText,
+                    text = frequencyText,
                     fontSize = 11.sp,
                     fontWeight = FontWeight.ExtraBold,
                     color = when {
