@@ -148,7 +148,7 @@ private fun WelcomeSlide() {
         )
         Spacer(modifier = Modifier.height(8.dp))
         Text(
-            text = "La combinación de tu suerte",
+            text = "Bienvenido: aprende a jugar en 3 pasos",
             style = MaterialTheme.typography.bodyMedium,
             color = Color(0xFF9AA5D1),
             textAlign = TextAlign.Center
@@ -164,7 +164,7 @@ private fun HowToPlaySlide() {
         verticalArrangement = Arrangement.Center
     ) {
         Text(
-            text = "Elige tu combinación",
+            text = "Cómo jugar",
             style = MaterialTheme.typography.headlineSmall,
             fontWeight = FontWeight.ExtraBold,
             color = GoldPrimary,
@@ -191,7 +191,7 @@ private fun HowToPlaySlide() {
         }
         Spacer(modifier = Modifier.height(18.dp))
         Text(
-            text = "5 números principales del 1 al 50\ny 2 soles del 1 al 12",
+            text = "Elige 5 números principales del 1 al 50\ny 2 soles del 1 al 12",
             style = MaterialTheme.typography.bodyMedium,
             color = Color(0xFF9AA5D1),
             textAlign = TextAlign.Center,
@@ -208,7 +208,7 @@ private fun StatisticsSlide() {
         verticalArrangement = Arrangement.Center
     ) {
         Text(
-            text = "Frecuencias por periodo",
+            text = "Entiende las frecuencias",
             style = MaterialTheme.typography.headlineSmall,
             fontWeight = FontWeight.ExtraBold,
             color = GoldPrimary,

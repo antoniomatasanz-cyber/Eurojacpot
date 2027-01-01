@@ -27,7 +27,6 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
-import com.example.eurojacpot.data.SecurityPrefs
 import com.example.eurojacpot.ui.screens.*
 import com.example.eurojacpot.ui.theme.EurojacpotTheme
 import com.example.eurojacpot.ui.viewmodel.EurojackpotViewModel
@@ -55,17 +54,18 @@ class MainActivity : FragmentActivity() {
         setContent {
             EurojacpotTheme {
                 val isUnlocked by viewModel.isUnlocked.collectAsState()
-                val securityPrefs = remember { SecurityPrefs(this) }
-                val introPending = remember { !securityPrefs.isIntroShown() }
                 var introFinished by rememberSaveable { mutableStateOf(false) }
+
+                LaunchedEffect(isUnlocked) {
+                    if (!isUnlocked) {
+                        introFinished = false
+                    }
+                }
 
                 when {
                     !isUnlocked -> BiometricLockScreen(viewModel = viewModel)
-                    introPending && !introFinished -> IntroScreen(
-                        onFinish = {
-                            securityPrefs.setIntroShown()
-                            introFinished = true
-                        }
+                    !introFinished -> IntroScreen(
+                        onFinish = { introFinished = true }
                     )
                     else -> MainAppScreen(viewModel = viewModel)
                 }
