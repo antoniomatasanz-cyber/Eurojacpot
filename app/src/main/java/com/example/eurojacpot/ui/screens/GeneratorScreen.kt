@@ -1,10 +1,7 @@
 package com.example.eurojacpot.ui.screens
 
-import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.Spring
-import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -61,6 +58,10 @@ private val IntSetSaver = Saver<Set<Int>, List<Int>>(
 @Composable
 fun GeneratorScreen(viewModel: EurojackpotViewModel) {
     val generatedBets by viewModel.generatedBets.collectAsState()
+    val mainFrequencies by viewModel.mainFrequencies.collectAsState()
+    val euroFrequencies by viewModel.euroFrequencies.collectAsState()
+    val mainFrequencyByNumber = remember(mainFrequencies) { mainFrequencies.associateBy { it.number } }
+    val euroFrequencyByNumber = remember(euroFrequencies) { euroFrequencies.associateBy { it.number } }
     var betCount by remember { mutableIntStateOf(1) }
     var selectedMode by remember { mutableStateOf(GenerationMode.RANDOM) }
     var activeTab by rememberSaveable { mutableIntStateOf(0) } // 0: Auto Generator, 1: Manual Ticket
@@ -216,7 +217,7 @@ fun GeneratorScreen(viewModel: EurojackpotViewModel) {
 
                                 val scale by animateFloatAsState(
                                     targetValue = if (isSelected) 1.03f else 1.0f,
-                                    animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessMedium),
+                                    animationSpec = tween(80),
                                     label = "scale"
                                 )
 
@@ -278,14 +279,8 @@ fun GeneratorScreen(viewModel: EurojackpotViewModel) {
                             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 (1..5).forEach { count ->
                                     val isSelected = betCount == count
-                                    val bgBtnColor by animateColorAsState(
-                                        targetValue = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant,
-                                        label = "bgColor"
-                                    )
-                                    val textColor by animateColorAsState(
-                                        targetValue = if (isSelected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant,
-                                        label = "textColor"
-                                    )
+                                    val bgBtnColor = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant
+                                    val textColor = if (isSelected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant
 
                                     Box(
                                         modifier = Modifier
@@ -445,7 +440,7 @@ fun GeneratorScreen(viewModel: EurojackpotViewModel) {
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
                                     bet.mainNumbers.forEach { num ->
-                                        val info = viewModel.getMainFrequencyInfo(num)
+                                        val info = mainFrequencyByNumber[num]
                                         NumberBall(
                                             number = num,
                                             isEuro = false,
@@ -462,7 +457,7 @@ fun GeneratorScreen(viewModel: EurojackpotViewModel) {
                                         color = MaterialTheme.colorScheme.primary
                                     )
                                     bet.euroNumbers.forEach { num ->
-                                        val info = viewModel.getEuroFrequencyInfo(num)
+                                        val info = euroFrequencyByNumber[num]
                                         NumberBall(
                                             number = num,
                                             isEuro = true,
@@ -528,7 +523,7 @@ fun GeneratorScreen(viewModel: EurojackpotViewModel) {
                                         horizontalArrangement = Arrangement.spacedBy(2.dp)
                                     ) {
                                         manualMains.sorted().forEach { number ->
-                                            val info = viewModel.getMainFrequencyInfo(number)
+                                            val info = mainFrequencyByNumber[number]
                                             Column(
                                                 modifier = Modifier.weight(1f),
                                                 horizontalAlignment = Alignment.CenterHorizontally
@@ -562,7 +557,7 @@ fun GeneratorScreen(viewModel: EurojackpotViewModel) {
                                         horizontalArrangement = Arrangement.spacedBy(2.dp)
                                     ) {
                                         manualEuros.sorted().forEach { number ->
-                                            val info = viewModel.getEuroFrequencyInfo(number)
+                                            val info = euroFrequencyByNumber[number]
                                             Column(
                                                 modifier = Modifier.weight(1f),
                                                 horizontalAlignment = Alignment.CenterHorizontally
@@ -638,7 +633,7 @@ fun GeneratorScreen(viewModel: EurojackpotViewModel) {
                     ) {
                         items((1..50).toList()) { number ->
                             val isSelected = manualMains.contains(number)
-                            val freqInfo = viewModel.getMainFrequencyInfo(number)
+                            val freqInfo = mainFrequencyByNumber[number]
 
                             ManualBall(
                                 number = number,
@@ -687,7 +682,7 @@ fun GeneratorScreen(viewModel: EurojackpotViewModel) {
                     ) {
                         items((1..12).toList()) { number ->
                             val isSelected = manualEuros.contains(number)
-                            val freqInfo = viewModel.getEuroFrequencyInfo(number)
+                            val freqInfo = euroFrequencyByNumber[number]
 
                             ManualBall(
                                 number = number,
@@ -771,51 +766,31 @@ private fun ManualBall(
     modifier: Modifier = Modifier,
     onTap: (wasSelected: Boolean) -> Unit
 ) {
-    val haptic = LocalHapticFeedback.current
-
     val scale by animateFloatAsState(
-        targetValue = if (isSelected) 1.1f else 1f,
-        animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessMedium),
+        targetValue = if (isSelected) 1.08f else 1f,
+        animationSpec = tween(80),
         label = "manualBallScale"
     )
-    val alpha by animateFloatAsState(
-        targetValue = if (locked) 0.4f else 1f,
-        label = "manualBallAlpha"
-    )
-    val topColor by animateColorAsState(
-        targetValue = when {
-            isSelected -> selectedColors.first
-            isHot -> Color(0xFFFF5722)
-            isCold -> Color(0xFF00E5FF)
-            else -> baseColors.first
-        },
-        label = "manualBallTop"
-    )
-    val bottomColor by animateColorAsState(
-        targetValue = when {
-            isSelected -> selectedColors.second
-            isHot -> Color(0xFFC62828)
-            isCold -> Color(0xFF0277BD)
-            else -> baseColors.second
-        },
-        label = "manualBallBottom"
-    )
-    val borderWidth by animateDpAsState(
-        targetValue = if (isSelected) 2.5.dp else 1.dp,
-        label = "manualBallBorder"
-    )
-    val borderColor by animateColorAsState(
-        targetValue = if (isSelected) Color(0xFFFF3D00) else Color.White.copy(alpha = 0.5f),
-        label = "manualBallBorderColor"
-    )
-    val textColor by animateColorAsState(
-        targetValue = when {
-            isSelected -> Color(0xFF111111)
-            isHot || isCold -> Color.White
-            else -> normalTextColor
-        },
-        label = "manualBallText"
-    )
+    val alpha = if (locked) 0.4f else 1f
+    val topColor = when {
+        isSelected -> selectedColors.first
+        isHot -> Color(0xFFFF5722)
+        isCold -> Color(0xFF00E5FF)
+        else -> baseColors.first
+    }
+    val bottomColor = when {
+        isSelected -> selectedColors.second
+        isHot -> Color(0xFFC62828)
+        isCold -> Color(0xFF0277BD)
+        else -> baseColors.second
+    }
+    val borderWidth = if (isSelected) 2.5.dp else 1.dp
+    val borderColor = if (isSelected) Color(0xFFFF3D00) else Color.White.copy(alpha = 0.5f)
+    val textColor = when {
+        isSelected -> Color(0xFF111111)
+        isHot || isCold -> Color.White
+        else -> normalTextColor
+    }
 
     Box(
         modifier = modifier
@@ -827,10 +802,7 @@ private fun ManualBall(
             .clip(CircleShape)
             .background(Brush.radialGradient(listOf(topColor, bottomColor)))
             .border(width = borderWidth, color = borderColor, shape = CircleShape)
-            .clickable {
-                haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                onTap(isSelected)
-            },
+            .clickable { onTap(isSelected) },
         contentAlignment = Alignment.Center
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {

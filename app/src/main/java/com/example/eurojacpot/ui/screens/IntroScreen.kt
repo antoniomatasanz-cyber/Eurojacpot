@@ -1,299 +1,263 @@
 package com.example.eurojacpot.ui.screens
 
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.spring
-import androidx.compose.animation.core.Spring
-import androidx.compose.animation.core.tween
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.scaleIn
-import androidx.compose.animation.slideInVertically
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.runtime.*
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.eurojacpot.R
 import com.example.eurojacpot.ui.theme.GoldBright
 import com.example.eurojacpot.ui.theme.GoldPrimary
-import kotlinx.coroutines.delay
-import kotlin.math.abs
+import kotlinx.coroutines.launch
 
-/**
- * Short cinematic welcome shown right after the PIN is unlocked.
- * Presents the game (5 mains + 2 soles) with a staged animation.
- * Tapping anywhere, or waiting, continues into the app.
- */
 @Composable
 fun IntroScreen(onFinish: () -> Unit) {
-    var showLogo by remember { mutableStateOf(false) }
-    var showTitle by remember { mutableStateOf(false) }
-    var showBalls by remember { mutableStateOf(false) }
-    var showCta by remember { mutableStateOf(false) }
-
-    LaunchedEffect(Unit) {
-        showLogo = true
-        delay(400)
-        showTitle = true
-        delay(500)
-        showBalls = true
-        delay(600)
-        showCta = true
-        delay(5200)
-        onFinish()
-    }
+    val pagerState = rememberPagerState(pageCount = { 3 })
+    val scope = rememberCoroutineScope()
+    val lastPage = 2
 
     Box(
         modifier = Modifier
             .fillMaxSize()
             .background(
-                Brush.radialGradient(
-                    listOf(Color(0xFF1B2456), Color(0xFF070B1E)),
-                    radius = 1400f
+                Brush.verticalGradient(
+                    listOf(Color(0xFF1B2456), Color(0xFF070B1E))
                 )
             )
-            .clickable(
-                interactionSource = null,
-                indication = null
-            ) { onFinish() },
-        contentAlignment = Alignment.Center
     ) {
-        TwinklingStars()
-
         Column(
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(18.dp),
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 32.dp)
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(horizontal = 24.dp, vertical = 32.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            FloatingLogo(visible = showLogo)
-
-            AnimatedVisibility(
-                visible = showTitle,
-                enter = fadeIn(tween(500)) + slideInVertically(
-                    initialOffsetY = { it / 3 },
-                    animationSpec = spring(dampingRatio = Spring.DampingRatioLowBouncy)
-                )
-            ) {
-                Text(
-                    text = "EUROJACKPOT",
-                    style = MaterialTheme.typography.headlineMedium.copy(
-                        fontWeight = FontWeight.ExtraBold,
-                        letterSpacing = 2.sp,
-                        brush = Brush.linearGradient(listOf(GoldBright, GoldPrimary, Color(0xFFFF8F00)))
-                    ),
-                    textAlign = TextAlign.Center
-                )
+            HorizontalPager(
+                state = pagerState,
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxWidth()
+            ) { page ->
+                when (page) {
+                    0 -> WelcomeSlide()
+                    1 -> HowToPlaySlide()
+                    else -> StatisticsSlide()
+                }
             }
 
-            AnimatedVisibility(
-                visible = showTitle,
-                enter = fadeIn(tween(600, delayMillis = 150))
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(vertical = 16.dp),
+                horizontalArrangement = Arrangement.Center,
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                Text(
-                    text = "La combinación de tu suerte",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = Color(0xFF9AA5D1),
-                    textAlign = TextAlign.Center
-                )
+                repeat(3) { index ->
+                    Box(
+                        modifier = Modifier
+                            .padding(horizontal = 4.dp)
+                            .size(if (pagerState.currentPage == index) 10.dp else 6.dp)
+                            .clip(CircleShape)
+                            .background(
+                                if (pagerState.currentPage == index) GoldBright else Color(0xFF3D4780)
+                            )
+                    )
+                }
             }
 
-            AnimatedVisibility(
-                visible = showBalls,
-                enter = fadeIn() + scaleIn(
-                    initialScale = 0.6f,
-                    animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy)
-                )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                GameBallsRow()
+                TextButton(
+                    onClick = {
+                        scope.launch {
+                            pagerState.animateScrollToPage(
+                                (pagerState.currentPage - 1).coerceAtLeast(0)
+                            )
+                        }
+                    },
+                    enabled = pagerState.currentPage > 0
+                ) {
+                    Text("Atrás")
+                }
+                Button(
+                    onClick = {
+                        if (pagerState.currentPage < lastPage) {
+                            scope.launch {
+                                pagerState.animateScrollToPage(pagerState.currentPage + 1)
+                            }
+                        } else {
+                            onFinish()
+                        }
+                    }
+                ) {
+                    Text(if (pagerState.currentPage == lastPage) "Comenzar" else "Continuar")
+                }
             }
-
-            AnimatedVisibility(
-                visible = showBalls,
-                enter = fadeIn(tween(600, delayMillis = 250))
-            ) {
-                Text(
-                    text = "Elige 5 números del 1 al 50\ny 2 soles del 1 al 12",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = Color(0xFF9AA5D1),
-                    textAlign = TextAlign.Center,
-                    lineHeight = 18.sp
-                )
-            }
-        }
-
-        AnimatedVisibility(
-            visible = showCta,
-            enter = fadeIn(tween(700)),
-            modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 64.dp)
-        ) {
-            PulsingCta()
         }
     }
 }
 
 @Composable
-private fun FloatingLogo(visible: Boolean) {
-    val infinite = rememberInfiniteTransition(label = "logoFloat")
-    val floatY by infinite.animateFloat(
-        initialValue = -6f,
-        targetValue = 6f,
-        animationSpec = infiniteRepeatable(tween(2200), RepeatMode.Reverse),
-        label = "floatY"
-    )
-    val scaleIn by animateFloatAsState(
-        targetValue = if (visible) 1f else 0.3f,
-        animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessMedium),
-        label = "logoScale"
-    )
-    val alphaIn by animateFloatAsState(
-        targetValue = if (visible) 1f else 0f,
-        animationSpec = tween(500),
-        label = "logoAlpha"
-    )
-
-    Image(
-        painter = painterResource(id = R.drawable.ic_eurojackpot_logo),
-        contentDescription = "Eurojackpot",
-        modifier = Modifier
-            .size(160.dp)
-            .graphicsLayer {
-                scaleX = scaleIn
-                scaleY = scaleIn
-                alpha = alphaIn
-                translationY = floatY
-            }
-    )
+private fun WelcomeSlide() {
+    Column(
+        modifier = Modifier.fillMaxSize(),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center
+    ) {
+        Image(
+            painter = painterResource(id = R.drawable.ic_eurojackpot_logo),
+            contentDescription = "Eurojackpot",
+            modifier = Modifier.size(150.dp)
+        )
+        Spacer(modifier = Modifier.height(24.dp))
+        Text(
+            text = "EUROJACKPOT",
+            style = MaterialTheme.typography.headlineMedium,
+            fontWeight = FontWeight.ExtraBold,
+            color = GoldBright,
+            textAlign = TextAlign.Center
+        )
+        Spacer(modifier = Modifier.height(8.dp))
+        Text(
+            text = "La combinación de tu suerte",
+            style = MaterialTheme.typography.bodyMedium,
+            color = Color(0xFF9AA5D1),
+            textAlign = TextAlign.Center
+        )
+    }
 }
 
 @Composable
-private fun GameBallsRow() {
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(6.dp)
+private fun HowToPlaySlide() {
+    Column(
+        modifier = Modifier.fillMaxSize(),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center
     ) {
-        repeat(5) { index ->
-            IntroBall(
-                colors = listOf(Color(0xFF42A5F5), Color(0xFF0D47A1)),
-                size = 30.dp,
-                delayMillis = index * 110L
-            )
-        }
         Text(
-            text = "+",
-            style = MaterialTheme.typography.titleLarge,
+            text = "Elige tu combinación",
+            style = MaterialTheme.typography.headlineSmall,
             fontWeight = FontWeight.ExtraBold,
             color = GoldPrimary,
-            modifier = Modifier.padding(horizontal = 4.dp)
+            textAlign = TextAlign.Center
         )
-        repeat(2) { index ->
-            IntroBall(
-                colors = listOf(Color(0xFFFFE082), Color(0xFFFF8F00)),
-                size = 38.dp,
-                delayMillis = 5 * 110L + index * 130L
+        Spacer(modifier = Modifier.height(18.dp))
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            repeat(5) {
+                IntroBall(color = Color(0xFF42A5F5), size = 32.dp)
+            }
+            Text(
+                text = "+",
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.ExtraBold,
+                color = GoldPrimary,
+                modifier = Modifier.padding(horizontal = 4.dp)
             )
+            repeat(2) {
+                IntroBall(color = Color(0xFFFFC94D), size = 38.dp)
+            }
+        }
+        Spacer(modifier = Modifier.height(18.dp))
+        Text(
+            text = "5 números principales del 1 al 50\ny 2 soles del 1 al 12",
+            style = MaterialTheme.typography.bodyMedium,
+            color = Color(0xFF9AA5D1),
+            textAlign = TextAlign.Center,
+            lineHeight = 22.sp
+        )
+    }
+}
+
+@Composable
+private fun StatisticsSlide() {
+    Column(
+        modifier = Modifier.fillMaxSize(),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center
+    ) {
+        Text(
+            text = "Frecuencias por periodo",
+            style = MaterialTheme.typography.headlineSmall,
+            fontWeight = FontWeight.ExtraBold,
+            color = GoldPrimary,
+            textAlign = TextAlign.Center
+        )
+        Spacer(modifier = Modifier.height(18.dp))
+        Text(
+            text = "Calientes, frías y medias según los últimos 3 o 6 meses.",
+            style = MaterialTheme.typography.bodyMedium,
+            color = Color(0xFF9AA5D1),
+            textAlign = TextAlign.Center
+        )
+        Spacer(modifier = Modifier.height(18.dp))
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(16.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            StatDot(color = Color(0xFFFF5722), label = "Calientes")
+            StatDot(color = Color(0xFF00E5FF), label = "Frías")
+            StatDot(color = Color(0xFF9AA5D1), label = "Medias")
         }
     }
 }
 
 @Composable
-private fun IntroBall(
-    colors: List<Color>,
-    size: androidx.compose.ui.unit.Dp,
-    delayMillis: Long
-) {
-    var visible by remember { mutableStateOf(false) }
-    LaunchedEffect(Unit) {
-        delay(delayMillis)
-        visible = true
-    }
-
-    val scale by animateFloatAsState(
-        targetValue = if (visible) 1f else 0f,
-        animationSpec = spring(
-            dampingRatio = Spring.DampingRatioMediumBouncy,
-            stiffness = Spring.StiffnessMedium
-        ),
-        label = "ballScale"
-    )
-
+private fun IntroBall(color: Color, size: Dp) {
     Box(
         modifier = Modifier
             .size(size)
-            .graphicsLayer {
-                scaleX = scale
-                scaleY = scale
-            }
             .clip(CircleShape)
-            .background(Brush.radialGradient(colors))
-    )
-}
-
-@Composable
-private fun PulsingCta() {
-    val infinite = rememberInfiniteTransition(label = "ctaPulse")
-    val alpha by infinite.animateFloat(
-        initialValue = 0.35f,
-        targetValue = 1f,
-        animationSpec = infiniteRepeatable(tween(900), RepeatMode.Reverse),
-        label = "ctaAlpha"
-    )
-
-    Text(
-        text = "TOCA PARA COMENZAR",
-        style = MaterialTheme.typography.labelLarge,
-        fontWeight = FontWeight.ExtraBold,
-        letterSpacing = 3.sp,
-        color = GoldBright,
-        modifier = Modifier.graphicsLayer { this.alpha = alpha }
-    )
-}
-
-@Composable
-private fun TwinklingStars() {
-    val infinite = rememberInfiniteTransition(label = "stars")
-    val twinkle by infinite.animateFloat(
-        initialValue = 0.15f,
-        targetValue = 0.9f,
-        animationSpec = infiniteRepeatable(tween(1600), RepeatMode.Reverse),
-        label = "twinkle"
-    )
-
-    val stars = remember {
-        List(46) { i ->
-            val x = abs(((i * 137) % 100)) / 100f
-            val y = abs(((i * 251) % 100)) / 100f
-            val r = 1.2f + (i % 3) * 0.9f
-            Triple(x, y, r)
-        }
-    }
-
-    Canvas(modifier = Modifier.fillMaxSize()) {
-        stars.forEach { (fx, fy, radius) ->
-            drawCircle(
-                color = Color(0xFFB3ECFF).copy(alpha = twinkle * (0.4f + fx * 0.6f)),
-                radius = radius * 2.2f,
-                center = Offset(fx * size.width, fy * size.height)
+            .background(
+                Brush.radialGradient(
+                    listOf(color, color.copy(alpha = 0.75f))
+                )
             )
-        }
+    )
+}
+
+@Composable
+private fun StatDot(color: Color, label: String) {
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(6.dp)
+    ) {
+        IntroBall(color = color, size = 28.dp)
+        Text(
+            text = label,
+            style = MaterialTheme.typography.labelSmall,
+            color = Color(0xFF9AA5D1)
+        )
     }
 }

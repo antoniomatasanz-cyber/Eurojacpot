@@ -117,10 +117,10 @@ fun MainAppScreen(viewModel: EurojackpotViewModel) {
             navController = navController,
             startDestination = Screen.Generator.route,
             modifier = Modifier.padding(innerPadding),
-            enterTransition = { fadeIn(animationSpec = tween(140)) },
-            exitTransition = { fadeOut(animationSpec = tween(140)) },
-            popEnterTransition = { fadeIn(animationSpec = tween(140)) },
-            popExitTransition = { fadeOut(animationSpec = tween(140)) }
+            enterTransition = { fadeIn(animationSpec = tween(90)) },
+            exitTransition = { fadeOut(animationSpec = tween(90)) },
+            popEnterTransition = { fadeIn(animationSpec = tween(90)) },
+            popExitTransition = { fadeOut(animationSpec = tween(90)) }
         ) {
             composable(Screen.Generator.route) {
                 GeneratorScreen(viewModel = viewModel)
