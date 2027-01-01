@@ -1,5 +1,11 @@
 package com.example.eurojacpot.ui.screens
 
+import android.Manifest
+import android.content.pm.PackageManager
+import android.os.Build
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.content.ContextCompat
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -7,9 +13,11 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.example.eurojacpot.data.PrizeChecker
 import com.example.eurojacpot.data.SavedBetEntity
 import com.example.eurojacpot.ui.components.NumberBall
 import com.example.eurojacpot.ui.components.TicketCard
@@ -33,6 +41,56 @@ fun VerifyBetsScreen(viewModel: EurojackpotViewModel) {
                 draw.mainNumbers.split(",").mapNotNull { it.trim().toIntOrNull() }.toSet(),
                 draw.euroNumbers.split(",").mapNotNull { it.trim().toIntOrNull() }.toSet()
             )
+        }
+    }
+
+    val prizeKeys = remember(savedBets, parsedDraws) {
+        savedBets.flatMap { bet ->
+            val mains = bet.mainNumbers.split(",").mapNotNull { it.trim().toIntOrNull() }.toSet()
+            val euros = bet.euroNumbers.split(",").mapNotNull { it.trim().toIntOrNull() }.toSet()
+            parsedDraws.filter { it.first >= bet.timestamp }.mapNotNull { draw ->
+                val mainMatches = mains.intersect(draw.second).size
+                val euroMatches = euros.intersect(draw.third).size
+                if (PrizeChecker.isPrizeCombination(mainMatches, euroMatches)) {
+                    "${bet.id}:${bet.timestamp}:${draw.first}"
+                } else {
+                    null
+                }
+            }
+        }
+    }
+
+    val context = LocalContext.current
+    val pendingPrizeKeys = remember { mutableStateOf<List<String>>(emptyList()) }
+    val permissionLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { granted ->
+        val keys = pendingPrizeKeys.value
+        if (granted && keys.isNotEmpty()) {
+            showPrizeNotification(context, keys.size)
+            markPrizeNotificationsShown(context, keys)
+        }
+        pendingPrizeKeys.value = emptyList()
+    }
+
+    LaunchedEffect(prizeKeys) {
+        if (prizeKeys.isEmpty()) return@LaunchedEffect
+
+        val newKeys = prizeKeys.filterNot { isPrizeNotificationShown(context, it) }
+        if (newKeys.isEmpty()) return@LaunchedEffect
+
+        pendingPrizeKeys.value = newKeys
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            ContextCompat.checkSelfPermission(
+                context,
+                Manifest.permission.POST_NOTIFICATIONS
+            ) != PackageManager.PERMISSION_GRANTED
+        ) {
+            permissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+        } else {
+            showPrizeNotification(context, newKeys.size)
+            markPrizeNotificationsShown(context, newKeys)
+            pendingPrizeKeys.value = emptyList()
         }
     }
 
@@ -122,6 +180,15 @@ private fun BetVerificationCard(
         parsedDraws.filter { it.first >= bet.timestamp }
     }
 
+    val hasPrize = remember(bet, futureDraws) {
+        futureDraws.any { draw ->
+            PrizeChecker.isPrizeCombination(
+                mains.intersect(draw.second).size,
+                euros.intersect(draw.third).size
+            )
+        }
+    }
+
     val best = remember(bet, futureDraws) {
         var bestScore = -1
         var m = 0
@@ -165,15 +232,15 @@ private fun BetVerificationCard(
                 )
                 Surface(
                     shape = MaterialTheme.shapes.small,
-                    color = if (jackpot) MaterialTheme.colorScheme.primary
+                    color = if (hasPrize) MaterialTheme.colorScheme.primary
                     else MaterialTheme.colorScheme.secondaryContainer
                 ) {
                     Text(
-                        text = if (jackpot) "JACKPOT" else if (bestDate == null) "Pendiente" else "$bestMain/5 + $bestEuro/2",
+                        text = if (jackpot) "JACKPOT" else if (hasPrize) "PREMIO" else if (bestDate == null) "Pendiente" else "$bestMain/5 + $bestEuro/2",
                         style = MaterialTheme.typography.labelSmall,
                         fontWeight = FontWeight.ExtraBold,
                         modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
-                        color = if (jackpot) MaterialTheme.colorScheme.onPrimary
+                        color = if (hasPrize) MaterialTheme.colorScheme.onPrimary
                         else MaterialTheme.colorScheme.onSecondaryContainer
                     )
                 }
@@ -197,9 +264,9 @@ private fun BetVerificationCard(
             }
         }
 
-        if (jackpot) {
+        if (hasPrize) {
             Text(
-                text = "¡TU APUESTA COINCIDE CON EL PREMIO MAYOR!",
+                text = if (jackpot) "¡TU APUESTA COINCIDE CON EL PREMIO MAYOR!" else "TU APUESTA TIENE PREMIO",
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.ExtraBold,
                 color = MaterialTheme.colorScheme.primary,
