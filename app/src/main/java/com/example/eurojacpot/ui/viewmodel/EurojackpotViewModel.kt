@@ -19,6 +19,8 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import java.util.Calendar
 import java.util.Random
+import java.util.TimeZone
+import kotlin.math.sqrt
 
 enum class GenerationMode(val label: String) {
     RANDOM("🎲 Aleatorio"),
@@ -77,7 +79,7 @@ class EurojackpotViewModel(application: Application) : AndroidViewModel(applicat
         _historyFilterMonths,
         _historyFilterSource
     ) { draws, months, sourceFilter ->
-        val calendar = Calendar.getInstance()
+        val calendar = Calendar.getInstance(TimeZone.getTimeZone("UTC"))
         val minTime = if (months > 0) {
             calendar.add(Calendar.MONTH, -months)
             calendar.timeInMillis
@@ -353,7 +355,7 @@ class EurojackpotViewModel(application: Application) : AndroidViewModel(applicat
             return
         }
 
-        val totalDraws = draws.size.coerceAtLeast(1)
+        val totalDraws = draws.size
         val mainCounts = (1..50).associateWith { 0 }.toMutableMap()
         val euroCounts = (1..12).associateWith { 0 }.toMutableMap()
 
@@ -369,36 +371,33 @@ class EurojackpotViewModel(application: Application) : AndroidViewModel(applicat
             }
         }
 
-        val sortedMain = mainCounts.entries.sortedByDescending { it.value }
-        val mainFreqList = sortedMain.mapIndexed { index, entry ->
-            val count = entry.value
+        _mainFrequencies.value = buildNumberFrequencies(mainCounts, totalDraws)
+        _euroFrequencies.value = buildNumberFrequencies(euroCounts, totalDraws)
+    }
+
+    private fun buildNumberFrequencies(
+        counts: Map<Int, Int>,
+        totalDraws: Int
+    ): List<NumberFrequency> {
+        val average = counts.values.average()
+        val standardDeviation = sqrt(
+            counts.values.sumOf { count -> (count - average) * (count - average) } / counts.size
+        )
+        val hotThreshold = average + standardDeviation
+        val coldThreshold = average - standardDeviation
+        val distinctCounts = counts.values.distinct().sortedDescending()
+
+        return counts.map { (number, count) ->
             NumberFrequency(
-                number = entry.key,
+                number = number,
                 count = count,
                 timesNotDrawn = totalDraws - count,
                 totalDraws = totalDraws,
-                isHot = index < 20,
-                isCold = index >= sortedMain.size - 20,
-                rank = index + 1
+                isHot = count > hotThreshold,
+                isCold = count < coldThreshold,
+                rank = distinctCounts.indexOf(count) + 1
             )
         }.sortedBy { it.number }
-
-        val sortedEuro = euroCounts.entries.sortedByDescending { it.value }
-        val euroFreqList = sortedEuro.mapIndexed { index, entry ->
-            val count = entry.value
-            NumberFrequency(
-                number = entry.key,
-                count = count,
-                timesNotDrawn = totalDraws - count,
-                totalDraws = totalDraws,
-                isHot = index < 5,
-                isCold = index >= sortedEuro.size - 5,
-                rank = index + 1
-            )
-        }.sortedBy { it.number }
-
-        _mainFrequencies.value = mainFreqList
-        _euroFrequencies.value = euroFreqList
     }
 
     private data class SyncResult(
