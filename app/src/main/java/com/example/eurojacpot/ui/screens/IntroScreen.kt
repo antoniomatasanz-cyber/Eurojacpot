@@ -39,7 +39,7 @@ import com.example.eurojacpot.ui.theme.GoldPrimary
 import kotlinx.coroutines.launch
 
 @Composable
-fun IntroScreen(onFinish: () -> Unit) {
+fun IntroScreen(onFinish: () -> Unit, showSkip: Boolean = false) {
     val pagerState = rememberPagerState(pageCount = { 3 })
     val scope = rememberCoroutineScope()
     val lastPage = 2
@@ -53,6 +53,17 @@ fun IntroScreen(onFinish: () -> Unit) {
                 )
             )
     ) {
+        if (showSkip) {
+            TextButton(
+                onClick = onFinish,
+                modifier = Modifier
+                    .align(Alignment.TopEnd)
+                    .padding(top = 8.dp, end = 8.dp)
+            ) {
+                Text("Saltar")
+            }
+        }
+
         Column(
             modifier = Modifier
                 .fillMaxSize()
