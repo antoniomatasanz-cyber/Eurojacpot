@@ -1,7 +1,21 @@
 {
-  "updatedAt": "2026-12-29T22:04:54Z",
-  "count": 208,
+  "updatedAt": "2027-01-02T02:07:47Z",
+  "count": 209,
   "draws": [
+    {
+      "date": "2027-01-01",
+      "mainNumbers": [
+        11,
+        20,
+        24,
+        40,
+        49
+      ],
+      "euroNumbers": [
+        2,
+        10
+      ]
+    },
     {
       "date": "2026-12-29",
       "mainNumbers": [
